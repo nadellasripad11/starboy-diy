@@ -54,7 +54,7 @@
   .story p:first-child { font-weight: 800; }
 
   /* eye looks */
-  .looks { padding: 110px 0; display: grid; gap: 34px; }
+  .looks { padding: 110px 0 56px; display: grid; gap: 34px; }
   .looks h2 { font-size: clamp(76px, 12vw, 136px); }
   .bar { display: flex; align-items: center; justify-content: space-between; width: min(100%, 620px); background: var(--ink); color: #fff; text-decoration: none; padding: 26px 32px; font: 700 clamp(26px, 3.2vw, 36px)/1 var(--display); letter-spacing: -.03em; transition: background .2s; }
   .bar:hover { background: #000; }
@@ -65,7 +65,7 @@
   /* try it */
   .section { padding: 110px 0; border-top: 1px solid var(--line); }
   .section h2 { font-size: clamp(54px, 8vw, 96px); margin-bottom: 22px; }
-  .section .lead { font-size: clamp(19px, 2vw, 24px); line-height: 1.4; color: #55565c; max-width: 44ch; margin-bottom: 48px; }
+  .section .lead { font-size: clamp(19px, 2vw, 24px); line-height: 1.4; color: var(--lead, #55565c); max-width: 44ch; margin-bottom: 48px; }
   .try { display: grid; grid-template-columns: 1fr 400px; gap: 56px; align-items: start; }
   .reactions { display: grid; gap: 10px; }
   .reaction { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--ink);
@@ -99,13 +99,14 @@
   /* inside */
   .inside { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
   .parts { display: grid; }
-  .part { display: grid; grid-template-columns: 190px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .part { position: relative; display: grid; grid-template-columns: 190px 1fr; gap: 16px; padding: 16px 0; }
+  .part::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); transform-origin: 0 50%; }
   .part b { font-weight: 800; }
   .part span { color: var(--muted); }
   .renders { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .renders figure { margin: 0; background: var(--card); border-radius: 18px; overflow: hidden; box-shadow: 0 1px 0 var(--line); }
-  .renders img { display: block; width: 100%; height: auto; }
-  .renders figcaption { padding: 10px 14px 12px; color: var(--muted); font-size: 14px; }
+  .renders img { display: block; width: 100%; height: auto; transform: translateY(var(--py, 0px)) scale(1.1); }
+  .renders figcaption { position: relative; padding: 10px 14px 12px; color: var(--muted); font-size: 14px; background: var(--card); }
   .dims { margin-top: 18px; color: var(--muted); }
   .dims b { color: var(--ink); }
   .demo { margin: 0 0 14px; }
@@ -152,6 +153,70 @@
   #intro .skip:hover { color: var(--ground); }
   #intro :focus-visible { outline-color: var(--ground); }
 
+  /* ── motion (motion.js). Everything here is the finished, readable state
+        unless html.motion is set, which reduced motion never sets. ── */
+  .progress { position: fixed; left: 0; top: 0; z-index: 70; width: 100%; height: 3px; pointer-events: none;
+    transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #2b2c2f, #a9acb5 55%, #2b2c2f); }
+
+  .cluster { transform-origin: 50% 35%; }
+  .motion .bubble { scale: 0; }
+  .motion .hero-go .bubble { animation: bubble-in .95s cubic-bezier(.3, 1.45, .5, 1) var(--d, 0ms) both; }
+  @keyframes bubble-in { from { scale: 0; } to { scale: 1; } }
+
+  /* the kinetic band under the hero */
+  .marquee { padding: 34px 0 6px; overflow: hidden; user-select: none; }
+  .mq-row { white-space: nowrap; }
+  .mq-track { display: inline-flex; align-items: center; gap: .32em; will-change: transform;
+    font: 800 clamp(54px, 9.5vw, 148px)/1.02 var(--display); letter-spacing: -.055em; }
+  .mq-track i { flex: none; width: .58em; height: .58em; background: center / contain no-repeat
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238a8d97'/><stop offset='.38' stop-color='%2315161a'/><stop offset='.58' stop-color='%23a9acb5'/><stop offset='.8' stop-color='%231b1c21'/><stop offset='1' stop-color='%2355585f'/></linearGradient></defs><path fill='url(%23g)' d='M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z'/></svg>"); }
+  .mq-outline .mq-track { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+
+  /* story: words light up as you read down (opacity set by motion.js) */
+  .story .sw { transition: opacity .25s linear; }
+
+  /* the eye-look ribbon */
+  .ribbon { display: grid; gap: 16px; padding: 0 0 120px; overflow: hidden; }
+  .rb-row { white-space: nowrap; }
+  .rb-track { display: inline-flex; gap: 16px; will-change: transform; }
+  .rb-eye { flex: none; width: clamp(78px, 8.5vw, 116px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #000;
+    box-shadow: 0 0 0 4px #1b1c21, 0 0 0 5px rgba(255, 255, 255, .22), 0 16px 26px -16px rgba(0, 0, 0, .6);
+    transition: scale .45s cubic-bezier(.3, 1.6, .5, 1); }
+  .rb-eye:hover { scale: 1.14; }
+  .rb-eye img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+
+  /* "what he does" plays on a dark stage that irises open from his screen */
+  .stage { position: relative; isolation: isolate; color: var(--ink); }
+  .stage-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(520px circle at var(--mx, 75%) var(--my, 35%), rgba(255, 244, 222, .08), transparent 62%), #08080b; }
+  .motion .stage-bg { clip-path: circle(0px at 75% 40%); }
+  .stage.dark { --ink: #f1f1f4; --muted: #8b8c93; --card: #121318; --soft: #1d1e23; --line: rgba(255, 255, 255, .07); --lead: #a9aab1; }
+  .stage h2, .stage .lead, .stage .readout, .stage .label, .reaction, .reaction .sensor, .chip {
+    transition: color .5s, background-color .5s, border-color .5s, box-shadow .5s; }
+  .stage.dark .reaction { box-shadow: none; }
+  .stage.dark .reaction:hover { border-color: rgba(255, 255, 255, .14); }
+  .stage.dark .reaction[aria-pressed="true"] { border-color: #8ff3ea; }
+  .stage.dark .chip:hover { background: #26272d; }
+  .stage.dark .chip[aria-pressed="true"] { background: #8ff3ea; color: #06292c; }
+  .stage.dark .bezel { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2), inset 0 -8px 16px rgba(0, 0, 0, .55), 0 0 90px -12px rgba(143, 243, 234, .35); }
+  .on-stage #cursor-ball { mix-blend-mode: screen; opacity: .35; }
+
+  /* reveals, tilt and magnetic hovers */
+  .motion .reveal { opacity: 0; translate: 0 28px; transition: opacity .8s ease var(--rd, 0ms), translate 1s cubic-bezier(.16, 1, .3, 1) var(--rd, 0ms); }
+  .motion .reveal.in { opacity: 1; translate: 0 0; }
+  .motion .part::after { transform: scaleX(0); transition: transform 1.1s cubic-bezier(.16, 1, .3, 1) var(--rd, 0ms); }
+  .motion .part.in::after { transform: scaleX(1); }
+  [data-tilt] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+  [data-magnetic] { transition: translate .5s cubic-bezier(.3, 1.6, .5, 1); }
+
+  /* the sign-off */
+  .wordmark { padding: 26px 0 0; margin-bottom: -.1em; overflow: hidden; white-space: nowrap; text-align: center; user-select: none;
+    font: 800 clamp(56px, 15vw, 232px)/.86 var(--display); letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1.8px #a3a4ab; }
+
+  @media (max-width: 880px) {
+    .marquee { padding-top: 10px; }
+    .ribbon { padding-bottom: 80px; }
+  }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bubble { transition: none; } }
 </style>
 </head>
@@ -186,8 +251,15 @@
     <div class="cluster" id="cluster" role="group" aria-label="a crowd of starboy eyes watching your cursor"></div>
     <p class="hint" id="hint">every little guy rolled his own eyes · tap one to reroll it · hover a sleepy one to wake him up</p>
   </header>
+</div>
 
-  <section class="story" aria-label="about starboy diy" data-fx="text">
+<div class="marquee" aria-hidden="true">
+  <div class="mq-row" data-speed="1"><div class="mq-track"><span>shake him</span><i></i><span>freeze him</span><i></i><span>yell at him</span><i></i><span>ignore him</span><i></i></div></div>
+  <div class="mq-row mq-outline" data-speed="-0.75"><div class="mq-track"><span>400 eye looks</span><i></i><span>no app</span><i></i><span>no wifi</span><i></i><span>built by hand</span><i></i><span>0.04% rare</span><i></i></div></div>
+</div>
+
+<div class="wrap">
+  <section class="story" aria-label="about starboy diy" data-scrub>
     <p>starboy diy is a tiny wearable pet i built by hand. he clips onto your belt loop and acts like he's actually alive.</p>
     <p>he feels the world through an accelerometer, a temperature sensor and a microphone. make a loud noise and he gets anxious. take him somewhere cold and he shivers. shake him and he gets dizzy, then mad at you. ignore him long enough and he dozes off and dreams.</p>
     <p>every star rolls his own eyes the first time he turns on. there are 400 looks, 100 colorways across 4 eye shapes, each with its own rarity. once he rolls, those eyes are his forever.</p>
@@ -204,7 +276,10 @@
   </section>
 </div>
 
-<section class="section" id="try">
+<div class="ribbon" id="ribbon" aria-hidden="true"></div>
+
+<section class="section stage" id="try">
+  <div class="stage-bg" aria-hidden="true"></div>
   <div class="wrap">
     <h2 data-fx="heading">what he does</h2>
     <p class="lead" data-fx="text">tap a reaction and watch the screen. it's the same animation code that runs on the real star. want to be his sensors yourself? try the <a href="sandbox.html">sensor sandbox</a>.</p>
@@ -261,12 +336,14 @@
     <span>made by sripadbuilds · intro <button class="pref" type="button" id="intro-pref" aria-pressed="true">on</button> · <a href="./?intro">watch it</a></span>
     <span>unofficial fan build · not affiliated with <a href="https://lilguy.net">creature</a>, who make the real starboy</span>
   </footer>
+  <div class="wordmark" data-fx="heading" aria-hidden="true">starboy diy</div>
 </div>
 
 <script src="eyes.js"></script>
 <script src="star.js"></script>
 <script src="intro.js"></script>
 <script src="app.js"></script>
+<script src="motion.js"></script>
 <script src="textfx.js"></script>
 <script src="hoverfx.js"></script>
 </body>
