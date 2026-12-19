@@ -2,21 +2,22 @@
 
 ← [guide](README.md)
 
-start with `hw` in the serial monitor (115200, newline). it names the part that's missing and the wire to check.
+start with `hw` in the serial monitor (115200, newline). it names the part that's missing and what to check on the board.
 
 | problem | likely cause | fix |
 |---------|--------------|-----|
-| screen stays black | backlight wire, or `User_Setup.h` not copied | check BL → D2. re-copy `User_Setup.h` into the TFT_eSPI folder and re-upload |
-| screen is white or shows noise | SPI wires swapped | check SCL → D8, SDA → D10, DC → D6, CS → D3 |
+| screen stays black | backlight pad, or `User_Setup.h` not copied | reflow the screen's **BL** pin. if you used the arduino ide, re-copy `User_Setup.h` and re-upload |
+| screen is white or shows noise | a screen pin not soldered, or the wrong module | reflow all 8 screen pins. check its labels read VCC GND DIN CLK CS DC RST BL |
+| gets warm while charging | the xiao charges fast for a cell this small | normal-ish. charge where you can see it and unplug if it gets hot |
 | colors look wrong | wrong driver in `User_Setup.h` | make sure you copied the one from this repo |
-| `hw` says mpu6050 missing | I2C wires | SDA → D4, SCL → D5. if it says address 0x69, tie AD0 to GND |
-| temperature reads -127 | no pull-up resistor, or DATA wire | 4.7kΩ between DATA and VDD, DATA → D7 |
+| `hw` says qmi8658 missing | the motion sensor's tiny pads | i2c should find 0x6b. reflow U2 with flux and hot air, check its pin-1 dot, look for bridges |
+| temperature reads -127 | ds18b20 joint, or it's in backwards | reflow its three legs. check the flat side faces outward and the pin order matches the board |
 | he never shivers | sensor sealed inside the shell | the ds18b20 must sit in the vent and touch outside air |
-| he's always anxious | mic too sensitive | `debug on`, then `set loud` above the quiet level. or turn the gain screw on the mic down |
-| he never reacts to noise | mic too quiet or blocked | turn the gain screw up, check the mic port isn't painted shut |
-| upload won't start | not in upload mode | hold BOOT, tap RESET, release BOOT, upload |
+| he's always anxious | mic too sensitive | `debug on`, then `set loud` a few hundred above the quiet level |
+| he never reacts to noise | mic capsule in backwards, or port blocked | check the capsule's **+** is on the **+** pad. check the port isn't painted shut. `set loud` lower |
+| upload won't start | not in upload mode | hold BOOT, tap RESET, release BOOT, try again. the board's pull-up on D8 should make this rare |
 | nothing on usb at all | charge-only cable | use a cable that carries data |
-| won't run on battery | battery backwards or flat | check polarity with a multimeter, charge over usb-c |
-| halves won't close | paint on the mating faces, or parts too thick | sand the faces flat; measure the battery and gy-521 against [BUILD.md](../BUILD.md) |
+| won't run on battery | battery plug backwards, flat, or a BAT pad joint | meter the plug against the + − marks, charge over usb-c, reflow the xiao's BAT pads |
+| halves won't close | paint on the mating faces, or the stack is too thick | sand the faces flat. measure the battery (max 4.3mm) and check the screen sits fully in its pocket |
 
-still stuck? open an [issue](https://github.com/nadellasripad11/starboy-diy/issues) with a photo of your wiring and what `hw` says.
+still stuck? open an [issue](https://github.com/nadellasripad11/starboy-diy/issues) with a photo of both sides of your board and what `hw` says.

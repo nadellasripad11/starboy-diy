@@ -1,31 +1,36 @@
-# 4. test every part before soldering
+# 4. check the parts and the bare board
 
-← [sand and chrome it](03-sand-and-chrome.md) · next: [wire it up](05-wire-it.md) →
+← [sand and chrome it](03-sand-and-chrome.md) · next: [build the carrier board](05-wire-it.md) →
 
-cheap modules are sometimes dead on arrival. find out now, on a breadboard, not after everything's soldered and glued.
+v1 tested everything on a breadboard first. v2 can't: the sensors are bare chips that only work once they're soldered to the board. so this step is about catching the mistakes that can't be undone: a wrong screen, a backwards battery, or a faulty board.
 
-**quickest:** install the hardware test from the [installer page](https://starboy-diy.nadellasripad11.workers.dev/flash) in chrome or edge and skip to [run the test](#run-the-test). or set up the arduino ide, which you'll need anyway if you change the code:
+## 1. the screen
 
-## set up the arduino ide
+look at the pin labels on the back of the screen's board. they must read, in order:
 
-do this once (it's the same setup as [step 6](06-flash-the-firmware.md)):
+**VCC · GND · DIN · CLK · CS · DC · RST · BL**
 
-1. install the [arduino ide](https://www.arduino.cc/en/software).
-2. **boards manager** → install **esp32 by espressif**.
-3. **library manager** → install **TFT_eSPI** (bodmer), **Adafruit MPU6050**, **Adafruit Unified Sensor**, **DallasTemperature** and **OneWire**.
-4. copy [`firmware/starboy_firmware/User_Setup.h`](../firmware/starboy_firmware/User_Setup.h) into the TFT_eSPI library folder (usually `Documents/Arduino/libraries/TFT_eSPI/`), replacing the one there. this tells it about the round screen and which pins it's on.
-5. **tools → board → XIAO_ESP32C3**, and **tools → usb cdc on boot → enabled**.
+if the first two are the other way round (GND then VCC), or the board is square, it's the wrong module. power and ground would be swapped and it would destroy itself and possibly the board. don't solder it.
 
-## wire it on a breadboard
+## 2. the battery
 
-use the same connections as the real build, from the table in [step 5](05-wire-it.md). don't solder headers on (they won't fit in the shell later). instead, push a loose header strip into the breadboard, rest the board's holes on it and press it down while you test, or tack jumper wires on with a little solder that you'll reuse in step 5.
+1. multimeter on dc volts. touch the red probe to one pin inside the battery's plug and the black to the other.
+2. you want a **positive** reading around 3.7–4.2v. if it's negative, the plug is wired the other way round from the board, and it must not be plugged in as it is.
+3. compare with the **+** and **−** printed next to the jst socket on the board.
 
-## run the test
+## 3. the bare board
 
-1. open [`firmware/hardware_test/hardware_test.ino`](../firmware/hardware_test/hardware_test.ino) and upload it.
-2. open the serial monitor at **115200**.
-3. watch the screen: it flashes red, green, blue and white, then fades the backlight up and down.
-4. it checks the mpu6050, the ds18b20 and the mic one at a time, and prints **PASS** or **FAIL** on the screen and in the serial monitor. every FAIL line says which wire to check.
-5. then it goes live: shake it and the SHAKE bar moves, clap and the SOUND bar moves.
+before soldering anything, with the multimeter on continuity (the beep setting):
 
-when everything passes, you know every part works. pull the breadboard apart and move on.
+| check between | should it beep? |
+|---------------|-----------------|
+| **3V3** and **GND** test points | no |
+| **BAT+** and **GND** test points | no |
+| **5V** and **GND** test points | no |
+| the **GND** test point and the xiao's GND pad | yes |
+
+a beep where there shouldn't be one is a fault in the board itself. it's rare, but worth knowing before you put an hour of soldering into it.
+
+## 4. the xiao on its own
+
+plug the xiao into your computer, open the [installer page](https://starboy-diy.nadellasripad11.workers.dev/flash) in chrome or edge and install the **hardware test**. if it installs, the xiao works. all the sensor checks will fail for now, which is expected: nothing's connected yet.

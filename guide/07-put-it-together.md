@@ -15,17 +15,17 @@ where everything goes, going round the star from the keyring hole (the angles ma
 
 ## order
 
-1. **screen into the front half, from the inside.** the screen's board is wider than the opening, so it sits against the lip from behind. a few dots of glue on the edge hold it.
-2. **bezel ring on the outside** of the front, around the opening. thin layer of glue, line it up, hold it for a minute.
-3. **the circle board** goes behind the screen, with the xiao's usb-c pushed **flush** against the inside of the usb-c valley. plug a cable in now to make sure it seats all the way.
-4. **ds18b20 into the temperature vent.** its body plugs the hole. it has to touch outside air, otherwise it only feels the board's own heat and never shivers.
-5. **mic behind the mic port**, facing out.
-6. **kapton tape** over anything metal that might touch the battery.
-7. **battery last**, at the back, on a strip of foam tape.
+1. **bezel ring on the outside** of the front, around the opening. thin layer of glue, line it up, hold it for a minute.
+2. **the finished board goes into the front half, screen first.** the screen sits in its round pocket behind the opening. the two tabs drop into place by the vent and the mic port, and the xiao's usb-c pushes **flush** against the inside of the usb-c valley.
+3. **plug a usb-c cable in** to make sure it seats all the way before you screw anything down.
+4. **three m2 screws** through the board's holes into the bosses. snug, not tight: the board is only 1mm thick.
+5. **check the two sensors**: the ds18b20 body has to sit in the vent and touch outside air, otherwise it only feels the board's heat and never shivers. the mic capsule faces the port.
+6. **kapton tape** over the back of the board (test points, joints) where the battery will rest.
+7. **battery last**, plugged into the jst socket, on a strip of foam tape. keep it and the screws away from the end of the xiao opposite the usb-c: that's where its antenna is.
 8. **test once more** with everything in place: shake it, clap, breathe cold air on the vent.
-9. **close it.** a thin line of glue on the mating faces (not too much, it squeezes out), clamp gently with rubber bands for an hour.
-10. split ring through the keyring hole, carabiner on the ring.
+9. **close it.** a thin line of glue on the mating faces (not too much, it squeezes out), clamp gently with rubber bands for an hour. or skip the glue if your onshape model closes with a snap fit, so you can still open it.
+10. split ring through the keyring hole, keyring on the ring.
 
 ## charging
 
-plug usb-c into the charging cutout. the xiao charges the battery by itself. the first few times, charge him where you can see him and unplug if he gets warm: the xiao charges fast for a battery this small.
+plug usb-c into the charging cutout. the xiao charges the battery by itself. there's no power switch: unplug the battery inside if you need him fully off. the first few times, charge him where you can see him and unplug if he gets warm: the xiao charges fast for a battery this small.
