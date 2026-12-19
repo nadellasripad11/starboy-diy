@@ -2,7 +2,7 @@
 
 everything to build **one** star (v2, custom carrier pcb). prices checked 2026-12-19, listing prices not checkout-verified.
 
-**parts that end up in the star: ~$26.52**
+**parts that end up in the star: ~$26.43**
 **actually ordering one: ~$42-48 delivered** (pcbs come in 5s, minimum quantities, shipping)
 
 | part | qty in star | cost/star | where | notes |
@@ -18,8 +18,8 @@ everything to build **one** star (v2, custom carrier pcb). prices checked 2026-1
 | jst-ph 2pin socket | 1 | $0.05 | lcsc | battery plugs in, no cut wires |
 | resistors/caps 0603 | ~21 | ~$0.40 | lcsc | pull-ups, decoupling, mic gain. exact list in hardware/pcb/BOM.csv |
 | keyring + split ring | 1 | ~$0.45 | aliexpress choice | packs of 10 |
-| m2 × 14mm self-tapping screw | 3 | ~$0.09 | aliexpress choice | back plate + carrier pcb into the front shell's bosses. packs of 50-100 for ~$1-2 |
-| | | **~$26.52** | | |
+| m2 self-tapping screws | 3 | ~$0.10 | lcsc / aliexpress | clamp back plate + carrier pcb into the shell bosses (pilot ø1.7, bosses end at pcb back face). m2x16 reaches from back plate through pcb into boss; verify length on first dry fit |
+| | | **~$26.43** | | |
 
 no sensor over $7 — that was the rule, and all of them are way under it.
 
@@ -28,7 +28,7 @@ no sensor over $7 — that was the rule, and all of them are way under it.
 shipping from 5 stores kills a single build. consolidate to 3 orders, only one with a shipping fee:
 
 1. **jlcpcb + lcsc combined shipment** — 5 carrier pcbs + all the chips/passives in one box (~$10 parts + ~$8-15 slow shipping). lcsc lets you combine an lcsc order with a jlcpcb order into a single shipment.
-2. **aliexpress choice bundle** — display + xiao + keyrings + screws, free shipping over $10. you pay more for the xiao there (~$8.81 vs $4.99) but kill the seeed shipping fee, net win.
+2. **aliexpress choice bundle** — display + xiao + keyrings, free shipping over $10. you pay more for the xiao there (~$8.81 vs $4.99) but kill the seeed shipping fee, net win.
 3. **amazon** — eemb battery $9.99, free with prime or bundled over $35.
 
 jlcpcb smt assembly adds ~$45/order in fees — not worth it for one star. hand-solder / hot-air the board (qmi8658a lga needs hot air or reflow).
