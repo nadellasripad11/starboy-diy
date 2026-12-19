@@ -1,6 +1,6 @@
 // Motion for the home page, all driven by one animation loop:
-//   smooth wheel scrolling · a scroll progress line · the hero crowd popping in,
-//   then tilting away as you scroll · a kinetic marquee that leans with scroll
+//   smooth wheel scrolling · a scroll progress line · the hero drawing drifting
+//   away as you scroll · the crowd of eyes popping in when it's reached · a kinetic marquee that leans with scroll
 //   speed · the story lighting up word by word · a drifting ribbon of real eye
 //   looks · the "what he does" stage irising open from his screen · staggered
 //   reveals, 3D tilt and magnetic hovers.
@@ -59,12 +59,15 @@
   document.body.appendChild(bar);
 
   // ─── hero: the crowd pops in from the middle once the intro is done ───
-  const hero = $('.hero'), cluster = $('#cluster'), hint = $('#hint');
+  const hero = $('.hero'), cluster = $('#cluster'), sheetArt = $('#sheet');
   for (const b of $$('.bubble', cluster)) {
     const d = Math.hypot(parseFloat(b.style.left) - 50, parseFloat(b.style.top) - 50);
     b.style.setProperty('--d', `${Math.round(120 + d * 15)}ms`);
   }
-  const popIn = () => cluster.classList.add('hero-go');
+  // the crowd sits below the fold now, so it pops in when it scrolls into view
+  const popIn = () => new IntersectionObserver(([en], io) => {
+    if (en.isIntersecting) { io.disconnect(); cluster.classList.add('hero-go'); }
+  }, { threshold: 0.25 }).observe(cluster);
   if (!introOn()) popIn();
   else new MutationObserver((_, mo) => { if (!introOn()) { mo.disconnect(); popIn(); } })
     .observe(root, { attributes: true, attributeFilter: ['class'] });
@@ -145,7 +148,7 @@
   let countFrom = -1;
 
   // ─── stage ───
-  const stage = $('#try'), stageBg = stage && $('.stage-bg', stage), stageBezel = stage && $('.bezel', stage);
+  const stage = $('#try.stage'), stageBg = stage && $('.stage-bg', stage), stageBezel = stage && $('.bezel', stage);
   const stageHead = stage ? $$('.wrap > h2, .wrap > .lead', stage) : [];
   if (stage && fine) {
     stage.addEventListener('pointermove', (e) => {
@@ -171,7 +174,7 @@
 
   // ─── tilt and magnetic hovers (mouse only) ───
   if (fine) {
-    for (const el of $$('#try .bezel, #inside .demo-stage, #inside .renders figure')) {
+    for (const el of $$('#try .starbox, #inside .demo-stage, #inside .renders figure')) {
       el.setAttribute('data-tilt', '');
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();
@@ -217,9 +220,7 @@
     const hr = hero.getBoundingClientRect();
     if (hr.bottom > -50) {
       const p = clamp01(-hr.top / (hr.height * 0.9));
-      cluster.style.transform = `translateY(${(p * 90).toFixed(1)}px) scale(${(1 - p * 0.16).toFixed(4)}) rotate(${(p * -8).toFixed(2)}deg)`;
-      cluster.style.opacity = (1 - p * 0.6).toFixed(3);
-      hint.style.opacity = (1 - clamp01(p * 3)).toFixed(3);
+      sheetArt.style.transform = `translateY(${(p * 60).toFixed(1)}px)`;
     }
 
     // marquee: drifts on its own, rushes and leans with scroll speed, follows scroll direction

@@ -40,15 +40,18 @@
       if (!node.nodeValue.trim()) continue;
       // one inline wrapper per run of text, so a flex parent (like the logo) still
       // sees a single item instead of spacing every letter out
+      // and letters stay grouped by word, so a line never breaks mid-word
       const run = document.createElement('span');
+      let word = null;
       for (const ch of node.nodeValue) {
-        if (/\s/.test(ch)) { run.appendChild(document.createTextNode(ch)); continue; }
+        if (/\s/.test(ch)) { word = null; run.appendChild(document.createTextNode(ch)); continue; }
+        if (!word) { word = document.createElement('span'); word.style.whiteSpace = 'nowrap'; run.appendChild(word); }
         const c = document.createElement('span');
         c.className = cls;
         c.setAttribute('aria-hidden', 'true');
         make(c, ch, out.length);
         out.push(c);
-        run.appendChild(c);
+        word.appendChild(c);
       }
       node.parentNode.replaceChild(run, node);
     }

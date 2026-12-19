@@ -11,125 +11,261 @@
 <script src="gate.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
+  /* the page is a blue cutting mat with a drawing on it, and a build notebook
+     scattered across it: white pen, yellow highlighter, tape and real photos */
   :root {
-    --ground: #f8f8f8;
-    --ink: #2b2c2f;
-    --muted: #8e8f95;
-    --soft: #ebebeb;
-    --line: #e1e1e4;
-    --card: #ffffff;
-    --display: "Figtree", "Helvetica Neue", Arial, sans-serif;
-    --body: "Nunito", "Varela Round", system-ui, sans-serif;
-    color-scheme: light;
+    --mat: #2a6fdb;
+    --mat-deep: #1f5cc2;
+    --night: #0c1f47;
+    --ink: #ffffff;
+    --ink-soft: rgba(255, 255, 255, .78);
+    --muted: rgba(255, 255, 255, .62);
+    --line: rgba(255, 255, 255, .42);
+    --paper: #fffdf7;
+    --pen: #1d2433;
+    --pen-soft: #5b6273;
+    --hl: #ffe14d;
+    --tape: rgba(255, 232, 140, .82);
+    --mint: #8ff3ea;
+    --card: var(--paper);
+    --soft: #f1efe6;
+    --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+    --body: "Kalam", "Segoe Print", "Comic Sans MS", cursive;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --display: var(--hand);
+    --ground: var(--paper);
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--ground); color: var(--ink); font: 600 17px/1.5 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body { margin: 0; color: var(--ink); font: 400 18px/1.55 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    background-color: var(--mat);
+    background-image:
+      radial-gradient(circle, rgba(255, 255, 255, .34) 1.1px, transparent 1.6px),
+      linear-gradient(rgba(255, 255, 255, .16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, .16) 1px, transparent 1px);
+    background-size: 20px 20px, 100px 100px, 100px 100px;
+    background-position: 10px 10px, 0 0, 0 0; }
   a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-  .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
-  h1, h2 { font-family: var(--display); font-weight: 800; letter-spacing: -.045em; line-height: .9; margin: 0; }
+  :focus-visible { outline: 3px solid var(--hl); outline-offset: 3px; }
+  .wrap { width: min(1120px, 100% - 88px); margin-inline: auto; }
+  h1, h2 { font-family: var(--hand); font-weight: 700; line-height: .92; margin: 0; letter-spacing: -.005em; text-wrap: balance; }
   p { margin: 0; }
+  .mark { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); color: var(--ink); padding: 0 .08em; }
+  .label { font: 500 11px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
-  nav { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
-  .brand { display: flex; align-items: center; gap: 10px; font: 800 20px/1 var(--display); letter-spacing: -.03em; text-decoration: none; }
-  .brand svg { width: 24px; height: 24px; }
-  .navlinks { display: flex; gap: 26px; color: var(--muted); font-size: 16px; }
-  .navlinks a { text-decoration: none; }
-  .navlinks a:hover { color: var(--ink); }
+  /* rulers along the top and left edge of the mat */
+  .rulers { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+  .rulers .rx, .rulers .ry { position: absolute; background: var(--mat-deep); overflow: hidden; }
+  .rulers .rx { left: 0; right: 0; top: 0; height: 26px; border-bottom: 1px solid var(--line);
+    background-image: linear-gradient(90deg, #fff 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.7) 1px, transparent 1px);
+    background-size: 100px 12px, 10px 6px; background-repeat: repeat-x; background-position: 0 100%, 0 100%; }
+  .rulers .ry { top: 0; bottom: 0; left: 0; width: 26px; border-right: 1px solid var(--line);
+    background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(rgba(255,255,255,.7) 1px, transparent 1px);
+    background-size: 12px 100px, 6px 10px; background-repeat: repeat-y; background-position: 100% 0, 100% 0; }
+  .rulers span { position: absolute; font: 500 9px/1 var(--mono); color: #fff; opacity: .85; }
+  .rulers .rx span { top: 4px; transform: translateX(3px); }
+  .rulers .ry span { left: 3px; transform: translateY(3px); }
+  .rulers .corner { position: absolute; left: 0; top: 0; width: 26px; height: 26px; background: var(--mat-deep); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    font: 700 8px/26px var(--mono); text-align: center; color: #fff; }
+  body { padding-left: 26px; padding-top: 26px; }
 
-  /* hero cluster */
-  .hero { display: grid; justify-items: center; gap: 22px; padding: 8px 0 40px; }
-  .cluster { position: relative; width: min(94vw, 880px); aspect-ratio: 1; border-radius: 50%; background: var(--soft); }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 24px 0 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 700 34px/1 var(--hand); text-decoration: none; }
+  .brand svg { width: 26px; height: 26px; }
+  .navlinks { display: flex; gap: 8px; }
+  .navlinks a { font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 9px 12px; border: 1px solid var(--line); background: rgba(255,255,255,.06); }
+  .navlinks a:hover { background: #fff; color: var(--mat); }
+
+  /* ── sheet 1: the hero drawing ── */
+  .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 28px; align-items: center; padding: 34px 0 40px; min-height: 640px; }
+  .hero h1 { font-size: clamp(60px, 7.6vw, 108px); }
+  .hero .lede { margin-top: 26px; max-width: 30ch; font-size: 20px; color: var(--ink-soft); }
+  .hero .lede s { text-decoration-color: var(--hl); text-decoration-thickness: 3px; color: var(--muted); }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font: 700 28px/1 var(--hand); color: var(--pen); text-decoration: none; background: var(--hl);
+    padding: 10px 24px 12px; border: 2.5px solid var(--pen); border-radius: 14px 20px 16px 22px; box-shadow: 5px 5px 0 var(--pen); transition: translate .15s, box-shadow .15s; }
+  .btn:hover { translate: -2px -2px; box-shadow: 7px 7px 0 var(--pen); }
+  .btn.ghost { background: transparent; color: #fff; border-color: #fff; box-shadow: 5px 5px 0 rgba(12, 31, 71, .55); }
+
+  .sheet { position: relative; aspect-ratio: 1 / .94; }
+  .sheet svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .sheet .draw { fill: none; stroke: #fff; stroke-linejoin: round; stroke-linecap: round; }
+  .sheet .dimtext { fill: #fff; font: 500 12px var(--mono); letter-spacing: .06em; }
+  .sheet .handtext { fill: #fff; font: 700 24px var(--hand); }
+  .hero-eye { position: absolute; left: 32%; top: 35.1%; width: 36%; aspect-ratio: 1; border-radius: 50%; background: #000;
+    box-shadow: 0 0 0 7px var(--mat), 0 0 0 9px #fff, 0 0 60px 6px rgba(143, 243, 234, .45); }
+  .hero-eye canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
+  .polaroid { position: absolute; background: #fff; padding: 10px 10px 40px; box-shadow: 0 14px 30px -8px rgba(8, 20, 50, .55); color: var(--pen); }
+  .polaroid img { display: block; width: 100%; height: auto; background: #f8f8f8; }
+  .polaroid p { position: absolute; left: 12px; right: 8px; bottom: 9px; font: 700 clamp(15px, 1.5vw, 21px)/1 var(--hand); white-space: nowrap; }
+  .tape { position: absolute; width: 92px; height: 28px; background: var(--tape); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); z-index: 2; }
+  .hero .polaroid { width: 27%; right: -9%; bottom: -9%; rotate: 6deg; }
+  .hero .polaroid .tape { left: 30%; top: -14px; rotate: -6deg; }
+  .note { position: absolute; width: 210px; padding: 16px 18px 18px; background: var(--hl); color: var(--pen); font: 400 16px/1.5 var(--body);
+    box-shadow: 0 10px 20px -6px rgba(8, 20, 50, .5); }
+  .note b { display: block; font: 700 26px/1 var(--hand); margin-bottom: 4px; }
+  .note .done { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--pen-soft); }
+  .hero .note { left: -7%; top: 6%; rotate: -5deg; }
+
+  .titleblock { position: absolute; right: 0; top: 0; display: grid; grid-template-columns: auto auto; border: 1.5px solid #fff; background: rgba(31, 92, 194, .85); font: 500 9px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+  .titleblock div { padding: 7px 10px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .titleblock div:nth-child(2n) { border-right: 0; }
+  .titleblock div:nth-last-child(-n+2) { border-bottom: 0; }
+  .titleblock .big { grid-column: 1 / -1; border-right: 0; font: 700 13px/1 var(--mono); }
+  .titleblock small { display: block; color: var(--muted); font-size: 8px; margin-bottom: 3px; }
+
+  /* section labels, like sheet numbers on a drawing set */
+  .sheetno { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .sheetno .label { color: #fff; border: 1px solid #fff; padding: 5px 8px; }
+  .sheetno::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .scribble { font: 700 26px/1.1 var(--hand); color: var(--hl); }
+
+  /* ── detail b: the crowd of rolled eyes ── */
+  .crowd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 40px; align-items: center; padding: 60px 0 20px; }
+  .crowd h2 { font-size: clamp(52px, 6vw, 84px); }
+  .crowd .copy p { margin-top: 18px; color: var(--ink-soft); max-width: 34ch; }
+  .crowd .scribble { margin-top: 22px; rotate: -3deg; }
+  .cluster-wrap { position: relative; }
+  .cluster-wrap::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1.5px dashed rgba(255, 255, 255, .7); pointer-events: none; }
+  .cluster { position: relative; width: 100%; aspect-ratio: 1; border-radius: 50%; background: rgba(12, 31, 71, .32); box-shadow: inset 0 0 0 1.5px #fff; }
+  .cluster-wrap .callout { position: absolute; right: 0; top: -40px; font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
   .bubble { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; background: #000; padding: 0; border: 0; overflow: hidden; cursor: pointer; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
   .bubble:hover { transform: translate(-50%, -50%) scale(1.05); }
   .bubble canvas { display: block; width: 100%; height: 100%; }
-  .hint { color: var(--muted); font-size: 15px; text-align: center; }
+  .hint { color: var(--muted); font-size: 15px; margin-top: 26px; text-align: center; }
 
-  /* story */
-  .story { padding: 90px 0 40px; display: grid; gap: 1.2em; font-size: clamp(22px, 2.7vw, 34px); line-height: 1.3; letter-spacing: -.012em; max-width: 1000px; }
-  .story p:first-child { font-weight: 800; }
+  /* tape strip */
+  .marquee { padding: 46px 0 26px; overflow: hidden; user-select: none; }
+  .mq-row { white-space: nowrap; }
+  .mq-row:first-child { background: var(--tape); color: var(--pen); rotate: -1.6deg; margin: 0 -40px; padding: 4px 0 8px; box-shadow: 0 6px 14px -6px rgba(8, 20, 50, .45); }
+  .mq-track { display: inline-flex; align-items: center; gap: .32em; will-change: transform; font: 700 clamp(48px, 7.5vw, 104px)/1.02 var(--hand); }
+  .mq-track i { flex: none; width: .42em; height: .42em; background: center / contain no-repeat
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='none' stroke='%231d2433' stroke-width='2.2' stroke-linejoin='round' d='M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z'/></svg>"); }
+  .mq-outline { margin-top: 18px; }
+  .mq-outline .mq-track { font: 500 clamp(20px, 2.4vw, 30px)/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+  .mq-outline .mq-track i { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='none' stroke='white' stroke-width='2' stroke-linejoin='round' d='M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z'/></svg>"); }
+
+  /* the story, handwritten on a page of the notebook */
+  .story-page { position: relative; margin: 60px 0 0; padding: 56px 64px 60px 96px; color: var(--pen);
+    box-shadow: 0 30px 50px -24px rgba(8, 20, 50, .6);
+    background: linear-gradient(90deg, transparent 70px, rgba(226, 80, 80, .5) 70px, rgba(226, 80, 80, .5) 72px, transparent 72px), var(--paper); }
+  .story-page .tape { top: -14px; }
+  .story-page .tape.l { left: 12%; rotate: -5deg; }
+  .story-page .tape.r { right: 12%; rotate: 4deg; }
+  .story { display: grid; gap: 28px; font-size: clamp(20px, 2.1vw, 27px); line-height: 1.5; }
+  .story p:first-child { font-weight: 700; }
+  .story a { color: var(--mat); }
+  .story .sw { transition: opacity .25s linear; }
 
   /* eye looks */
-  .looks { padding: 110px 0 56px; display: grid; gap: 34px; }
-  .looks h2 { font-size: clamp(76px, 12vw, 136px); }
-  .bar { display: flex; align-items: center; justify-content: space-between; width: min(100%, 620px); background: var(--ink); color: #fff; text-decoration: none; padding: 26px 32px; font: 700 clamp(26px, 3.2vw, 36px)/1 var(--display); letter-spacing: -.03em; transition: background .2s; }
-  .bar:hover { background: #000; }
+  .looks { padding: 100px 0 40px; display: grid; gap: 26px; }
+  .looks h2 { font-size: clamp(72px, 11vw, 140px); }
+  .bar { display: flex; align-items: center; justify-content: space-between; width: min(100%, 560px); background: #fff; color: var(--pen); text-decoration: none; padding: 18px 26px;
+    font: 700 clamp(28px, 3vw, 36px)/1 var(--hand); border: 2.5px solid var(--pen); box-shadow: 6px 6px 0 var(--night); transition: translate .15s, box-shadow .15s; }
+  .bar:hover { translate: -2px -2px; box-shadow: 8px 8px 0 var(--night); }
   .bar .go { display: inline-flex; align-items: center; gap: 12px; }
-  .bar svg { width: .8em; height: .8em; }
-  .bar .count { color: #9a9ba1; font-variant-numeric: tabular-nums; }
+  .bar svg { width: .7em; height: .7em; }
+  .bar .count { font: 700 18px/1 var(--mono); color: var(--mat); font-variant-numeric: tabular-nums; }
 
-  /* try it */
-  .section { padding: 110px 0; border-top: 1px solid var(--line); }
-  .section h2 { font-size: clamp(54px, 8vw, 96px); margin-bottom: 22px; }
-  .section .lead { font-size: clamp(19px, 2vw, 24px); line-height: 1.4; color: var(--lead, #55565c); max-width: 44ch; margin-bottom: 48px; }
+  .ribbon { display: grid; gap: 18px; padding: 20px 0 110px; overflow: hidden; }
+  .rb-row { white-space: nowrap; }
+  .rb-track { display: inline-flex; gap: 18px; will-change: transform; }
+  .rb-eye { flex: none; width: clamp(78px, 8.5vw, 112px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #000;
+    box-shadow: 0 0 0 4px var(--mat), 0 0 0 5.5px #fff; transition: scale .45s cubic-bezier(.3, 1.6, .5, 1); }
+  .rb-eye:hover { scale: 1.14; }
+  .rb-eye img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+
+  /* ── sheet 3: what he does, on a dark sheet that opens from his screen ── */
+  .section { padding: 100px 0; }
+  .section h2 { font-size: clamp(56px, 7.5vw, 100px); margin-bottom: 18px; }
+  .section .lead { font-size: clamp(19px, 1.9vw, 23px); line-height: 1.45; color: var(--lead, var(--ink-soft)); max-width: 46ch; margin-bottom: 44px; }
+  .section .lead a { color: var(--hl); text-underline-offset: 4px; }
   .try { display: grid; grid-template-columns: 1fr 400px; gap: 56px; align-items: start; }
-  .reactions { display: grid; gap: 10px; }
-  .reaction { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--ink);
-    background: var(--card); border: 2px solid transparent; border-radius: 18px; padding: 18px 22px; cursor: pointer; box-shadow: 0 1px 0 var(--line); }
-  .reaction:hover { border-color: var(--line); }
-  .reaction[aria-pressed="true"] { border-color: var(--ink); }
-  .reaction .if { font: 800 20px/1.2 var(--body); }
-  .reaction .then { color: var(--muted); grid-column: 1; }
-  .reaction .sensor { grid-row: 1 / span 2; grid-column: 2; font: 700 13px/1 var(--display); color: var(--muted); background: var(--soft); padding: 7px 10px; border-radius: 999px; }
+  .reactions { display: grid; gap: 14px; }
+  .reaction { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--pen);
+    background: var(--paper); border: 2.5px solid var(--paper); border-radius: 4px; padding: 16px 22px; cursor: pointer; box-shadow: 4px 4px 0 rgba(8, 20, 50, .45);
+  }
+  .reaction:hover { border-color: var(--hl); }
+  .reaction[aria-pressed="true"] { border-color: var(--pen); background-color: var(--hl); box-shadow: 6px 6px 0 rgba(8, 20, 50, .6); }
+  .reaction .if { font: 700 26px/1.05 var(--hand); }
+  .reaction .then { color: var(--pen-soft); grid-column: 1; font-size: 16px; }
+  .reaction .sensor { grid-row: 1 / span 2; grid-column: 2; font: 500 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--pen); border: 1.5px solid var(--pen); padding: 6px 8px; }
   .rare { margin-top: 34px; display: grid; gap: 12px; }
-  .rare .label { color: var(--muted); font-size: 15px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { font: 700 15px/1 var(--body); padding: 10px 14px; border-radius: 999px; border: 0; background: var(--soft); color: var(--ink); cursor: pointer; }
-  .chip:hover { background: #dfdfe2; }
-  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
-  .sticky { position: sticky; top: 28px; display: grid; justify-items: center; gap: 16px; }
-  .bezel { width: 100%; aspect-ratio: 1; border-radius: 50%; padding: 4.5%;
-    position: relative;
-    background:
-      radial-gradient(circle at 30% 20%, rgba(255,255,255,.6), rgba(255,255,255,0) 18%),
-      radial-gradient(circle at 74% 84%, rgba(160,200,230,.35), rgba(160,200,230,0) 20%),
-      conic-gradient(from 200deg, #0d0e11, #5a5d67, #121317, #b9bcc5, #16171b, #44474f, #0d0e11, #7c7f89, #0d0e11);
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), inset 0 -8px 16px rgba(0,0,0,.55), 0 30px 60px -28px rgba(0,0,0,.5); }
-  /* the glass: glowing mint rim, depth toward the edge, a soft glare */
-  .bezel canvas { display: block; width: 100%; height: 100%; border-radius: 50%; background: #000;
-    box-shadow: 0 0 0 3px rgba(143,243,234,.85), 0 0 22px 3px rgba(143,243,234,.45); }
-  .bezel::after { content: ""; position: absolute; inset: 4.5%; border-radius: 50%; pointer-events: none;
-    background: radial-gradient(circle at 32% 24%, rgba(255,255,255,.16), rgba(255,255,255,0) 42%), radial-gradient(circle, rgba(0,0,0,0) 62%, rgba(0,0,0,.45)); }
-  .readout { color: var(--muted); font-size: 15px; min-height: 1.5em; }
+  .rare .label { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { font: 700 21px/1 var(--hand); padding: 7px 14px 9px; border: 0; background: var(--tape); color: var(--pen); cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, .15); }
+  .chip:nth-child(3n) { rotate: -2deg; } .chip:nth-child(3n+1) { rotate: 1.5deg; }
+  .chip:hover { background: var(--hl); }
+  .chip[aria-pressed="true"] { background: var(--mint); color: #06292c; }
+  .sticky { position: sticky; top: 50px; display: grid; justify-items: center; gap: 16px; }
+  /* the whole star, straight on, with the live screen laid into its opening */
+  .starbox { position: relative; width: 100%; aspect-ratio: 1; }
+  .starbox img { pointer-events: none; }
+  .starbox img { display: block; width: 100%; height: auto; }
+  .starbox canvas { position: absolute; left: 50%; top: 50%; width: 46%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #000;
+    box-shadow: 0 0 0 2px rgba(143,243,234,.85), 0 0 26px 4px rgba(143,243,234,.45); }
+  .readout { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); min-height: 1.5em; }
 
-  /* inside */
+  /* ── sheet 4: what's inside ── */
   .inside { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
-  .parts { display: grid; }
-  .part { position: relative; display: grid; grid-template-columns: 190px 1fr; gap: 16px; padding: 16px 0; }
-  .part::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); transform-origin: 0 50%; }
-  .part b { font-weight: 800; }
-  .part span { color: var(--muted); }
-  .renders { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .renders figure { margin: 0; background: var(--card); border-radius: 18px; overflow: hidden; box-shadow: 0 1px 0 var(--line); }
+  .parts { display: grid; border: 1.5px solid #fff; }
+  .part { position: relative; display: grid; grid-template-columns: 44px 180px 1fr; gap: 14px; padding: 14px 16px; align-items: baseline; }
+  .part + .part { border-top: 1px solid var(--line); }
+  .part::before { counter-increment: part; content: counter(part, decimal-leading-zero); font: 500 11px/1 var(--mono); color: var(--hl); }
+  .parts { counter-reset: part; }
+  .part::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--hl); transform-origin: 0 50%; transform: scaleX(0); }
+  .part b { font: 700 24px/1 var(--hand); }
+  .part span { color: var(--ink-soft); font-size: 16px; }
+  .renders { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 30px; }
+  .renders figure { position: relative; margin: 0; background: #fff; padding: 10px 10px 0; box-shadow: 0 14px 30px -10px rgba(8, 20, 50, .55); overflow: visible; }
+  .renders figure:first-child { rotate: -3deg; } .renders figure:last-child { rotate: 2.5deg; }
+  .renders .imgbox { overflow: hidden; }
   .renders img { display: block; width: 100%; height: auto; transform: translateY(var(--py, 0px)) scale(1.1); }
-  .renders figcaption { position: relative; padding: 10px 14px 12px; color: var(--muted); font-size: 14px; background: var(--card); }
-  .dims { margin-top: 18px; color: var(--muted); }
-  .dims b { color: var(--ink); }
-  .demo { margin: 0 0 14px; }
-  .demo-stage { position: relative; aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: #f8f8f8; }
+  .renders figcaption { position: relative; padding: 8px 4px 12px; color: var(--pen); font: 700 21px/1 var(--hand); background: #fff; }
+  .renders .tape { left: 34%; top: -14px; rotate: -4deg; }
+  .dims { margin-top: 26px; color: var(--ink-soft); font-size: 16px; }
+  .dims b { font: 700 13px/1 var(--mono); color: #fff; background: rgba(12, 31, 71, .4); border: 1px solid #fff; padding: 4px 8px; margin-right: 6px; }
+  .demo { margin: 0; background: #fff; padding: 12px; box-shadow: 0 14px 30px -10px rgba(8, 20, 50, .55); rotate: 1deg; }
+  .demo-stage { position: relative; aspect-ratio: 1; overflow: hidden; background: #f8f8f8; }
   .demo-stage img { display: block; width: 100%; height: auto; }
   .demo-stage canvas { position: absolute; left: 50%; top: 50%; width: 31.8%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #000;
     box-shadow: 0 0 0 2px rgba(143,243,234,.85), 0 0 16px 2px rgba(143,243,234,.4); }
-  .demo figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 2px 0; color: var(--muted); font-size: 15px; }
+  .demo figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 2px 2px; color: var(--pen); font: 700 22px/1 var(--hand); }
+  .demo .chip { font-size: 19px; }
 
-  footer { border-top: 1px solid var(--line); padding: 36px 0 60px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; color: var(--muted); font-size: 15px; }
+  footer { border-top: 1.5px solid #fff; padding: 30px 0 50px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; color: var(--ink-soft); font-size: 16px; }
+  .pref { font: 500 11px/1 var(--mono); letter-spacing: .1em; color: var(--pen); background: var(--hl); border: 0; padding: 4px 8px; cursor: pointer; }
+  .pref[aria-pressed="false"] { background: rgba(255, 255, 255, .25); color: #fff; }
+  .wordmark { padding: 10px 0 0; margin-bottom: -.12em; overflow: hidden; white-space: nowrap; text-align: center; user-select: none;
+    font: 700 clamp(70px, 17vw, 250px)/.9 var(--hand); color: transparent; -webkit-text-stroke: 2px rgba(255, 255, 255, .8); }
 
-  #cursor-ball { position: fixed; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; pointer-events: none; z-index: 50;
-    background: radial-gradient(circle at 70% 70%, #f3f3f5 0%, #b9bac0 45%, #6c6d73 100%); opacity: .85; mix-blend-mode: multiply; will-change: transform; }
+  #cursor-ball { position: fixed; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; pointer-events: none; z-index: 50;
+    border: 1.5px solid #fff; background: rgba(255, 225, 77, .25); will-change: transform; }
 
-  @media (max-width: 880px) {
-    .try, .inside { grid-template-columns: 1fr; }
+  @media (max-width: 920px) {
+    .wrap { width: calc(100% - 40px); }
+    .hero, .crowd, .try, .inside { grid-template-columns: 1fr; }
+    .hero { min-height: 0; }
+    .sheet { width: min(100%, 520px); margin: 20px auto 30px; }
+    .hero .note { display: none; }
+    .titleblock { display: none; }
     .sticky { position: static; order: -1; }
-    .bezel { width: min(100%, 340px); }
+    .starbox { width: min(100%, 400px); margin: 0 auto; }
     .navlinks a:not(.keep) { display: none; }
-    .part { grid-template-columns: 1fr; gap: 2px; }
-    .story { padding-top: 60px; }
-    .looks, .section { padding: 80px 0; }
+    .part { grid-template-columns: 34px 1fr; }
+    .part span { grid-column: 2; }
+    .story-page { padding: 40px 24px 40px 56px; background: linear-gradient(90deg, transparent 38px, rgba(226,80,80,.5) 38px, rgba(226,80,80,.5) 40px, transparent 40px), var(--paper); }
+    .looks, .section { padding: 70px 0; }
   }
+  @media (max-width: 560px) {
+    .rulers { display: none; }
+    body { padding: 0; }
+  }
+
   /* first-visit intro (intro.js) */
   #intro { display: none; }
   html.intro-on, html.intro-on body { overflow: hidden; }
@@ -138,85 +274,41 @@
   #intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   #intro.fade { opacity: 0; transition: opacity .35s; }
   #intro .leap { position: absolute; left: 50%; bottom: max(9vh, 44px); display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
-    font: 800 clamp(19px, 2.4vw, 26px)/1 var(--display); letter-spacing: -.025em; color: var(--ink); background: var(--ground);
-    border: 0; border-radius: 999px; padding: 20px 28px; cursor: pointer;
+    font: 700 clamp(26px, 3vw, 34px)/1 var(--hand); color: var(--pen); background: var(--paper);
+    border: 0; border-radius: 999px; padding: 16px 30px 18px; cursor: pointer;
     box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 18px 60px -14px rgba(255, 240, 210, .5);
     opacity: 0; pointer-events: none; transform: translate(-50%, 18px); transition: opacity .5s, transform .55s cubic-bezier(.3, 1.6, .5, 1), background .2s; }
-  #intro .leap svg { width: .8em; height: .8em; }
+  #intro .leap svg { width: .7em; height: .7em; }
   #intro .leap.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
   #intro .leap.show:hover { background: #fff; transform: translate(-50%, -2px); }
   #intro .leap.gone { opacity: 0; pointer-events: none; transform: translate(-50%, 10px) scale(.96); transition-duration: .2s; }
   #intro .intro-opts { position: absolute; top: 12px; right: 12px; display: flex; flex-wrap: wrap; justify-content: flex-end; }
-  #intro .skip { font: 700 14px/1 var(--body); color: #8e8f95; background: none; border: 0; padding: 12px 12px; cursor: pointer; }
-  .pref { font: inherit; color: var(--ink); background: var(--soft); border: 0; border-radius: 999px; padding: 2px 10px; cursor: pointer; }
-  .pref[aria-pressed="false"] { color: var(--muted); }
-  #intro .skip:hover { color: var(--ground); }
-  #intro :focus-visible { outline-color: var(--ground); }
+  #intro .skip { font: 500 12px/1 var(--mono); letter-spacing: .08em; color: #8e8f95; background: none; border: 0; padding: 12px 12px; cursor: pointer; }
+  #intro .skip:hover { color: #fff; }
+  #intro :focus-visible { outline-color: #fff; }
 
   /* ── motion (motion.js). Everything here is the finished, readable state
         unless html.motion is set, which reduced motion never sets. ── */
   .progress { position: fixed; left: 0; top: 0; z-index: 70; width: 100%; height: 3px; pointer-events: none;
-    transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #2b2c2f, #a9acb5 55%, #2b2c2f); }
-
-  .cluster { transform-origin: 50% 35%; }
+    transform-origin: 0 50%; transform: scaleX(0); background: var(--hl); }
+  .cluster { transform-origin: 50% 50%; }
   .motion .bubble { scale: 0; }
   .motion .hero-go .bubble { animation: bubble-in .95s cubic-bezier(.3, 1.45, .5, 1) var(--d, 0ms) both; }
   @keyframes bubble-in { from { scale: 0; } to { scale: 1; } }
+  /* the hero drawing traces itself in */
+  .motion .sheet .draw.trace { stroke-dasharray: var(--len, 2000); stroke-dashoffset: var(--len, 2000); }
+  .motion .sheet.drawn .draw.trace { transition: stroke-dashoffset 1.6s cubic-bezier(.6, 0, .2, 1) var(--td, 0ms); stroke-dashoffset: 0; }
+  .motion .sheet .pop { opacity: 0; translate: 0 14px; }
+  .motion .sheet.drawn .pop { opacity: 1; translate: 0 0; transition: opacity .6s ease var(--td, 0ms), translate .8s cubic-bezier(.3, 1.5, .5, 1) var(--td, 0ms); }
 
-  /* the kinetic band under the hero */
-  .marquee { padding: 34px 0 6px; overflow: hidden; user-select: none; }
-  .mq-row { white-space: nowrap; }
-  .mq-track { display: inline-flex; align-items: center; gap: .32em; will-change: transform;
-    font: 800 clamp(54px, 9.5vw, 148px)/1.02 var(--display); letter-spacing: -.055em; }
-  .mq-track i { flex: none; width: .58em; height: .58em; background: center / contain no-repeat
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238a8d97'/><stop offset='.38' stop-color='%2315161a'/><stop offset='.58' stop-color='%23a9acb5'/><stop offset='.8' stop-color='%231b1c21'/><stop offset='1' stop-color='%2355585f'/></linearGradient></defs><path fill='url(%23g)' d='M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z'/></svg>"); }
-  .mq-outline .mq-track { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
-
-  /* story: words light up as you read down (opacity set by motion.js) */
-  .story .sw { transition: opacity .25s linear; }
-
-  /* the eye-look ribbon */
-  .ribbon { display: grid; gap: 16px; padding: 0 0 120px; overflow: hidden; }
-  .rb-row { white-space: nowrap; }
-  .rb-track { display: inline-flex; gap: 16px; will-change: transform; }
-  .rb-eye { flex: none; width: clamp(78px, 8.5vw, 116px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #000;
-    box-shadow: 0 0 0 4px #1b1c21, 0 0 0 5px rgba(255, 255, 255, .22), 0 16px 26px -16px rgba(0, 0, 0, .6);
-    transition: scale .45s cubic-bezier(.3, 1.6, .5, 1); }
-  .rb-eye:hover { scale: 1.14; }
-  .rb-eye img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
-
-  /* "what he does" plays on a dark stage that irises open from his screen */
-  .stage { position: relative; isolation: isolate; color: var(--ink); }
-  .stage-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(520px circle at var(--mx, 75%) var(--my, 35%), rgba(255, 244, 222, .08), transparent 62%), #08080b; }
-  .motion .stage-bg { clip-path: circle(0px at 75% 40%); }
-  .stage.dark { --ink: #f1f1f4; --muted: #8b8c93; --card: #121318; --soft: #1d1e23; --line: rgba(255, 255, 255, .07); --lead: #a9aab1; }
-  .stage h2, .stage .lead, .stage .readout, .stage .label, .reaction, .reaction .sensor, .chip {
-    transition: color .5s, background-color .5s, border-color .5s, box-shadow .5s; }
-  .stage.dark .reaction { box-shadow: none; }
-  .stage.dark .reaction:hover { border-color: rgba(255, 255, 255, .14); }
-  .stage.dark .reaction[aria-pressed="true"] { border-color: #8ff3ea; }
-  .stage.dark .chip:hover { background: #26272d; }
-  .stage.dark .chip[aria-pressed="true"] { background: #8ff3ea; color: #06292c; }
-  .stage.dark .bezel { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2), inset 0 -8px 16px rgba(0, 0, 0, .55), 0 0 90px -12px rgba(143, 243, 234, .35); }
-  .on-stage #cursor-ball { mix-blend-mode: screen; opacity: .35; }
-
-  /* reveals, tilt and magnetic hovers */
   .motion .reveal { opacity: 0; translate: 0 28px; transition: opacity .8s ease var(--rd, 0ms), translate 1s cubic-bezier(.16, 1, .3, 1) var(--rd, 0ms); }
   .motion .reveal.in { opacity: 1; translate: 0 0; }
-  .motion .part::after { transform: scaleX(0); transition: transform 1.1s cubic-bezier(.16, 1, .3, 1) var(--rd, 0ms); }
-  .motion .part.in::after { transform: scaleX(1); }
+  .motion .part.in::after { transform: scaleX(1); transition: transform 1.1s cubic-bezier(.16, 1, .3, 1) var(--rd, 0ms); }
+  .part.in::after { opacity: 0; transition: opacity .8s ease 1.2s, transform 1.1s cubic-bezier(.16, 1, .3, 1) var(--rd, 0ms); }
   [data-tilt] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
   [data-magnetic] { transition: translate .5s cubic-bezier(.3, 1.6, .5, 1); }
 
-  /* the sign-off */
-  .wordmark { padding: 26px 0 0; margin-bottom: -.1em; overflow: hidden; white-space: nowrap; text-align: center; user-select: none;
-    font: 800 clamp(56px, 15vw, 232px)/.86 var(--display); letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1.8px #a3a4ab; }
-
-  @media (max-width: 880px) {
-    .marquee { padding-top: 10px; }
-    .ribbon { padding-bottom: 80px; }
-  }
+  @media (max-width: 920px) { .marquee { padding-top: 20px; } .ribbon { padding-bottom: 80px; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bubble { transition: none; } }
 </style>
 </head>
@@ -231,11 +323,12 @@
     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 <div id="cursor-ball" aria-hidden="true"></div>
+<div class="rulers" aria-hidden="true"><div class="rx" id="ruler-x"></div><div class="ry" id="ruler-y"></div><div class="corner">cm</div></div>
 
 <div class="wrap">
   <nav>
     <a class="brand" href="#top">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="brand-chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a8d97"/><stop offset=".38" stop-color="#15161a"/><stop offset=".58" stop-color="#a9acb5"/><stop offset=".8" stop-color="#1b1c21"/><stop offset="1" stop-color="#55585f"/></linearGradient></defs><path fill="url(#brand-chrome)" d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></svg>
       starboy diy
     </a>
     <div class="navlinks">
@@ -243,13 +336,61 @@
       <a href="sandbox.html">sandbox</a>
       <a href="console.html">console</a>
       <a href="eyes.html" target="_blank" rel="noopener">eye looks</a>
-      <a href="#inside">what's inside</a>    </div>
+      <a href="#inside">what's inside</a>
+    </div>
   </nav>
 
   <header class="hero" id="top">
-    <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">starboy diy</h1>
-    <div class="cluster" id="cluster" role="group" aria-label="a crowd of starboy eyes watching your cursor"></div>
-    <p class="hint" id="hint">every little guy rolled his own eyes · tap one to reroll it · hover a sleepy one to wake him up</p>
+    <div>
+      <div class="sheetno"><span class="label">sheet 1 · overview</span></div>
+      <h1>i'm building a <span class="mark">tiny pet</span> from scratch</h1>
+      <p class="lede">a chrome star keychain with a round screen for an eye. shake him and he gets dizzy. <s>yell at him</s> ok fine, yell at him, he panics. 400 eye looks, some of them 0.04% rare.</p>
+      <div class="cta">
+        <a class="btn" href="#try" data-magnetic>try him live →</a>
+        <a class="btn ghost" href="#inside" data-magnetic>see the drawings</a>
+      </div>
+    </div>
+
+    <div class="sheet" id="sheet">
+      <svg viewBox="0 0 600 564" aria-hidden="true">
+        <!-- the star, traced from the cad outline -->
+        <path class="draw trace" id="star-outline" stroke-width="2.6" style="--td:0ms"/>
+        <path class="draw trace" id="star-inner" stroke-width="1.2" opacity=".55" style="--td:250ms"/>
+        <!-- centre lines and the screen opening -->
+        <g class="draw pop" stroke-width="1" opacity=".6" style="--td:500ms" stroke-dasharray="16 5 3 5">
+          <line x1="300" y1="44" x2="300" y2="540"/><line x1="40" y1="306" x2="560" y2="306"/>
+        </g>
+        <!-- dimensions -->
+        <g class="pop" style="--td:900ms">
+          <g class="draw" stroke-width="1.1">
+            <line x1="70" y1="40" x2="530" y2="40"/><line x1="70" y1="30" x2="70" y2="150"/><line x1="530" y1="30" x2="530" y2="150"/>
+            <line x1="574" y1="64" x2="574" y2="512"/><line x1="520" y1="64" x2="584" y2="64"/><line x1="470" y1="512" x2="584" y2="512"/>
+          </g>
+          <path d="M70 40l11-4.5v9zM530 40l-11-4.5v9zM574 64l-4.5 11h9zM574 512l-4.5-11h9z" fill="#fff"/>
+          <text class="dimtext" x="300" y="30" text-anchor="middle">64.0 mm</text>
+          <text class="dimtext" x="590" y="290" transform="rotate(90 590 290)" text-anchor="middle">61.0 mm</text>
+        </g>
+        <!-- keyring hole callout -->
+        <g class="pop" style="--td:1200ms">
+          <circle class="draw" cx="484" cy="246" r="17" stroke-width="1.8"/>
+          <path class="draw" d="M498 236 L548 186 L604 186" stroke-width="1.1"/>
+          <text class="dimtext" x="550" y="178">Ø5 keyring</text>
+        </g>
+        <g class="pop" style="--td:1450ms">
+          <path class="draw" d="M96 470 C 70 430, 90 400, 150 392" stroke-width="2.2"/>
+          <path class="draw" d="M138 384 L151 392 L139 402" stroke-width="2.2"/>
+          <text class="handtext" x="0" y="500">3 sensors in here!</text>
+        </g>
+      </svg>
+      <div class="hero-eye pop" style="--td:700ms"><canvas id="hero-eye" width="240" height="240" aria-label="starboy's eyes, following your cursor"></canvas></div>
+      <figure class="polaroid pop" style="--td:1650ms"><span class="tape"></span><img src="shell_front.png" width="900" height="900" alt="3d render of the black chrome star with its round screen and keyring"><p>rev c (3rd try lol)</p></figure>
+      <div class="note pop" style="--td:1850ms"><b>todo</b><span class="done">☑ cad the shell</span><br><span class="done">☑ write the eye code</span><br>☐ parts arrive<br>☐ solder everything</div>
+      <div class="titleblock pop" style="--td:1100ms">
+        <div class="big">starboy diy</div>
+        <div><small>drawn by</small>sripad</div><div><small>rev</small>c</div>
+        <div><small>scale</small>2 : 1</div><div><small>sheet</small>1 / 4</div>
+      </div>
+    </div>
   </header>
 </div>
 
@@ -259,18 +400,35 @@
 </div>
 
 <div class="wrap">
-  <section class="story" aria-label="about starboy diy" data-scrub>
-    <p>starboy diy is a tiny wearable pet i built by hand. he clips onto your belt loop and acts like he's actually alive.</p>
-    <p>he feels the world through an accelerometer, a temperature sensor and a microphone. make a loud noise and he gets anxious. take him somewhere cold and he shivers. shake him and he gets dizzy, then mad at you. ignore him long enough and he dozes off and dreams.</p>
-    <p>every star rolls his own eyes the first time he turns on. there are 400 looks, 100 colorways across 4 eye shapes, each with its own rarity. once he rolls, those eyes are his forever.</p>
-    <p>he runs completely on his own. no app, no wifi, no account. just a thumb-sized esp32 board, a round 1.28" screen and a little battery, packed into a 20.5mm chrome shell i designed and 3d printed myself.</p>
-    <p>every part of him, from the shell to the firmware to the eyes, i designed and built myself. he's an unofficial fan build inspired by <a href="https://lilguy.net">creature's starboy</a>, not something i sell.</p>
+  <section class="crowd" aria-labelledby="crowd-title">
+    <div class="copy">
+      <div class="sheetno"><span class="label">detail b · the eyes</span></div>
+      <h2 id="crowd-title" data-fx="heading">every star rolls his own eyes</h2>
+      <p>the first time he turns on, he rolls one of 400 looks: 100 colorways across 4 eye shapes. once he rolls, those eyes are his forever.</p>
+      <p class="scribble">← tap one to reroll it</p>
+    </div>
+    <div class="cluster-wrap">
+      <span class="callout label" style="color:#fff">detail b · 1:1</span>
+      <div class="cluster" id="cluster" role="group" aria-label="a crowd of starboy eyes watching your cursor"></div>
+      <p class="hint" id="hint">hover a sleepy one to wake him up</p>
+    </div>
   </section>
 
+  <div class="story-page">
+    <span class="tape l"></span><span class="tape r"></span>
+    <section class="story" aria-label="about starboy diy" data-scrub>
+      <p>starboy diy is a tiny wearable pet i built by hand. he clips onto your belt loop and acts like he's actually alive.</p>
+      <p>he feels the world through an accelerometer, a temperature sensor and a microphone. make a loud noise and he gets anxious. take him somewhere cold and he shivers. shake him and he gets dizzy, then mad at you. ignore him long enough and he dozes off and dreams.</p>
+      <p>he runs completely on his own. no app, no wifi, no account. just a thumb-sized esp32 board, a round 1.28" screen and a little battery, packed into a 20.5mm chrome shell i designed and 3d printed myself.</p>
+      <p>every part of him, from the shell to the firmware to the eyes, i designed and built myself. he's an unofficial fan build inspired by <a href="https://lilguy.net">creature's starboy</a>, not something i sell.</p>
+    </section>
+  </div>
+
   <section class="looks" aria-labelledby="looks-title">
-    <h2 id="looks-title" data-fx="heading">eye looks</h2>
+    <div class="sheetno"><span class="label">sheet 2 · eye looks</span></div>
+    <h2 id="looks-title" data-fx="heading">400 eye looks</h2>
     <a class="bar" href="eyes.html" target="_blank" rel="noopener">
-      <span class="go">view all <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9" fill="none" stroke="#9a9ba1" stroke-width="3" stroke-linecap="square"/></svg></span>
+      <span class="go">see every one <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
       <span class="count">400</span>
     </a>
   </section>
@@ -278,9 +436,9 @@
 
 <div class="ribbon" id="ribbon" aria-hidden="true"></div>
 
-<section class="section stage" id="try">
-  <div class="stage-bg" aria-hidden="true"></div>
+<section class="section" id="try">
   <div class="wrap">
+    <div class="sheetno"><span class="label">sheet 3 · behaviour</span></div>
     <h2 data-fx="heading">what he does</h2>
     <p class="lead" data-fx="text">tap a reaction and watch the screen. it's the same animation code that runs on the real star. want to be his sensors yourself? try the <a href="sandbox.html">sensor sandbox</a>.</p>
     <div class="try">
@@ -292,7 +450,7 @@
         </div>
       </div>
       <div class="sticky">
-        <div class="bezel"><canvas id="try-eye" width="240" height="240" aria-label="starboy's screen showing the selected reaction"></canvas></div>
+        <div class="starbox"><img src="shell_cut.png" width="900" height="900" alt=""><canvas id="try-eye" width="240" height="240" aria-label="starboy's screen showing the selected reaction"></canvas></div>
         <p class="readout" id="try-readout" aria-live="polite">idle · looking around</p>
       </div>
     </div>
@@ -301,18 +459,21 @@
 
 <section class="section" id="inside">
   <div class="wrap">
+    <div class="sheetno"><span class="label">sheet 4 · parts</span></div>
     <h2 data-fx="heading">what's inside</h2>
-    <p class="lead" data-fx="text">everything is hand-wired with no custom circuit board, so it all folds into a shell thinner than your thumb.</p>
+    <p class="lead" data-fx="text">everything is hand-wired on a little prototype board, so it all folds into a shell thinner than your thumb.</p>
     <div class="inside">
       <div>
         <div class="parts">
-          <div class="part"><b>seeed xiao esp32c3</b><span>the brain. thumbnail-sized and charges the battery over usb-c</span></div>
+          <div class="part"><b>xiao esp32c3</b><span>the brain. thumbnail-sized and charges the battery over usb-c</span></div>
           <div class="part"><b>1.28" round screen</b><span>240×240 pixels. this is his face</span></div>
           <div class="part"><b>mpu6050</b><span>feels shaking and tilting</span></div>
           <div class="part"><b>ds18b20</b><span>pokes out of a tiny vent to feel the air temperature</span></div>
           <div class="part"><b>max4466 mic</b><span>hears loud sounds</span></div>
           <div class="part"><b>320mah battery</b><span>about 4 hours a charge, and he dims himself when sleepy</span></div>
-        </div>      </div>
+        </div>
+        <p class="dims"><b>64 × 61 × 20.5 mm</b> keyring hole through the point · printed in petg, sanded, primed and sprayed chrome</p>
+      </div>
       <div>
         <figure class="demo">
           <div class="demo-stage">
@@ -322,10 +483,9 @@
           <figcaption><span id="demo-name"></span><button class="chip" type="button" id="demo-next">next colorway</button></figcaption>
         </figure>
         <div class="renders">
-          <figure><img src="shell_front.png" width="900" height="900" alt="3d render of the black chrome star front with the round screen and a keyring through its point" loading="lazy"><figcaption>front · screen and keyring</figcaption></figure>
-          <figure><img src="shell_back.png" width="900" height="900" alt="3d render of the star shell back with the engraved sripadbuilds medallion" loading="lazy"><figcaption>back · engraved medallion</figcaption></figure>
+          <figure><span class="tape"></span><div class="imgbox"><img src="shell_front.png" width="900" height="900" alt="3d render of the black chrome star front with the round screen and a keyring through its point" loading="lazy"></div><figcaption>front · screen + keyring</figcaption></figure>
+          <figure><span class="tape"></span><div class="imgbox"><img src="shell_back.png" width="900" height="900" alt="3d render of the star shell back with the engraved sripadbuilds medallion" loading="lazy"></div><figcaption>back · my medallion</figcaption></figure>
         </div>
-        <p class="dims"><b>64 × 61 × 20.5 mm</b> · keyring hole through the point · printed in petg, sanded, primed and sprayed chrome</p>
       </div>
     </div>
   </div>
@@ -333,7 +493,7 @@
 
 <div class="wrap">
   <footer>
-    <span>made by sripadbuilds · intro <button class="pref" type="button" id="intro-pref" aria-pressed="true">on</button> · <a href="./?intro">watch it</a></span>
+    <span>drawn + built by sripadbuilds · intro <button class="pref" type="button" id="intro-pref" aria-pressed="true">on</button> · <a href="./?intro">watch it</a></span>
     <span>unofficial fan build · not affiliated with <a href="https://lilguy.net">creature</a>, who make the real starboy</span>
   </footer>
   <div class="wordmark" data-fx="heading" aria-hidden="true">starboy diy</div>
@@ -343,6 +503,7 @@
 <script src="star.js"></script>
 <script src="intro.js"></script>
 <script src="app.js"></script>
+<script src="sheet.js"></script>
 <script src="motion.js"></script>
 <script src="textfx.js"></script>
 <script src="hoverfx.js"></script>

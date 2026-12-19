@@ -1,5 +1,5 @@
 // Renders the shell STLs as glossy black chrome, for the site's product shots.
-//   node tools/render_shell.js            writes web/shell_front.png, shell_back.png, shell_flat.png
+//   node tools/render_shell.js            writes web/shell_front.png, shell_back.png, shell_flat.png, shell_cut.png
 // Offline and dependency-free: an orthographic z-buffer rasterizer with smooth
 // normals (crease-aware), per-pixel reflections of a studio (soft boxes, a strip
 // light, a light floor), a black glass screen with glowing mint eyes, a soft
@@ -251,6 +251,20 @@ function render(meshes, view) {
     cover[o] = 1;
   }
   const shadow = shadowOf(cover, view.shadow);
+  if (view.cutout) {
+    // transparent background: the star where it covers, its soft shadow as black at partial alpha
+    const rgba = Buffer.alloc(SIZE * SIZE * 4);
+    for (let o = 0; o < SIZE * SIZE; o++) {
+      const a = cover[o] + shadow[o] * (1 - cover[o]);
+      for (let ch = 0; ch < 3; ch++) {
+        const obj = 255 * Math.min(1, rgb[o * 3 + ch]);
+        rgba[o * 4 + ch] = a > 0 ? Math.round((obj * cover[o]) / a) : 0;
+      }
+      rgba[o * 4 + 3] = Math.round(255 * a);
+    }
+    rgba.alpha = true;
+    return rgba;
+  }
   for (let o = 0; o < SIZE * SIZE; o++) {
     const s = 1 - shadow[o];
     for (let ch = 0; ch < 3; ch++) {
@@ -328,11 +342,12 @@ function chunk(type, data) {
   const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(td));
   return Buffer.concat([len, td, crc]);
 }
-function png(rgb) {
-  const raw = Buffer.alloc((SIZE * 3 + 1) * SIZE);
-  for (let y = 0; y < SIZE; y++) rgb.copy(raw, y * (SIZE * 3 + 1) + 1, y * SIZE * 3, (y + 1) * SIZE * 3);
+function png(px) {
+  const n = px.alpha ? 4 : 3;
+  const raw = Buffer.alloc((SIZE * n + 1) * SIZE);
+  for (let y = 0; y < SIZE; y++) px.copy(raw, y * (SIZE * n + 1) + 1, y * SIZE * n, (y + 1) * SIZE * n);
   const ihdr = Buffer.alloc(13);
-  ihdr.writeUInt32BE(SIZE, 0); ihdr.writeUInt32BE(SIZE, 4); ihdr[8] = 8; ihdr[9] = 2;
+  ihdr.writeUInt32BE(SIZE, 0); ihdr.writeUInt32BE(SIZE, 4); ihdr[8] = 8; ihdr[9] = px.alpha ? 6 : 2;
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
 }
 
@@ -347,6 +362,8 @@ const SHOTS = {
   // straight on, keyring up and right, the screen opening centred at 31.8% of the width (the page lays the live eyes over it)
   // (both shells together: the assembled star, so the keyring loop is whole and holes show the inside)
   shell_flat: { meshes: [front, back, bezel, glass], view: { rotZ: 18, tiltX: 0, turnY: 0, scale: (SIZE * 0.318) / SCREEN_D, center: [0, 0, 0], bg: 248, shadow: { dy: 22, blur: 16, alpha: 0.22 } } },
+  // the same straight-on star with no background, for laying on the blue mat
+  shell_cut: { meshes: [front, back, bezel, glass], view: { rotZ: 18, tiltX: 0, turnY: 0, scale: (SIZE * 0.46) / SCREEN_D, center: [0, 0, 0], cutout: true, shadow: { dy: 22, blur: 16, alpha: 0.35 } } },
   shell_front: { meshes: [front, back, bezel, glass, ring], view: { rotZ: 18, tiltX: -38, turnY: 24, fill: 0.72, bg: 255, shadow: { dy: 34, dx: 6, blur: 22, alpha: 0.2 } } },
   shell_back: { meshes: [back, front, ring], view: { rotZ: 18, flip: true, tiltX: -38, turnY: -24, fill: 0.72, bg: 255, shadow: { dy: 34, dx: -6, blur: 22, alpha: 0.2 } } },
 };
