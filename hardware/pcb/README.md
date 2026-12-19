@@ -89,9 +89,14 @@ end — keep battery metal and shell screws out of that rectangle too.
 
 ## Assembly order
 
-1. **Reflow / hot-air the back side first**: QMI8658A LGA (hot air or
-   reflow plate; hand-ironing an LGA-14 at 0.5mm pitch is miserable),
-   MAX4467, 0603s. Check QMI pin-1 dot against silkscreen.
+1. **Reflow / hot-air the back side first**: the QMI8658A is an
+   LGA-14 — no legs, pads underneath at 0.5mm pitch. You cannot
+   solder it with a normal iron. You need hot air or a reflow
+   plate (solder paste + heat until it self-centres), or have
+   JLCPCB's SMT assembly place the back-side parts for you
+   (BOM.csv/CPL.csv in this folder; assembly fees ~$45/order, so
+   only worth it if you have no hot air). MAX4467 and the 0603s
+   go on in the same pass. Check QMI pin-1 dot against silkscreen.
 2. **Pre-tin the XIAO BAT pads** (both the module underside pads and
    the carrier pads), then solder the XIAO castellations. The BAT
    joints are hidden under the module — verify BAT+/GND continuity
@@ -126,31 +131,22 @@ the placement file if you ever use assembly service; **verify CPL
 rotations against the renders before submitting an assembly order**
 (bottom-side rotation conventions differ between fabs).
 
-## Regenerating / checking
+## Checking
 
-```sh
-python3 tools/generate.py   # schematic, PCB, BOM, CPL (~75s: autorouter)
-bash tools/export.sh        # check reports, gerbers, drill, renders
-```
-
-`tools/generate.py` is the reproducible source: design tables at the
-top drive the custom symbol/footprint libraries, the label-driven
-schematic, placement, and a grid A* autorouter (0.1mm grid, two
-layers, analogue/SPI separation penalties, hand-placed escape stubs
-for pads a sequential router walls off). KiCad files are the source
-of truth once generated — edit in KiCad if you prefer, but then the
-generator no longer matches.
+The KiCad project in this folder is the source of truth — schematic,
+layout, custom symbol/footprint libraries. Open it in KiCad and edit
+there.
 
 **DRC/ERC caveat:** KiCad 7.0's `kicad-cli` has no `pcb drc` /
 `sch erc` subcommands (those arrived in KiCad 8), so `drc.rpt` /
-`erc.rpt` are produced by `tools/check.py`: pcbnew connectivity with
+`erc.rpt` are headless check reports: pcbnew connectivity with
 pours filled (unconnected count), exact geometry clearance checks
 (pads/tracks/vias per layer, copper-to-edge), net-by-net pad
 inventory vs the design table, and schematic label / pin-type rules.
 Open the project in the KiCad GUI and run DRC/ERC there before
 ordering — the headless report is a substitute, not a replacement.
 
-**Current check results** (2026-12-19, `tools/check.py` + KiCad's own
+**Current check results** (2026-12-19, headless checks + KiCad's own
 DRC engine via `WriteDRCReport`, full text in `drc-full.rpt`):
 DRC-lite **0 errors** (minimum different-net clearance 0.150mm,
 0 unconnected items, every net's pad inventory matches the design
