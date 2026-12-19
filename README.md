@@ -6,6 +6,10 @@ a chrome star keychain with a little screen for an eye. shake him and he gets di
 
 **[try him live](https://starboy-diy.nadellasripad11.workers.dev/)** · **[build your own](guide/)** · **[parts list](BOM.md)**
 
+<img src="images/starboy.gif" alt="starboy reacting: shaken he gets dizzy, below 10°c he shivers, yelled at he jumps, left alone he falls asleep">
+
+<sub>simulated with the real eye code while the parts are on the way</sub>
+
 ## what he does
 
 | you | he |
