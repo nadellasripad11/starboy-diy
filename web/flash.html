@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>install the firmware · starboy diy</title>
+<meta name="description" content="put the starboy firmware on your xiao esp32c3 straight from the browser. no arduino ide needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root {
+    --mat: #2a6fdb; --mat-deep: #1f5cc2; --night: #0c1f47;
+    --ink: #fff; --ink-soft: rgba(255,255,255,.8); --muted: rgba(255,255,255,.62); --line: rgba(255,255,255,.42);
+    --paper: #fffdf7; --pen: #1d2433; --pen-soft: #5b6273; --hl: #ffe14d; --tape: rgba(255,232,140,.82); --mint: #8ff3ea;
+    --hand: "Caveat", "Bradley Hand", cursive; --body: "Kalam", "Bradley Hand", cursive; --mono: "JetBrains Mono", Menlo, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 400 18px/1.55 var(--body); -webkit-font-smoothing: antialiased;
+    background-color: var(--mat);
+    background-image: radial-gradient(circle, rgba(255,255,255,.34) 1.1px, transparent 1.6px),
+      linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px);
+    background-size: 20px 20px, 100px 100px, 100px 100px; background-position: 10px 10px, 0 0, 0 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--hl); outline-offset: 3px; }
+  .wrap { width: min(980px, 100% - 40px); margin-inline: auto; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 26px 0 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 700 34px/1 var(--hand); text-decoration: none; }
+  .brand svg { width: 26px; height: 26px; }
+  .navlinks { display: flex; gap: 8px; }
+  .navlinks a { font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 9px 12px; border: 1px solid var(--line); background: rgba(255,255,255,.06); }
+  .navlinks a:hover { background: #fff; color: var(--mat); }
+
+  .label { font: 500 11px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  .sheetno { display: flex; align-items: center; gap: 12px; margin: 40px 0 18px; }
+  .sheetno .label { border: 1px solid #fff; padding: 5px 8px; }
+  .sheetno::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  h1 { font: 700 clamp(56px, 8vw, 96px)/.92 var(--hand); margin: 0; text-wrap: balance; }
+  .mark { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); padding: 0 .08em; }
+  .lede { margin: 22px 0 0; max-width: 48ch; font-size: 20px; color: var(--ink-soft); }
+
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 44px 0 20px; }
+  .card { position: relative; background: var(--paper); color: var(--pen); padding: 30px 28px 28px; box-shadow: 0 18px 36px -16px rgba(8,20,50,.6); }
+  .card .tape { position: absolute; left: 38%; top: -14px; width: 92px; height: 28px; background: var(--tape); rotate: -4deg; }
+  .card h2 { font: 700 38px/1 var(--hand); margin: 0 0 8px; }
+  .card p { margin: 0 0 22px; color: var(--pen-soft); font-size: 17px; }
+  .card .when { font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--pen); border: 1.5px solid var(--pen); padding: 5px 7px; display: inline-block; margin-bottom: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font: 700 28px/1 var(--hand); color: var(--pen); background: var(--hl);
+    padding: 10px 24px 12px; border: 2.5px solid var(--pen); border-radius: 14px 20px 16px 22px; box-shadow: 5px 5px 0 var(--pen); cursor: pointer; }
+  .btn:hover { translate: -2px -2px; box-shadow: 7px 7px 0 var(--pen); }
+  .btn.ghost { background: #fff; }
+  .nope { font-size: 16px; color: var(--pen); background: #ffe0db; border: 1.5px solid #c44; padding: 12px 14px; }
+
+  .steps { counter-reset: s; display: grid; gap: 14px; margin: 50px 0 0; padding: 0; list-style: none; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: baseline; }
+  .steps li::before { content: counter(s, decimal-leading-zero); font: 500 12px/1 var(--mono); color: var(--hl); }
+  .steps b { font-weight: 700; }
+  .note { margin: 40px 0 0; padding: 18px 20px; border: 1.5px dashed rgba(255,255,255,.7); color: var(--ink-soft); font-size: 16px; }
+  .note b { color: #fff; }
+  code { font: 500 14px var(--mono); background: rgba(12,31,71,.4); padding: 2px 6px; }
+  footer { border-top: 1.5px solid #fff; margin-top: 70px; padding: 30px 0 50px; color: var(--ink-soft); font-size: 16px; }
+  .pref { font: 500 11px/1 var(--mono); letter-spacing: .1em; color: var(--pen); background: var(--hl); border: 0; padding: 4px 8px; cursor: pointer; }
+  .pref[aria-pressed="false"] { background: rgba(255,255,255,.25); color: #fff; }
+  @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } .navlinks a:not(.keep) { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="./">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></svg>
+      starboy diy
+    </a>
+    <div class="navlinks">
+      <a href="./#try">what he does</a>
+      <a href="sandbox.html">sandbox</a>
+      <a href="console.html">console</a>
+      <a class="keep" href="https://github.com/nadellasripad11/starboy-diy/tree/master/guide">build guide</a>
+    </div>
+  </nav>
+
+  <div class="sheetno"><span class="label">sheet 5 · firmware</span></div>
+  <h1>install him <span class="mark">from your browser</span></h1>
+  <p class="lede">plug your xiao esp32c3 into this computer with a usb-c cable, click a button, and the firmware goes straight on. no arduino ide, no libraries, no setup.</p>
+
+  <div class="cards">
+    <div class="card">
+      <span class="tape" aria-hidden="true"></span>
+      <span class="when">first, before soldering</span>
+      <h2>hardware test</h2>
+      <p>checks the screen, the backlight and all three sensors one by one, and tells you which wire to fix if something fails.</p>
+      <esp-web-install-button manifest="firmware/hardware_test.json">
+        <button slot="activate" class="btn ghost">install the test →</button>
+        <span slot="unsupported" class="nope">this browser can't talk to usb. open this page in chrome or edge on a computer.</span>
+        <span slot="not-allowed" class="nope">usb needs a secure page. open this site over https.</span>
+      </esp-web-install-button>
+    </div>
+    <div class="card">
+      <span class="tape" aria-hidden="true"></span>
+      <span class="when">then, the real thing</span>
+      <h2>starboy firmware</h2>
+      <p>his eyes, his moods, all 400 looks and the tuning console. he rolls his eyes the first time he boots, and keeps them forever.</p>
+      <esp-web-install-button manifest="firmware/starboy.json">
+        <button slot="activate" class="btn">install starboy →</button>
+        <span slot="unsupported" class="nope">this browser can't talk to usb. open this page in chrome or edge on a computer.</span>
+        <span slot="not-allowed" class="nope">usb needs a secure page. open this site over https.</span>
+      </esp-web-install-button>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li><span>use <b>chrome or edge</b> on a computer. safari, firefox and phones can't talk to usb devices.</span></li>
+    <li><span>plug in the xiao with a cable that carries <b>data</b>, not just power.</span></li>
+    <li><span>click install, pick the port that appears (often called <b>usb jtag/serial</b>), and confirm.</span></li>
+    <li><span>wait about a minute. when it says done, the screen wakes up.</span></li>
+    <li><span>to talk to him, open the <a href="console.html">console</a> or any serial monitor at <b>115200</b> and type <code>help</code>.</span></li>
+  </ol>
+
+  <p class="note"><b>no port shows up?</b> hold the <b>boot</b> button on the xiao, tap <b>reset</b>, let go of boot, then click install again. that puts the chip into upload mode by hand. installing replaces whatever was on the board.</p>
+
+  <footer>drawn + built by sripadbuilds · open source · the firmware is built from <a href="https://github.com/nadellasripad11/starboy-diy/tree/master/firmware">the code on github</a> on every change · intro <button class="pref" type="button" id="intro-pref" aria-pressed="true">on</button> · <a href="./?intro">watch it</a></footer>
+</div>
+<script src="hoverfx.js"></script>
+</body>
+</html>

@@ -2,7 +2,13 @@
 
 ← [wire it up](05-wire-it.md) · next: [put it together](07-put-it-together.md) →
 
-if you did [step 4](04-test-the-parts.md), the arduino ide is already set up. if not, do the "set up the arduino ide" part there first.
+## the easy way: from your browser
+
+open the [installer page](https://starboy-diy.nadellasripad11.workers.dev/flash) in chrome or edge, plug in the xiao, and click **install starboy**. no arduino ide needed. the page also has the hardware test from [step 4](04-test-the-parts.md).
+
+## the arduino ide way
+
+use this if you've changed the code. if you did [step 4](04-test-the-parts.md) with the ide, it's already set up. if not, do the "set up the arduino ide" part there first.
 
 1. open [`firmware/starboy_firmware/starboy_firmware.ino`](../firmware/starboy_firmware/starboy_firmware.ino).
 2. check **tools → board** is **XIAO_ESP32C3** and **usb cdc on boot** is **enabled**.

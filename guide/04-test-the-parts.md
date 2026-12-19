@@ -4,6 +4,8 @@
 
 cheap modules are sometimes dead on arrival. find out now, on a breadboard, not after everything's soldered and glued.
 
+**quickest:** install the hardware test from the [installer page](https://starboy-diy.nadellasripad11.workers.dev/flash) in chrome or edge and skip to [run the test](#run-the-test). or set up the arduino ide, which you'll need anyway if you change the code:
+
 ## set up the arduino ide
 
 do this once (it's the same setup as [step 6](06-flash-the-firmware.md)):

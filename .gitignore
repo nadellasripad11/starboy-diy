@@ -16,6 +16,7 @@ promo/out/
 build/
 *.elf
 *.bin
+!web/firmware/*.bin
 *.hex
 *.map
 

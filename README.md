@@ -2,9 +2,11 @@
 
 # starboy diy
 
+[![tests](https://github.com/nadellasripad11/starboy-diy/actions/workflows/tests.yml/badge.svg)](https://github.com/nadellasripad11/starboy-diy/actions/workflows/tests.yml) [![firmware](https://github.com/nadellasripad11/starboy-diy/actions/workflows/firmware.yml/badge.svg)](https://github.com/nadellasripad11/starboy-diy/actions/workflows/firmware.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-2a6fdb.svg)](LICENSE)
+
 a chrome star keychain with a little screen for an eye. shake him and he gets dizzy, take him somewhere cold and he shivers, yell and he panics. leave him alone and he falls asleep.
 
-**[try him live](https://starboy-diy.nadellasripad11.workers.dev/)** · **[build your own](guide/)** · **[parts list](BOM.md)**
+**[try him live](https://starboy-diy.nadellasripad11.workers.dev/)** · **[build your own](guide/)** · **[install the firmware](https://starboy-diy.nadellasripad11.workers.dev/flash)** · **[parts list](BOM.md)**
 
 <img src="images/starboy.gif" alt="starboy reacting: shaken he gets dizzy, below 10°c he shivers, yelled at he jumps, left alone he falls asleep">
 
