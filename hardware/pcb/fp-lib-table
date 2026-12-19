@@ -1,0 +1,7 @@
+(fp_lib_table
+  (lib (name "starboy")(type "KiCad")(uri "${KIPRJMOD}/starboy.pretty")(options "")(descr "starboy custom"))
+  (lib (name "Resistor_SMD")(type "KiCad")(uri "/usr/share/kicad/footprints/Resistor_SMD.pretty")(options "")(descr "KiCad system library"))
+  (lib (name "Capacitor_SMD")(type "KiCad")(uri "/usr/share/kicad/footprints/Capacitor_SMD.pretty")(options "")(descr "KiCad system library"))
+  (lib (name "Package_TO_SOT_SMD")(type "KiCad")(uri "/usr/share/kicad/footprints/Package_TO_SOT_SMD.pretty")(options "")(descr "KiCad system library"))
+  (lib (name "Connector_JST")(type "KiCad")(uri "/usr/share/kicad/footprints/Connector_JST.pretty")(options "")(descr "KiCad system library"))
+)

@@ -1,0 +1,35 @@
+starboy-carrier DRC-lite report (tools/check.py)
+board thickness 1.00mm, copper layers 2
+outline bbox 42.79 x 45.92 mm (main circle dia 40.0, tabs to r=27.0)
+pads 113, track segments 1007, vias 78
+minimum different-net copper clearance found: 0.150mm (rule 0.15mm)
+WARNING: copper-edge 0.000mm: U1.1 castellated XIAO pad at USB end intentionally reaches board edge
+WARNING: copper-edge 0.236mm: U1.14 castellated XIAO pad at USB end intentionally reaches board edge
+minimum copper-to-edge distance found: 0.000mm (rule 0.3mm)
+unconnected items (pcbnew connectivity): 0
+net 3V3: 20 pads OK
+net 5V: 2 pads OK
+net BAT+: 3 pads OK
+net D0: 2 pads OK
+net D9: 2 pads OK
+net DISP_BL: 2 pads OK
+net DISP_CLK: 3 pads OK
+net DISP_CS: 2 pads OK
+net DISP_DC: 2 pads OK
+net DISP_DIN: 2 pads OK
+net DISP_RST: 3 pads OK
+net DQ: 4 pads OK
+net GND: 21 pads OK
+net INT1: 2 pads OK
+net INT2: 2 pads OK
+net MIC_ADC: 4 pads OK
+net MIC_BIAS: 2 pads OK
+net MIC_CAPSULE: 3 pads OK
+net MIC_INM: 4 pads OK
+net MIC_INM_GND: 2 pads OK
+net MIC_INP: 4 pads OK
+net MIC_OUT: 4 pads OK
+net SCL: 4 pads OK
+net SDA: 4 pads OK
+DRC-lite: 0 error(s)
+KiCad DRC engine (drc-full.rpt): 6 error(s), 152 warning(s); errors by type: {'copper_edge_clearance': 2, 'courtyards_overlap': 4}

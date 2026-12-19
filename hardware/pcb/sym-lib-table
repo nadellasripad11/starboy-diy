@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "starboy")(type "KiCad")(uri "${KIPRJMOD}/starboy.kicad_sym")(options "")(descr "starboy custom"))
+)

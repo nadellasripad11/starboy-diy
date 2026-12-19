@@ -1,7 +1,8 @@
 # STARBOY DIY — Build Guide
 
-Shell: **body ~64 × 61mm, 20.5mm thick**, with the keyring hole through the right-hand point.
-Print `stl/starboy_front.stl`, `stl/starboy_back.stl`, and `stl/starboy_bezel.stl`.
+Shell: **body ~65 × 68mm, 20.5mm thick total** (front 17.5 + back 3), keyring hole through the right-hand point.
+Export front/back/bezel STLs from the [Onshape document](https://cad.onshape.com/documents/2305c442292adf64927b8d20/w/3c49c4e7ad3b6e8c1a842002/e/d1d79899f83cf3da0eeda4b4) (editable CAD, not code-generated).
+Electronics go on the custom carrier PCB in `hardware/pcb/` — assembly order and test points are in `hardware/pcb/README.md`, design rationale in `HARDWARE.md`. The module-era notes below (GY-521, loose wiring) are v1 history; v2 sensors are bare chips on the carrier.
 
 Parts, prices and links: **[BOM.csv](BOM.csv)** · **[BOM.md](BOM.md)**
 

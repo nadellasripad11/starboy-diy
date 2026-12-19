@@ -1,17 +1,14 @@
 Item Name,Quantity,Unit Price (USD),Total Price (USD),Supplier,Link,Notes
-Seeed Studio XIAO ESP32C3,2,4.99,9.98,Seeed Studio,https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html,Genuine board with the built-in LiPo charger; one per star (was $9.90 each on Amazon)
-GC9A01 1.28in Round TFT 240x240 SPI,2,4.48,8.96,AliExpress,https://www.aliexpress.us/item/3256808098235758.html,The eye; 4.6 stars and 1000+ sold; one per star
-GY-521 MPU6050 Accelerometer/Gyro,2,1.88,3.76,AliExpress,https://www.aliexpress.us/item/3256808332288788.html,Shake and tilt over I2C; 4.7 stars and 500+ sold
-MAX4466 Electret Mic Amplifier,2,1.74,3.48,AliExpress,https://www.aliexpress.us/item/3256805885526362.html,Loud sound detection; pick the MAX4466 option (the listing also sells MAX9814); 4.8 stars
-DS18B20 TO-92 Temperature Sensor (UMW),2,0.5751,1.15,LCSC,https://www.lcsc.com/product-detail/C376006.html,LCSC C376006; a real compatible part (cheap AliExpress DS18B20s are often clones)
-4.7k Ohm 1/4W Through-Hole Resistor (100 pcs),1,0.62,0.62,LCSC,https://lcsc.com/product-detail/Carbon-Film-Resistors_4-7KR-472-5_C120071.html,LCSC C120071; DS18B20 pull-up; 100 is LCSC's minimum at $0.0062 each
-EEMB 402535 3.7V 320mAh LiPo Battery,2,9.99,19.98,Amazon,https://www.amazon.com/dp/B08215N9R8,Kept on purpose: UL certified with a protection circuit; AliExpress cells saved about $1 each and are uncertified
-30AWG Silicone Wire (5 colors),1,6.96,6.96,AliExpress,https://www.aliexpress.us/item/3256808281675998.html,Pick the 30AWG option; 4.8 stars and 5000+ sold
-Round Spring Carabiner Keyrings (10 pcs),1,2.96,2.96,AliExpress,https://www.aliexpress.us/item/3256807751442375.html,Pants and bag clip; 4.9 stars and 1000+ sold
-Stainless Steel Split Key Rings 25mm (10 pcs),1,1.53,1.53,AliExpress,https://www.aliexpress.us/item/3256805611374476.html,Goes through the keyring hole in the star's point; 4.8 stars
-Rust-Oleum 249323 Automotive Plastic Primer 12oz,1,6.97,6.97,Amazon,https://www.amazon.com/dp/B003CT498U,Aerosol: can't ship from AliExpress or LCSC
-Rust-Oleum Bright Coat Metallic Chrome Spray 11oz,1,6.47,6.47,Amazon,https://www.amazon.com/dp/B000Z8DGXK,Aerosol: can't ship from AliExpress or LCSC
-Creality PETG Filament 1.75mm 1kg,1,14.81,14.81,AliExpress,https://www.aliexpress.us/item/3256812523172305.html,Official Creality store; shells and bezels for both stars
-Prototype Board 5x7cm 1.2mm Single-Sided (10 pcs),1,4.25,4.25,AliExpress,https://www.aliexpress.us/item/3256807718543888.html,The modules solder onto this instead of hanging on loose wires; cut into a circle about the size of the display (round blank boards aren't sold); 1.2mm is the thinnest common size; 4.9 stars and 10000+ sold
+Seeed Studio XIAO ESP32C3,1,4.99,4.99,Seeed Studio,https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html,Genuine board with built-in LiPo charger; AliExpress bundle price ~8.81 kills separate shipping
+GC9A01 1.28in Round TFT (Waveshare-type),1,3.84,3.84,AliExpress Choice,,Round module only: 37.5mm PCB pin order VCC GND DIN CLK CS DC RST BL; square variant has VCC/GND reversed
+EEMB 402535 3.7V 320mAh LiPo,1,9.99,9.99,Amazon,https://www.amazon.com/dp/B08215N9R8,Certified cell with protection circuit
+Carrier PCB (custom),0.2,3.00,0.60,JLCPCB,,5 boards min order ~$3; gerbers in hardware/pcb/gerbers; 2-layer 1.0mm
+QMI8658A IMU,1,1.99,1.99,LCSC,https://www.lcsc.com/product-detail/C3021082.html,LCSC C3021082; shake+tilt; genuine MPU-6050 is ~$19-22 obsolete
+MAX4467 Mic Amp,1,3.23,3.23,LCSC,https://www.lcsc.com/product-detail/C490742.html,LCSC C490742 SOT-23-8
+DS18B20 TO-92,1,0.58,0.58,LCSC,https://www.lcsc.com/product-detail/C376006.html,LCSC C376006
+Electret Mic Capsule 6mm,1,0.31,0.31,LCSC,https://www.lcsc.com/product-detail/C233905.html,LCSC C233905; verify pin spacing/polarity
+JST-PH 2pin Socket,1,0.05,0.05,LCSC,,Battery connector; verify polarity with meter
+0603 Resistors/Caps (set),1,0.40,0.40,LCSC,,Exact list in hardware/pcb/BOM.csv
+Keyring + Split Ring,1,0.45,0.45,AliExpress Choice,,From 10-packs
 ,,,,,,
-TOTAL (parts only),,,91.88,,,Before shipping and import fees (see BOM.md); the old all-Amazon list was $134.74
+TOTAL (parts in one star),,,26.43,,,Ordering one delivered ~$42-48 with MOQs+shipping; see BOM.md

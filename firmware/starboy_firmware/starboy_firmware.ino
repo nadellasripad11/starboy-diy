@@ -11,14 +11,13 @@
 //   Seeed XIAO ESP32C3 (built-in LiPo charger; EEMB 402535 320mAh on BAT pads)
 //   GC9A01 1.28" Round TFT (240×240) — SPI: SCK D8, MOSI D10, CS D3, DC D6
 //   Backlight — PWM on D2 (GPIO4)
-//   MPU6050 Accelerometer/Gyro — I2C (SDA=D4/GPIO6, SCL=D5/GPIO7)
+//   QMI8658A IMU on the v2 carrier PCB — I2C 0x6B (SDA=D4/GPIO6, SCL=D5/GPIO7)
 //   DS18B20 Temperature — OneWire (D7/GPIO20, 4.7kΩ to 3.3V)
-//   MAX4466 Mic — Analog (D1/GPIO3)
+//   MAX4467 Mic amp on the carrier PCB — Analog (D1/GPIO3)
 //
 // Libraries (Arduino Library Manager):
 //   TFT_eSPI by Bodmer        ← ALSO copy User_Setup.h to library folder!
-//   Adafruit MPU6050
-//   Adafruit Unified Sensor
+//   (IMU driver is qmi8658.h in this folder — no library needed)
 //   DallasTemperature
 //   OneWire
 //
@@ -27,8 +26,7 @@
 
 #include <TFT_eSPI.h>
 #include <Wire.h>
-#include <Adafruit_MPU6050.h>
-#include <Adafruit_Sensor.h>
+#include "qmi8658.h"
 #include <OneWire.h>
 #include <DallasTemperature.h>
 #include <Preferences.h>
@@ -40,7 +38,7 @@
 // kept off the strapping pins GPIO2/8/9; GPIO8 is only used as SPI clock,
 // which is what the XIAO routes it for.
 #define ONE_WIRE_BUS  20      // D7  — DS18B20 data
-#define MIC_PIN       3       // D1  — ADC1_CH3, MAX4466 OUT
+#define MIC_PIN       3       // D1  — ADC1_CH3, MAX4467 OUT
 #define HAS_MIC       true    // set false to disable mic checks
 
 // Display backlight on a PWM pin so sleep can actually dim it. Wire the
@@ -66,8 +64,8 @@ bool        sprOK = false;
 #define CY 120
 
 // ─── Sensors ─────────────────────────────────────────────
-Adafruit_MPU6050  mpu;
-bool              mpuOK = false;
+QMI8658           imu;
+bool              imuOK = false;
 OneWire           oneWire(ONE_WIRE_BUS);
 DallasTemperature ds18b20(&oneWire);
 Preferences       prefs;
@@ -361,7 +359,7 @@ bool   restInit=false;
 
 // Thresholds. These are factory defaults; each unit can retune them live over
 // Serial (`set shake 12`, `save`) and they load from flash at boot.
-// LOUD is the mic's peak-to-peak swing (0-4095): the MAX4466 idles at
+// LOUD is the mic's peak-to-peak swing (0-4095): the MAX4467 idles at
 // mid-rail, so only the swing matters, and it depends on the gain trimmer.
 // tempOffsetC is added to every temperature reading, to cancel out heat from
 // the board and battery sitting next to the sensor (measure it per unit).
@@ -428,14 +426,9 @@ void setup() {
     sprOK = (spr.createSprite(200, 200) != nullptr);
   }
 
-  // MPU6050
+  // QMI8658A IMU (carrier PCB, I2C 0x6B, +/-8g, ~17Hz low-pass)
   Wire.begin(6, 7);  // XIAO ESP32C3 default I2C: SDA=D4 (GPIO6), SCL=D5 (GPIO7)
-  if (mpu.begin()) {
-    mpuOK = true;
-    mpu.setAccelerometerRange(MPU6050_RANGE_8_G);
-    mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
-    mpu.setGyroRange(MPU6050_RANGE_500_DEG);
-  }
+  imuOK = imu.begin();
 
   // Temperature
   ds18b20.begin();
@@ -565,13 +558,8 @@ void listenMic() {
 void readSensors() {
   uint32_t now = millis();
 
-  // MPU6050
-  if (mpuOK) {
-    sensors_event_t a, g, temp;
-    mpu.getEvent(&a, &g, &temp);
-    accelX = a.acceleration.x;
-    accelY = a.acceleration.y;
-    accelZ = a.acceleration.z;
+  // QMI8658A IMU
+  if (imuOK && imu.readAccel(accelX, accelY, accelZ)) {
 
     float mag = sqrtf(accelX*accelX + accelY*accelY + accelZ*accelZ);
     float instant = fabsf(mag - 9.81f);
@@ -621,7 +609,7 @@ void readSensors() {
       ambientTemp = t + tune.tempOffsetC;
   }
 
-  // Mic — peak-to-peak over a short burst. The MAX4466 output sits at
+  // Mic — peak-to-peak over a short burst. The MAX4467 output sits at
   // mid-rail (~2048) in silence, so the raw value made every room look loud
   // and the eye got stuck in "anxious". Max minus min over the burst is the
   // real sound level regardless of that offset. 32 samples ≈ a few ms.
@@ -662,7 +650,7 @@ void updateState() {
   uint32_t idle  = now - lastInteract;
 
   // ── Interruptions (always checked, high priority) ──
-  bool shaking = mpuOK && shakeStart > 0 && (now - shakeStart) > SHAKE_MS;
+  bool shaking = imuOK && shakeStart > 0 && (now - shakeStart) > SHAKE_MS;
   bool isCold  = ambientTemp < COLD_C;
   bool isLoud  = HAS_MIC && soundPeak > LOUD_P2P;
 

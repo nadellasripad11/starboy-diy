@@ -1,0 +1,28 @@
+starboy-carrier ERC-lite report (tools/check.py)
+net 3V3: 20 labels OK
+net 5V: 2 labels OK
+net BAT+: 4 labels OK
+net D0: 2 labels OK
+net D9: 2 labels OK
+net DISP_BL: 2 labels OK
+net DISP_CLK: 3 labels OK
+net DISP_CS: 2 labels OK
+net DISP_DC: 2 labels OK
+net DISP_DIN: 2 labels OK
+net DISP_RST: 3 labels OK
+net DQ: 4 labels OK
+net GND: 22 labels OK
+net INT1: 2 labels OK
+net INT2: 2 labels OK
+net MIC_ADC: 4 labels OK
+net MIC_BIAS: 2 labels OK
+net MIC_CAPSULE: 3 labels OK
+net MIC_INM: 4 labels OK
+net MIC_INM_GND: 2 labels OK
+net MIC_INP: 4 labels OK
+net MIC_OUT: 4 labels OK
+net SCL: 4 labels OK
+net SDA: 4 labels OK
+intentional NC pins: [('U2', '2', 'SDx'), ('U2', '3', 'SCx'), ('U2', '10', 'RESV'), ('U2', '11', 'RESV'), ('U3', '5', 'NC')]
+PWR_FLAG on GND and BAT+ (no power_out pin on those nets); 3V3/5V driven by U1 power_out pins.
+ERC-lite: 0 error(s)

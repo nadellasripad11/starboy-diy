@@ -1,0 +1,32 @@
+Ref,Value,Footprint,LCSC,Notes
+U1,XIAO-ESP32C3,starboy:XIAO-ESP32-C3-carrier-B,,"Seeed XIAO ESP32-C3 module, castellated SMD, USB toward -X"
+J1,GC9A01-Waveshare-PH2.0,starboy:Display_PH2.0_8P,,"1.28in round GC9A01 module solder tab, Waveshare pinout ONLY"
+U2,QMI8658A,starboy:QMI8658A_LGA14,C3021082,"6-axis IMU LGA-14 3.0x2.5mm, I2C 0x6B"
+U3,MAX4467EKA+T,Package_TO_SOT_SMD:SOT-23-8,C490742,"mic preamp SOT-23-8, SHDN=GND (enabled)"
+MK1,GMI6027P-2C44DB,starboy:Electret_6mm_TH,C233905,"electret capsule dia6x2.7 TH on mic tab, body on F.Cu facing port"
+U4,DS18B20,starboy:DS18B20_TO92_TH,C376006,"temp sensor TO-92 (UMW) on 144deg tab, body toward vent"
+J2,JST-PH-2P,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,,"battery JST-PH 2.0mm TH (B2B-PH-K-S type), pin1=+, pin2=-; no power switch by design"
+R1,4.7k,Resistor_SMD:R_0603_1608Metric,,I2C SDA pull-up
+R2,4.7k,Resistor_SMD:R_0603_1608Metric,,I2C SCL pull-up
+R3,4.7k,Resistor_SMD:R_0603_1608Metric,,DS18B20 DQ pull-up
+R4,10k,Resistor_SMD:R_0603_1608Metric,,GPIO8 strapping pull-up (must be high at boot)
+R5,0R,Resistor_SMD:R_0603_1608Metric,,display RST tie to 3V3 (0 ohm; remove to drive RST)
+R6,2.2k,Resistor_SMD:R_0603_1608Metric,,mic bias feed RBIAS
+R7,1M,Resistor_SMD:R_0603_1608Metric,,IN+ bias to 3V3
+R8,1M,Resistor_SMD:R_0603_1608Metric,,IN+ bias to GND (IN+ at 1.65V)
+R9,2k,Resistor_SMD:R_0603_1608Metric,,"RIN, gain set"
+R10,100k,Resistor_SMD:R_0603_1608Metric,,"RFB, gain = 1+100k/2k = 51"
+R11,100R,Resistor_SMD:R_0603_1608Metric,,ADC series / isolation
+C1,100nF,Capacitor_SMD:C_0603_1608Metric,,QMI VDD decoupling
+C2,100nF,Capacitor_SMD:C_0603_1608Metric,,QMI VDDIO decoupling
+C3,100nF,Capacitor_SMD:C_0603_1608Metric,,MAX4467 VCC decoupling
+C4,100nF,Capacitor_SMD:C_0603_1608Metric,,DS18B20 VDD decoupling
+C5,10uF,Capacitor_SMD:C_0603_1608Metric,,3V3 bulk near XIAO
+C6,100nF,Capacitor_SMD:C_0603_1608Metric,,3V3 HF near XIAO
+C7,10nF,Capacitor_SMD:C_0603_1608Metric,,CIN mic AC coupling
+C8,1uF,Capacitor_SMD:C_0603_1608Metric,,"IN- DC block: gain is 51 AC, unity DC"
+C9,1nF,Capacitor_SMD:C_0603_1608Metric,,ADC node HF shunt
+C10,100pF,Capacitor_SMD:C_0603_1608Metric,,"across RFB, pole ~15.9kHz"
+H1,M2 hole dia2.2 NPTH,starboy:MountingHole_M2_2.2mm,,"mechanical, no part"
+H2,M2 hole dia2.2 NPTH,starboy:MountingHole_M2_2.2mm,,"mechanical, no part"
+H3,M2 hole dia2.2 NPTH,starboy:MountingHole_M2_2.2mm,,"mechanical, no part"

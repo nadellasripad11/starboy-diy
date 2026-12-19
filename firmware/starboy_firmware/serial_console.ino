@@ -99,9 +99,9 @@ static void printStatus() {
   Serial.printf("state %s for %lus | idle %lus\n", stateName(curState),
                 (unsigned long)((millis() - stateMs) / 1000), (unsigned long)((millis() - lastInteract) / 1000));
   Serial.printf("eyes  %s %s (seed 0x%08X)\n", SHAPE_NAMES[d_shape], cw.name, eyeSeed);
-  Serial.printf("sense shake %.1f | temp %.1fC%s | sound %d%s | tilt %.0f deg from rest | mpu %s\n",
+  Serial.printf("sense shake %.1f | temp %.1fC%s | sound %d%s | tilt %.0f deg from rest | imu %s\n",
                 shakeE, ambientTemp, fakeTempOn ? " (fake)" : "", soundPeak, fakeSoundOn ? " (fake)" : "",
-                tiltLean, mpuOK ? "ok" : "missing");
+                tiltLean, imuOK ? "ok" : "missing");
   Serial.printf("tune  shake %.1f | cold %.1f | loud %d | doze %lus | sleep %lus | rare %lus | tempoffset %+.1f\n",
                 tune.shakeOnG, tune.coldC, tune.loudP2P,
                 (unsigned long)(tune.dozeMs / 1000), (unsigned long)(tune.sleepMs / 1000), (unsigned long)(tune.rareMs / 1000),
@@ -120,7 +120,7 @@ static void printHardware() {
     if (Wire.endTransmission() == 0) { found++; addrs += " 0x" + String(a, HEX); }
   }
   Serial.printf("  i2c       %u device(s):%s\n", found, found ? addrs.c_str() : " none, check SDA on D4 and SCL on D5");
-  Serial.printf("  mpu6050   %s\n", mpuOK ? "ok" : "missing, check its wires and AD0 to GND");
+  Serial.printf("  qmi8658   %s\n", imuOK ? "ok" : "missing, check carrier PCB I2C (expect 0x6b)");
   uint8_t probes = ds18b20.getDeviceCount();
   Serial.printf("  ds18b20   %s | reading %.1fC (offset %+.1f)\n",
                 probes ? "ok" : "missing, check DATA on D7 and the 4.7k pull-up", ambientTemp, tune.tempOffsetC);

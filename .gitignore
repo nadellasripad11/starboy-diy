@@ -24,3 +24,11 @@ build/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# local datasheet/reference downloads - do not publish
+hardware/refs/
+
+# pcb renders are deliverables, keep them despite the *.png rule above
+!hardware/pcb/*.png
+# kicad per-user project state
+*.kicad_prl

@@ -1,0 +1,26 @@
+Designator,Val,Package,Mid X,Mid Y,Rotation,Layer
+U1,XIAO-ESP32C3,XIAO-ESP32-C3-carrier-B,-10.000mm,0.000mm,0,Bottom
+J1,GC9A01-Waveshare-PH2.0,Display_PH2.0_8P,16.500mm,0.000mm,0,Top
+U2,QMI8658A,QMI8658A_LGA14,6.100mm,8.000mm,180,Bottom
+U3,MAX4467EKA+T,SOT-23-8,0.000mm,-12.500mm,180,Bottom
+R1,4.7k,R_0603_1608Metric,9.500mm,11.500mm,180,Bottom
+R2,4.7k,R_0603_1608Metric,6.800mm,13.000mm,90,Bottom
+R3,4.7k,R_0603_1608Metric,-11.000mm,13.500mm,180,Bottom
+R4,10k,R_0603_1608Metric,2.500mm,-8.000mm,180,Bottom
+R5,0R,R_0603_1608Metric,11.800mm,-0.800mm,90,Bottom
+R6,2.2k,R_0603_1608Metric,4.500mm,-15.000mm,0,Bottom
+R7,1M,R_0603_1608Metric,6.600mm,-9.400mm,180,Bottom
+R8,1M,R_0603_1608Metric,7.500mm,-13.500mm,-90,Bottom
+R9,2k,R_0603_1608Metric,-2.500mm,-15.500mm,180,Bottom
+R10,100k,R_0603_1608Metric,-2.500mm,-10.300mm,0,Bottom
+R11,100R,R_0603_1608Metric,-6.500mm,-11.800mm,180,Bottom
+C1,100nF,C_0603_1608Metric,3.200mm,11.500mm,180,Bottom
+C2,100nF,C_0603_1608Metric,8.000mm,4.200mm,180,Bottom
+C3,100nF,C_0603_1608Metric,-4.200mm,-13.600mm,180,Bottom
+C4,100nF,C_0603_1608Metric,-8.000mm,15.000mm,180,Bottom
+C5,10uF,C_0603_1608Metric,-12.500mm,-12.000mm,90,Bottom
+C6,100nF,C_0603_1608Metric,-9.000mm,-12.000mm,90,Bottom
+C7,10nF,C_0603_1608Metric,7.000mm,-16.800mm,180,Bottom
+C8,1uF,C_0603_1608Metric,-5.500mm,-15.500mm,180,Bottom
+C9,1nF,C_0603_1608Metric,-8.800mm,-14.800mm,180,Bottom
+C10,100pF,C_0603_1608Metric,3.800mm,-10.600mm,0,Bottom

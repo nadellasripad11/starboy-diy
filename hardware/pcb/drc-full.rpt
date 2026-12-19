@@ -1,0 +1,557 @@
+** Drc report for /home/hatch/workspace/starboy-diy/hardware/pcb/starboy-carrier.kicad_pcb **
+** Created on 2026-12-19 18:29:34 **
+
+** Found 158 DRC violations **
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(13.1000 mm, -7.0000 mm): PCB Text 'VCC' on F.Silkscreen
+    @(14.3000 mm, -7.0000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(9.8000 mm, 20.5000 mm): PCB Text 'MIC' on F.Silkscreen
+    @(7.2600 mm, 22.3500 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0741 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(4.9650 mm, 23.0960 mm): Footprint Text '+' of MK1
+    @(7.2600 mm, 22.3500 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(6.0000 mm, -15.2000 mm): PCB Text 'IMU X=E Y=N (front view)' on B.Silkscreen
+    @(11.5000 mm, -14.8500 mm): PCB Text 'SDA' on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0210 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(6.0000 mm, -13.8000 mm): PCB Text 'U2 QMI 0x6B' on B.Silkscreen
+    @(9.5000 mm, -12.9300 mm): Reference 'R1'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0515 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(6.0000 mm, -13.8000 mm): PCB Text 'U2 QMI 0x6B' on B.Silkscreen
+    @(8.5000 mm, -15.0000 mm): Circle on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0648 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(6.0000 mm, -13.8000 mm): PCB Text 'U2 QMI 0x6B' on B.Silkscreen
+    @(8.2300 mm, -13.0000 mm): Reference 'R2'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0436 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(8.3000 mm, -9.6000 mm): PCB Text '1' on B.Silkscreen
+    @(7.9500 mm, -9.6000 mm): Circle on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0087 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-10.0000 mm, -10.6000 mm): PCB Text 'D3' on B.Silkscreen
+    @(-10.0000 mm, -11.2000 mm): Reference 'U1'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0819 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-13.2000 mm, -13.2000 mm): Circle on B.Silkscreen
+    @(-14.5000 mm, -12.3500 mm): PCB Text 'DQ' on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-10.3800 mm, -6.6000 mm): PCB Text 'BAT+' on B.Silkscreen
+    @(-12.2900 mm, -6.6000 mm): PCB Text 'BAT-' on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0912 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(6.0000 mm, -13.8000 mm): PCB Text 'U2 QMI 0x6B' on B.Silkscreen
+    @(3.2000 mm, -12.9300 mm): Reference 'C1'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0475 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(6.0000 mm, -15.2000 mm): PCB Text 'IMU X=E Y=N (front view)' on B.Silkscreen
+    @(8.5000 mm, -15.0000 mm): Circle on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(6.0000 mm, -15.2000 mm): PCB Text 'IMU X=E Y=N (front view)' on B.Silkscreen
+    @(5.5000 mm, -15.5000 mm): Circle on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0971 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(6.0000 mm, -13.8000 mm): PCB Text 'U2 QMI 0x6B' on B.Silkscreen
+    @(7.3225 mm, -12.7627 mm): Line on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0971 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(6.0000 mm, -13.8000 mm): PCB Text 'U2 QMI 0x6B' on B.Silkscreen
+    @(6.2775 mm, -12.7627 mm): Line on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0046 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-15.0800 mm, 10.6000 mm): PCB Text 'GND' on B.Silkscreen
+    @(-14.0000 mm, 10.6500 mm): PCB Text '5V' on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0975 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-14.0000 mm, 10.6500 mm): PCB Text '5V' on B.Silkscreen
+    @(-12.5400 mm, 10.6000 mm): PCB Text '3V3' on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-21.8000 mm, 0.0000 mm): Footprint Text 'USB' of U1
+    @(-20.5000 mm, 8.9000 mm): Line on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0739 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-17.6200 mm, -10.6000 mm): PCB Text 'D0' on B.Silkscreen
+    @(-17.6200 mm, -10.3000 mm): Circle on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(0.5000 mm, 8.9000 mm): Line on B.Silkscreen
+    @(-7.6000 mm, 8.8500 mm): PCB Text 'D9' on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0853 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-15.0800 mm, -10.6000 mm): PCB Text 'D1' on B.Silkscreen
+    @(-14.5000 mm, -11.0000 mm): Circle on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0233 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(6.5900 mm, 8.0600 mm): Line on B.Silkscreen
+    @(6.6000 mm, 7.9700 mm): Reference 'R7'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(7.2000 mm, 7.4500 mm): Line on B.Silkscreen
+    @(6.6000 mm, 7.9700 mm): Reference 'R7'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(13.2300 mm, 0.8000 mm): Reference 'R5'
+    @(13.0000 mm, 0.0000 mm): Circle on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0207 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(13.0000 mm, 0.0000 mm): Circle on B.Silkscreen
+    @(12.3225 mm, 1.0373 mm): Line on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(11.0000 mm, 10.8000 mm): PCB Text 'BAT + -' on B.Silkscreen
+    @(13.5000 mm, 11.0000 mm): Circle on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(6.6000 mm, 7.9700 mm): Reference 'R7'
+    @(11.3100 mm, 8.0600 mm): Line on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(6.6000 mm, 7.9700 mm): Reference 'R7'
+    @(10.7000 mm, 7.4500 mm): Line on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(2.0000 mm, 15.8000 mm): PCB Text 'starboy diy v2 carrier' on B.Silkscreen
+    @(4.5000 mm, 16.4300 mm): Reference 'R6'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0899 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(2.0000 mm, 15.8000 mm): PCB Text 'starboy diy v2 carrier' on B.Silkscreen
+    @(4.2627 mm, 15.5225 mm): Line on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(2.0000 mm, 15.8000 mm): PCB Text 'starboy diy v2 carrier' on B.Silkscreen
+    @(-1.5300 mm, 17.4300 mm): Circle on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-6.0000 mm, 14.2000 mm): PCB Text 'XIAO THIS SIDE - USB WEST' on B.Silkscreen
+    @(0.0000 mm, 14.0600 mm): Line on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-6.0000 mm, 14.2000 mm): PCB Text 'XIAO THIS SIDE - USB WEST' on B.Silkscreen
+    @(-2.5000 mm, 14.0700 mm): Reference 'R9'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0838 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(2.0000 mm, 15.8000 mm): PCB Text 'starboy diy v2 carrier' on B.Silkscreen
+    @(-2.2627 mm, 16.0225 mm): Line on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-1.5300 mm, 17.4300 mm): Circle on B.Silkscreen
+    @(-2.2627 mm, 16.0225 mm): Line on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-6.0000 mm, 14.2000 mm): PCB Text 'XIAO THIS SIDE - USB WEST' on B.Silkscreen
+    @(0.0000 mm, 14.0600 mm): Line on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0622 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(2.0000 mm, 15.8000 mm): PCB Text 'starboy diy v2 carrier' on B.Silkscreen
+    @(-5.3594 mm, 16.0100 mm): Line on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0306 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-6.0000 mm, 14.2000 mm): PCB Text 'XIAO THIS SIDE - USB WEST' on B.Silkscreen
+    @(-4.0594 mm, 14.1100 mm): Line on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0848 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-5.5000 mm, 14.0700 mm): Reference 'C8'
+    @(-6.0000 mm, 14.2000 mm): PCB Text 'XIAO THIS SIDE - USB WEST' on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-4.9200 mm, 10.6000 mm): PCB Text 'D8' on B.Silkscreen
+    @(-6.5000 mm, 10.3700 mm): Reference 'R11'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0832 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-6.5000 mm, 10.3700 mm): Reference 'R11'
+    @(-7.4600 mm, 10.6000 mm): PCB Text 'D9' on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0242 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-7.4600 mm, 10.6000 mm): PCB Text 'D9' on B.Silkscreen
+    @(-7.6000 mm, 10.2000 mm): Circle on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0981 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-6.0000 mm, 14.2000 mm): PCB Text 'XIAO THIS SIDE - USB WEST' on B.Silkscreen
+    @(-8.8000 mm, 13.3700 mm): Reference 'C9'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-6.0000 mm, 14.2000 mm): PCB Text 'XIAO THIS SIDE - USB WEST' on B.Silkscreen
+    @(-8.6594 mm, 14.2900 mm): Line on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-7.6000 mm, 10.2000 mm): Circle on B.Silkscreen
+    @(-6.5000 mm, 10.3700 mm): Reference 'R11'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-6.0000 mm, 14.2000 mm): PCB Text 'XIAO THIS SIDE - USB WEST' on B.Silkscreen
+    @(-11.5000 mm, 15.0000 mm): Circle on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-6.0000 mm, 14.2000 mm): PCB Text 'XIAO THIS SIDE - USB WEST' on B.Silkscreen
+    @(-11.5000 mm, 13.6500 mm): PCB Text 'MIC' on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-2.3800 mm, 10.6000 mm): PCB Text 'D7' on B.Silkscreen
+    @(-2.7373 mm, 10.8225 mm): Line on B.Silkscreen
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0482 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-2.5000 mm, 11.7300 mm): Reference 'R10'
+    @(-4.2000 mm, 12.1700 mm): Reference 'C3'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0390 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(2.0000 mm, 15.8000 mm): PCB Text 'starboy diy v2 carrier' on B.Silkscreen
+    @(7.0000 mm, 15.3700 mm): Reference 'C7'
+[silk_overlap]: Silkscreen overlap (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(2.0000 mm, 15.8000 mm): PCB Text 'starboy diy v2 carrier' on B.Silkscreen
+    @(7.1406 mm, 16.2900 mm): Line on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-2.3800 mm, 10.6000 mm): PCB Text 'D7' on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-7.4600 mm, 10.6000 mm): PCB Text 'D9' on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-12.5400 mm, 10.6000 mm): PCB Text '3V3' on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(6.0000 mm, -15.2000 mm): PCB Text 'IMU X=E Y=N (front view)' on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(6.0000 mm, -13.8000 mm): PCB Text 'U2 QMI 0x6B' on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(2.0000 mm, 15.8000 mm): PCB Text 'starboy diy v2 carrier' on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-10.3800 mm, -6.6000 mm): PCB Text 'BAT+' on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-12.2900 mm, -6.6000 mm): PCB Text 'BAT-' on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-10.0000 mm, 10.6000 mm): PCB Text 'D10' on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(11.0000 mm, 10.8000 mm): PCB Text 'BAT + -' on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-6.0000 mm, 14.2000 mm): PCB Text 'XIAO THIS SIDE - USB WEST' on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-7.6000 mm, 8.8500 mm): PCB Text 'D9' on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-15.0800 mm, -10.6000 mm): PCB Text 'D1' on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(14.1600 mm, -10.2900 mm): Circle on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(4.9650 mm, 23.0960 mm): Footprint Text '+' of MK1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-1.5300 mm, 17.4300 mm): Circle on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-22.7120 mm, -13.6560 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-19.7990 mm, -11.5390 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-17.0950 mm, -15.2610 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(0.0000 mm, -17.5000 mm): Circle on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(11.5000 mm, -13.5000 mm): Circle on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-20.5000 mm, -8.9000 mm): Line on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(0.5000 mm, 8.9000 mm): Line on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-5.5000 mm, 14.0700 mm): Reference 'C8'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-8.8000 mm, 13.3700 mm): Reference 'C9'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(7.6000 mm, -6.7500 mm): Line on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(7.6000 mm, -9.2500 mm): Line on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(4.6000 mm, -6.7500 mm): Line on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(4.6000 mm, -9.2500 mm): Line on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-7.5700 mm, 12.0000 mm): Reference 'C6'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(6.5900 mm, 1.9400 mm): Line on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(11.3100 mm, 1.9400 mm): Line on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-2.5000 mm, 14.0700 mm): Reference 'R9'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-2.5000 mm, 11.7300 mm): Reference 'R10'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-7.6000 mm, 10.2000 mm): Circle on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(13.2300 mm, 0.8000 mm): Reference 'R5'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(13.0000 mm, 0.0000 mm): Circle on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-6.5000 mm, 10.3700 mm): Reference 'R11'
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(14.1600 mm, -10.2900 mm): Footprint H1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(7.2600 mm, 22.3500 mm): Footprint MK1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-1.5300 mm, 17.4300 mm): Footprint H3
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-17.8000 mm, -12.9300 mm): Footprint U4
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(0.0000 mm, -17.5000 mm): Footprint H2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(16.5000 mm, 0.0000 mm): Footprint J1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(11.5000 mm, -13.5000 mm): Footprint TP4
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-10.0000 mm, 0.0000 mm): Footprint U1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(3.8000 mm, 10.6000 mm): Footprint C10
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-5.5000 mm, 15.5000 mm): Footprint C8
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-13.2000 mm, -13.2000 mm): Footprint TP11
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-11.0000 mm, -13.5000 mm): Footprint R3
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(4.5000 mm, 15.0000 mm): Footprint R6
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(13.0000 mm, -12.5000 mm): Footprint FID2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-4.2000 mm, 13.6000 mm): Footprint C3
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(13.5000 mm, 11.0000 mm): Footprint TP3
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(2.5000 mm, 8.0000 mm): Footprint R4
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-11.5000 mm, 15.0000 mm): Footprint TP7
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-8.0000 mm, -15.0000 mm): Footprint C4
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-2.0000 mm, -16.5000 mm): Footprint FID1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-8.8000 mm, 14.8000 mm): Footprint C9
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(7.0000 mm, 16.8000 mm): Footprint C7
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(0.0000 mm, 12.5000 mm): Footprint U3
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(6.8000 mm, -13.0000 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(9.5000 mm, -11.5000 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(5.5000 mm, -15.5000 mm): Footprint TP9
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(8.0000 mm, -4.2000 mm): Footprint C2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(6.1000 mm, -8.0000 mm): Footprint U2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-9.0000 mm, 12.0000 mm): Footprint C6
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(6.6000 mm, 9.4000 mm): Footprint R7
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(9.5000 mm, 6.0000 mm): Footprint J2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-2.5000 mm, 15.5000 mm): Footprint R9
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(11.5000 mm, -6.0000 mm): Footprint TP8
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-14.5000 mm, -11.0000 mm): Footprint TP6
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-2.5000 mm, 10.3000 mm): Footprint R10
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-7.6000 mm, 10.2000 mm): Footprint TP12
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(8.5000 mm, -15.0000 mm): Footprint TP5
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(7.5000 mm, 13.5000 mm): Footprint R8
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(3.2000 mm, -11.5000 mm): Footprint C1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-12.5000 mm, 12.0000 mm): Footprint C5
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-14.0000 mm, 12.0000 mm): Footprint TP13
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(13.0000 mm, -3.0000 mm): Footprint TP1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(11.8000 mm, 0.8000 mm): Footprint R5
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(13.0000 mm, 0.0000 mm): Footprint TP2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(13.5000 mm, 7.5000 mm): Footprint TP10
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(-6.5000 mm, 11.8000 mm): Footprint R11
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0219 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-17.5801 mm, 9.5363 mm): Line on Edge.Cuts
+    @(-17.6200 mm, 10.6000 mm): PCB Text '5V' on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(12.8558 mm, -15.3209 mm): Line on Edge.Cuts
+    @(6.0000 mm, -15.2000 mm): PCB Text 'IMU X=E Y=N (front view)' on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-14.7508 mm, 13.5060 mm): Line on Edge.Cuts
+    @(-6.0000 mm, 14.2000 mm): PCB Text 'XIAO THIS SIDE - USB WEST' on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0671 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-15.6065 mm, -17.4252 mm): Line on Edge.Cuts
+    @(-15.2000 mm, -16.8000 mm): PCB Text 'TEMP' on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(14.8629 mm, -13.3826 mm): Line on Edge.Cuts
+    @(15.5000 mm, -13.5000 mm): PCB Text 'KEYRING' on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-19.8321 mm, -17.4990 mm): Line on Edge.Cuts
+    @(-22.7120 mm, -13.6560 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-22.6047 mm, -14.3095 mm): Line on Edge.Cuts
+    @(-22.7120 mm, -13.6560 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-19.8321 mm, -17.4990 mm): Line on Edge.Cuts
+    @(-20.0080 mm, -17.3770 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-19.8321 mm, -17.4990 mm): Line on Edge.Cuts
+    @(-17.0950 mm, -15.2610 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0673 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(18.2709 mm, -8.1347 mm): Line on Edge.Cuts
+    @(14.9000 mm, -8.2000 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0662 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(18.0483 mm, 8.6173 mm): Line on Edge.Cuts
+    @(18.1000 mm, -8.2000 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0662 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(18.0483 mm, 8.6173 mm): Line on Edge.Cuts
+    @(18.1000 mm, 8.2000 mm): Line on F.Silkscreen
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0000 mm)
+    Rule: board setup constraints edge; Severity: error
+    @(-18.6055 mm, -7.3373 mm): Line on Edge.Cuts
+    @(-17.6200 mm, -8.0650 mm): Pad 1 [D0] of U1 on B.Cu
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.0000 mm)
+    Rule: board setup constraints edge; Severity: error
+    @(-18.7362 mm, 6.9968 mm): Line on Edge.Cuts
+    @(-17.6200 mm, 8.0650 mm): Pad 14 [5V] of U1 on B.Cu
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0907 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-20.7373 mm, -8.8862 mm): Line on Edge.Cuts
+    @(-20.5000 mm, -8.9000 mm): Line on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-20.7373 mm, -8.8862 mm): Line on Edge.Cuts
+    @(-20.5000 mm, 8.9000 mm): Line on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge (board setup constraints silk clearance 0.1000 mm; actual 0.0000 mm)
+    Rule: board setup constraints silk; Severity: warning
+    @(-18.2025 mm, 8.2867 mm): Line on Edge.Cuts
+    @(0.5000 mm, 8.9000 mm): Line on B.Silkscreen
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(-10.0000 mm, 0.0000 mm): Footprint U1
+    @(-2.5000 mm, 10.3000 mm): Footprint R10
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(3.8000 mm, 10.6000 mm): Footprint C10
+    @(6.6000 mm, 9.4000 mm): Footprint R7
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(0.0000 mm, 12.5000 mm): Footprint U3
+    @(-2.5000 mm, 10.3000 mm): Footprint R10
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(9.5000 mm, 6.0000 mm): Footprint J2
+    @(11.8000 mm, 0.8000 mm): Footprint R5
+[track_dangling]: Track has unconnected end
+    Local override; Severity: warning
+    @(5.4500 mm, -14.5500 mm): Track [INT2] on B.Cu, length 0.1414 mm
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

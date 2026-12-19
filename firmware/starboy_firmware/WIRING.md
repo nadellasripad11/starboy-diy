@@ -1,5 +1,11 @@
 # STARBOY DIY — Wiring, Libraries & Physical Build
 
+> **v2 note:** there is no loose wiring anymore — everything solders to the
+> custom carrier PCB (`hardware/pcb/`). Pin map, power and sensor design:
+> `HARDWARE.md` at the repo root. IMU is a QMI8658A at I2C 0x6B (driver:
+> `qmi8658.h`, no library), mic amp is a MAX4467. The module wiring below
+> is kept as v1 history.
+
 ## Shell dimensions (final, print-ready)
 
 | | |

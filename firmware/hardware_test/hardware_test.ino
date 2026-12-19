@@ -6,8 +6,8 @@
 //
 //   1. screen      red, green, blue, white fills (look for dead lines)
 //   2. backlight   fades down and back up on D2 (GPIO4)
-//   3. i2c         scans the bus, expects the MPU6050 at 0x68
-//   4. mpu6050     live accel; shake it and the SHAKE bar moves
+//   3. i2c         scans the bus, expects the QMI8658A IMU at 0x6b
+//   4. qmi8658     live accel; shake it and the SHAKE bar moves
 //   5. ds18b20     finds the sensor and reads the temperature
 //   6. mic         live peak-to-peak; clap and the SOUND bar moves
 //
@@ -17,8 +17,7 @@
 
 #include <TFT_eSPI.h>
 #include <Wire.h>
-#include <Adafruit_MPU6050.h>
-#include <Adafruit_Sensor.h>
+#include "qmi8658.h"
 #include <OneWire.h>
 #include <DallasTemperature.h>
 
@@ -33,12 +32,11 @@
 
 TFT_eSPI          tft;
 TFT_eSprite       spr(&tft);
-Adafruit_MPU6050  mpu;
+QMI8658           imu;
 OneWire           oneWire(ONE_WIRE_BUS);
 DallasTemperature ds18b20(&oneWire);
 
-bool    okI2C = false, okMPU = false, okTemp = false, okMic = false;
-uint8_t mpuAddr = 0x68;
+bool    okI2C = false, okIMU = false, okTemp = false, okMic = false;
 
 void setBacklight(uint8_t duty) {
 #if ESP_ARDUINO_VERSION_MAJOR >= 3
@@ -106,25 +104,21 @@ void setup() {
     Wire.beginTransmission(addr);
     if (Wire.endTransmission() == 0) {
       found += String(" 0x") + String(addr, HEX);
-      if (addr == 0x68 || addr == 0x69) { okI2C = true; mpuAddr = addr; }
+      if (addr == QMI8658::ADDR) okI2C = true;
     }
   }
   result("i2c", okI2C, found.length() ? "found:" + found : "nothing on SDA=D4 SCL=D5");
 
-  // 4. mpu6050
-  if (mpuAddr == 0x69) Serial.println("note: MPU6050 is at 0x69, so AD0 is floating high; tie it to GND");
-  okMPU = okI2C && mpu.begin(mpuAddr);
-  if (okMPU) {
-    mpu.setAccelerometerRange(MPU6050_RANGE_8_G);
-    mpu.setFilterBandwidth(MPU6050_BAND_21_HZ);
-    sensors_event_t a, g, t;
-    mpu.getEvent(&a, &g, &t);
-    float mag = sqrtf(a.acceleration.x * a.acceleration.x + a.acceleration.y * a.acceleration.y +
-                      a.acceleration.z * a.acceleration.z);
-    okMPU = mag > 7.0f && mag < 12.5f;   // resting should read ~9.8 m/s²
-    result("mpu6050", okMPU, String("gravity ") + String(mag, 1) + " m/s2 (expect ~9.8)");
+  // 4. qmi8658 IMU
+  okIMU = okI2C && imu.begin();
+  if (okIMU) {
+    float ax, ay, az;
+    imu.readAccel(ax, ay, az);
+    float mag = sqrtf(ax * ax + ay * ay + az * az);
+    okIMU = mag > 7.0f && mag < 12.5f;   // resting should read ~9.8 m/s2
+    result("qmi8658", okIMU, String("gravity ") + String(mag, 1) + " m/s2 (expect ~9.8)");
   } else {
-    result("mpu6050", false, "no response; check AD0 to GND and the I2C wires");
+    result("qmi8658", false, "no response at 0x6b; check carrier PCB soldering (LGA) and I2C pull-ups");
   }
 
   // 5. ds18b20
@@ -174,11 +168,10 @@ void loop() {
   static uint32_t lastTemp = 0, lastPrint = 0;
   static float tempC = NAN, shake = 0;
 
-  if (okMPU) {
-    sensors_event_t a, g, t;
-    mpu.getEvent(&a, &g, &t);
-    float mag = sqrtf(a.acceleration.x * a.acceleration.x + a.acceleration.y * a.acceleration.y +
-                      a.acceleration.z * a.acceleration.z);
+  if (okIMU) {
+    float ax, ay, az;
+    imu.readAccel(ax, ay, az);
+    float mag = sqrtf(ax * ax + ay * ay + az * az);
     shake = shake * 0.8f + fabsf(mag - 9.8f) * 0.2f;
   }
   if (millis() - lastTemp > 1000) {
@@ -194,7 +187,7 @@ void loop() {
   spr.setTextDatum(MC_DATUM);
   spr.setTextColor(TFT_WHITE, TFT_BLACK);
   spr.drawString("hardware test", 120, 36, 2);
-  drawStatus(62, "motion", okMPU);
+  drawStatus(62, "motion", okIMU);
   drawStatus(80, "temperature", okTemp);
   drawStatus(98, "mic", okMic);
   drawBar(134, "SHAKE", shake / 16.0f, TFT_ORANGE);
