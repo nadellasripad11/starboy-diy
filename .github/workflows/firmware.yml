@@ -1,0 +1,45 @@
+name: firmware
+
+# compiles both sketches for the xiao esp32c3 and keeps the merged images
+# (bootloader + partitions + app at offset 0) that the web flasher installs
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      FQBN: esp32:esp32:XIAO_ESP32C3:CDCOnBoot=cdc
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: arduino/setup-arduino-cli@v2
+
+      - name: install the esp32 core and libraries
+        run: |
+          arduino-cli config init
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+          arduino-cli lib install "TFT_eSPI" "Adafruit MPU6050" "Adafruit Unified Sensor" "DallasTemperature" "OneWire"
+          arduino-cli core list
+          arduino-cli lib list
+
+      - name: point TFT_eSPI at the round screen
+        run: cp firmware/starboy_firmware/User_Setup.h "$HOME/Arduino/libraries/TFT_eSPI/User_Setup.h"
+
+      - name: compile
+        run: |
+          mkdir -p out
+          for sketch in starboy_firmware hardware_test; do
+            arduino-cli compile --fqbn "$FQBN" --export-binaries --output-dir "build/$sketch" "firmware/$sketch"
+            cp "build/$sketch/$sketch.ino.merged.bin" "out/$sketch.bin"
+          done
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: out/*.bin
