@@ -1,14 +1,34 @@
-Copyright (c) 2026 sripadbuilds (github.com/nadellasripad11). All rights reserved.
+MIT License
 
-The code, CAD files, 3D models, firmware, website, images and documentation
-in this repository are the property of the author. They are published here so
-they can be viewed and reviewed. No permission is granted to copy, modify,
-redistribute, sell, or build derivative works from any part of this project,
-in whole or in part, without prior written permission from the author.
+Copyright (c) 2026 Sripad Nadella (sripadbuilds, github.com/nadellasripad11)
 
-Third-party libraries used by the firmware (TFT_eSPI, Adafruit MPU6050,
-Adafruit Unified Sensor, DallasTemperature, OneWire) and the fonts used by the
-website are not part of this project and remain under their own licenses.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software, hardware design files and associated documentation (the
+"Project"), including the firmware, website, CAD files, 3D models, images and
+build guide, to deal in the Project without restriction, including without
+limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Project, and to permit persons to whom
+the Project is furnished to do so, subject to the following conditions:
 
-The "starboy" name belongs to Creature (lilguy.net). This is an unofficial fan
-build and is not affiliated with, endorsed by, or sold by Creature.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Project.
+
+THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE PROJECT OR THE USE OR OTHER DEALINGS IN THE
+PROJECT.
+
+---
+
+Notes (not part of the license terms above):
+
+- Third-party libraries used by the firmware (TFT_eSPI, Adafruit MPU6050,
+  Adafruit Unified Sensor, DallasTemperature, OneWire) and the fonts used by
+  the website are not part of this project and keep their own licenses.
+- The "starboy" name belongs to Creature (lilguy.net). This is an unofficial
+  fan build and is not affiliated with, endorsed by, or sold by Creature. This
+  license covers only the author's own work in this repository, not Creature's
+  name, product or designs.

@@ -4,6 +4,10 @@ a chrome star keychain with a little animated eye in the middle. shake it and th
 
 **see it live → [starboy-diy.nadellasripad11.workers.dev](https://starboy-diy.nadellasripad11.workers.dev/)** (the eyes on the site run the same code as the firmware)
 
+**build your own → [the step-by-step guide](guide/)**: parts, printing, chrome, wiring, flashing and assembly, all by hand.
+
+it's **open source** under the [MIT license](LICENSE), so build one, change it, remix it. if you make one, open an issue with a photo, i'd love to see it.
+
 it's my handbuilt take on the [creature starboy](https://lilguy.net). i wanted one, and more than that i wanted to know how one works inside, so i designed the shell from scratch in openscad, picked the smallest parts i could find that would fit, and wrote the eye animations myself.
 
 <p align="center">
@@ -45,6 +49,7 @@ the first time a star turns on, it rolls one of 100 colorways and one of 4 eye s
 
 ## what's in here
 
+- [`guide/`](guide/): how to build one yourself, step by step
 - [`cad/starboy_assembly.step`](CAD/starboy_assembly.step): the full 3d assembly (front, back and bezel)
 - [`cad/starboy_star.scad`](CAD/starboy_star.scad): the parametric openscad file everything comes from
 - [`stl/`](stl/): print-ready front, back and bezel
@@ -59,7 +64,7 @@ there's no custom pcb. everything is hand-wired to the xiao with thin 30awg wire
 
 ## what it costs
 
-i'm building two stars, and everything for both comes to **$134.74**, filament included. it's all from amazon, so it shows up in a few days instead of a month. the full list is in [bom.csv](BOM.csv).
+i'm building two stars, and everything for both comes to **$91.88** in parts, filament included (shipping comes on top). each part comes from the cheapest reliable place for it: seeed for the xiao, lcsc for the temperature sensor, aliexpress for the modules and wire, amazon for the battery and paint. the full list with links is in [bom.md](BOM.md).
 
 most parts come in multi-packs, so only the xiao and the battery get bought twice.
 
@@ -75,6 +80,8 @@ every module runs off the xiao's 3.3v pin. if you want every single connection s
 
 ## printing and finishing
 
+the full walkthrough is in [the guide](guide/02-print-the-shell.md). the short version:
+
 print the three files in [`stl/`](stl/) in white petg. everything gets chromed anyway, so one color is all you need. petg holds up way better than pla when it's hanging off a belt loop every day or sitting in a hot car. orientation and supports are in [build.md](BUILD.md).
 
 for the chrome look, sand it smooth (400, then 800, then 1500), hit it with plastic primer, spray the chrome, and buff it lightly with 0000 steel wool once it's dry.
@@ -82,6 +89,8 @@ for the chrome look, sand it smooth (400, then 800, then 1500), hit it with plas
 ---
 
 ## flashing the firmware
+
+the full walkthrough is in [the guide](guide/06-flash-the-firmware.md). the short version:
 
 open `firmware/starboy_firmware/starboy_firmware.ino` in the arduino ide, pick **xiao_esp32c3** as the board, and turn on **usb cdc on boot**.
 
@@ -147,9 +156,9 @@ a full charge lasts around 4 hours, and the screen dims itself whenever the eye 
 
 this is an **unofficial fan build**. it's inspired by the starboy from [creature](https://lilguy.net), and it isn't affiliated with, endorsed by, or sold by them. "starboy" is their name. i'm not selling these, just building my own and sharing how.
 
-- the shell cad, firmware, website and docs are my own work. **all rights reserved**, so please don't copy, reuse or redistribute any of it without asking first. see [LICENSE](LICENSE)
+- the shell cad, firmware, website and docs are my own work, and they're **open source** under the [MIT license](LICENSE). use them, change them, build your own
 - the eye style and the 100 colorway colors and odds are based on creature's public eye gallery. the colorway names are my own
 - libraries: [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI) (FreeBSD), Adafruit MPU6050 + Unified Sensor (BSD), DallasTemperature + OneWire (LGPL / MIT-style). each keeps its own license
-- site fonts are Figtree and Nunito from Google Fonts (SIL Open Font License)
+- site fonts are Caveat, Kalam, JetBrains Mono, Figtree and Nunito from Google Fonts (SIL Open Font License)
 
 made by [@nadellasripad11](https://github.com/nadellasripad11) · sripadbuilds
