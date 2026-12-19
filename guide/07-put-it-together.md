@@ -22,7 +22,7 @@ where everything goes, going round the star from the keyring hole (the angles ma
 5. **kapton tape** over the back of the board (test points, joints) where the battery will rest.
 6. **battery**, plugged into the jst socket, on a strip of foam tape. keep it away from the end of the xiao opposite the usb-c: that's where its antenna is.
 7. **test once more** with everything in place: shake it, clap, breathe cold air on the vent.
-8. **back plate on**, then **three m2 × 14mm screws** from the back: through the back plate, through the board's holes, into the bosses. they clamp the board so it can't rattle. snug, not tight: they're cutting their own thread in plastic, and the board is only 1mm thick.
+8. **back plate on**, then **three m2 × 16mm screws** from the back: through the back plate, through the board's holes, into the bosses. they clamp the board so it can't rattle. snug, not tight: they're cutting their own thread in plastic, and the board is only 1mm thick.
 9. **glue is optional.** the screws hold it closed on their own, and without glue you can still open him up to fix something. if you do glue, use a thin line on the mating faces and skip it near the screws.
 10. split ring through the keyring hole, keyring on the ring.
 
