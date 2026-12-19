@@ -1,7 +1,9 @@
 name: firmware
 
-# compiles both sketches for the xiao esp32c3 and keeps the merged images
-# (bootloader + partitions + app at offset 0) that the web flasher installs
+# compiles both sketches for the xiao esp32c3 and keeps the pieces the web
+# flasher installs: bootloader @0x0, partition table @0x8000, boot_app0 @0xe000,
+# app @0x10000. They go on separately (not as one merged image) so updating
+# never wipes the nvs area at 0x9000, where a star keeps his rolled eyes.
 on:
   push:
   pull_request:
@@ -35,8 +37,11 @@ jobs:
           mkdir -p out
           for sketch in starboy_firmware hardware_test; do
             arduino-cli compile --fqbn "$FQBN" --export-binaries --output-dir "build/$sketch" "firmware/$sketch"
-            cp "build/$sketch/$sketch.ino.merged.bin" "out/$sketch.bin"
+            cp "build/$sketch/$sketch.ino.bin" "out/$sketch.bin"
+            cp "build/$sketch/$sketch.ino.bootloader.bin" "out/$sketch.bootloader.bin"
+            cp "build/$sketch/$sketch.ino.partitions.bin" "out/$sketch.partitions.bin"
           done
+          cp "$(find "$HOME/.arduino15/packages/esp32/hardware/esp32" -name boot_app0.bin | head -1)" out/boot_app0.bin
           ls -la out
 
       - uses: actions/upload-artifact@v4
