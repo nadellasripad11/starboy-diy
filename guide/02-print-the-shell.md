@@ -27,6 +27,6 @@ the files already in [`stl/`](../stl/) are the old v1 shell. they don't fit the 
 2. hold the two halves together. they should close flat with no gap. if not, sand the flat mating faces on sandpaper on a table.
 3. push a usb-c cable through the cutout in the valley across from the keyring hole. the plastic grip of the plug should fit, not just the metal.
 4. check the temperature vent and the mic port are open all the way through.
-5. test-fit the bare carrier board in the front half: its two tabs should line up with the vent and the mic port, and its three holes with the screw bosses.
+5. test-fit the bare carrier board in the front half: its two tabs should line up with the vent and the mic port, its three holes with the screw bosses, and it should sit flat right behind the screen pocket, with the bosses ending against its back.
 
 if something doesn't fit, it's much easier to fix now than after painting.

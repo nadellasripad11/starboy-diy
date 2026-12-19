@@ -10,5 +10,6 @@ Electret Mic Capsule 6mm,1,0.31,0.31,LCSC,https://www.lcsc.com/product-detail/C2
 JST-PH 2pin Socket,1,0.05,0.05,LCSC,,Battery connector; verify polarity with meter
 0603 Resistors/Caps (set),1,0.40,0.40,LCSC,,Exact list in hardware/pcb/BOM.csv
 Keyring + Split Ring,1,0.45,0.45,AliExpress Choice,,From 10-packs
+M2 x 14mm self-tapping screw,3,0.03,0.09,AliExpress Choice,,Back plate + carrier PCB into the front shell bosses (1.7mm pilot holes); ~$1-2 per pack of 50-100
 ,,,,,,
-TOTAL (parts in one star),,,26.43,,,Ordering one delivered ~$42-48 with MOQs+shipping; see BOM.md
+TOTAL (parts in one star),,,26.52,,,Ordering one delivered ~$42-48 with MOQs+shipping; see BOM.md

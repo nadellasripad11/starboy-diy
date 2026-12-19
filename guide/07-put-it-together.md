@@ -16,14 +16,14 @@ where everything goes, going round the star from the keyring hole (the angles ma
 ## order
 
 1. **bezel ring on the outside** of the front, around the opening. thin layer of glue, line it up, hold it for a minute.
-2. **the finished board goes into the front half, screen first.** the screen sits in its round pocket behind the opening. the two tabs drop into place by the vent and the mic port, and the xiao's usb-c pushes **flush** against the inside of the usb-c valley.
-3. **plug a usb-c cable in** to make sure it seats all the way before you screw anything down.
-4. **three m2 screws** through the board's holes into the bosses. snug, not tight: the board is only 1mm thick.
-5. **check the two sensors**: the ds18b20 body has to sit in the vent and touch outside air, otherwise it only feels the board's heat and never shivers. the mic capsule faces the port.
-6. **kapton tape** over the back of the board (test points, joints) where the battery will rest.
-7. **battery last**, plugged into the jst socket, on a strip of foam tape. keep it and the screws away from the end of the xiao opposite the usb-c: that's where its antenna is.
-8. **test once more** with everything in place: shake it, clap, breathe cold air on the vent.
-9. **close it.** a thin line of glue on the mating faces (not too much, it squeezes out), clamp gently with rubber bands for an hour. or skip the glue if your onshape model closes with a snap fit, so you can still open it.
+2. **the finished board goes into the front half, screen first.** the screen is wider than the front opening, so it goes in from the back and sits in its round pocket behind the opening. the two tabs drop into place by the vent and the mic port, and the xiao's usb-c pushes **flush** against the inside of the usb-c valley. the board rests on the ends of the three screw bosses.
+3. **plug a usb-c cable in** to make sure it seats all the way before you close anything.
+4. **check the two sensors**: the ds18b20 body has to sit in the vent and touch outside air, otherwise it only feels the board's heat and never shivers. the mic capsule faces the port.
+5. **kapton tape** over the back of the board (test points, joints) where the battery will rest.
+6. **battery**, plugged into the jst socket, on a strip of foam tape. keep it away from the end of the xiao opposite the usb-c: that's where its antenna is.
+7. **test once more** with everything in place: shake it, clap, breathe cold air on the vent.
+8. **back plate on**, then **three m2 × 14mm screws** from the back: through the back plate, through the board's holes, into the bosses. they clamp the board so it can't rattle. snug, not tight: they're cutting their own thread in plastic, and the board is only 1mm thick.
+9. **glue is optional.** the screws hold it closed on their own, and without glue you can still open him up to fix something. if you do glue, use a thin line on the mating faces and skip it near the screws.
 10. split ring through the keyring hole, keyring on the ring.
 
 ## charging

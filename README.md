@@ -25,7 +25,7 @@ every star rolls his own eyes the first time he turns on: one of **400 looks**, 
 
 ## inside
 
-a seeed xiao esp32c3, a 1.28" round screen, a qmi8658a motion sensor, a ds18b20, a max4467 mic amp and a 320mah battery, all soldered onto a custom round carrier pcb inside a 3d printed shell designed in onshape. about **$26.43 in parts** for one star, ~$42-48 delivered for the first build. the full hardware writeup is in [`HARDWARE.md`](HARDWARE.md), the pcb is in [`hardware/pcb/`](hardware/pcb/), and the shell lives in [onshape](https://cad.onshape.com/documents/2305c442292adf64927b8d20/w/3c49c4e7ad3b6e8c1a842002/e/d1d79899f83cf3da0eeda4b4) (see [`CAD/README.md`](CAD/README.md)). not hardware-tested yet.
+a seeed xiao esp32c3, a 1.28" round screen, a qmi8658a motion sensor, a ds18b20, a max4467 mic amp and a 320mah battery, all soldered onto a custom round carrier pcb inside a 3d printed shell designed in onshape. about **$26.52 in parts** for one star, ~$42-48 delivered for the first build. the full hardware writeup is in [`HARDWARE.md`](HARDWARE.md), the pcb is in [`hardware/pcb/`](hardware/pcb/), and the shell lives in [onshape](https://cad.onshape.com/documents/2305c442292adf64927b8d20/w/3c49c4e7ad3b6e8c1a842002/e/d1d79899f83cf3da0eeda4b4) (see [`CAD/README.md`](CAD/README.md)). not hardware-tested yet.
 
 ## in this repo
 

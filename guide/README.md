@@ -16,7 +16,7 @@ this guide takes you from a pile of parts to a working star on your keychain. ev
 | 4 | [check the parts and the bare board](04-test-the-parts.md) | 20 min | multimeter, magnifier |
 | 5 | [build the carrier board](05-wire-it.md) | 2–3 h | soldering iron, hot air or reflow plate, solder paste, flux |
 | 6 | [flash the firmware](06-flash-the-firmware.md) | 10 min | chrome or edge, usb-c cable |
-| 7 | [put it all together](07-put-it-together.md) | 1 h | 3× m2 screws, kapton tape, foam tape |
+| 7 | [put it all together](07-put-it-together.md) | 1 h | 3× m2 × 14mm screws, kapton tape, foam tape |
 | 8 | [tune him](08-tune-him.md) | 15 min | the serial monitor |
 | ? | [when something's wrong](09-troubleshooting.md) | | |
 
