@@ -25,7 +25,7 @@ every star rolls his own eyes the first time he turns on: one of **400 looks**, 
 
 ## inside
 
-a seeed xiao esp32c3, a 1.28" round screen, a qmi8658a motion sensor, a ds18b20, a max4467 mic amp and a 320mah battery, all soldered onto a custom round carrier pcb inside a 3d printed shell designed in onshape. about **$26.52 in parts** for one star, ~$42-48 delivered for the first build. the full hardware writeup is in [`HARDWARE.md`](HARDWARE.md), the pcb is in [`hardware/pcb/`](hardware/pcb/), and the shell lives in [onshape](https://cad.onshape.com/documents/2305c442292adf64927b8d20/w/3c49c4e7ad3b6e8c1a842002/e/d1d79899f83cf3da0eeda4b4) (see [`CAD/README.md`](CAD/README.md)). not hardware-tested yet.
+a seeed xiao esp32c3, a 1.28" round screen, a qmi8658a motion sensor, a ds18b20, a max4467 mic amp and a 320mah battery, all soldered onto a custom round carrier pcb inside a 3d printed shell designed in onshape. about **$36 in parts** for one star, ~$76 delivered with spares/shipping, tools extra. the full hardware writeup is in [`HARDWARE.md`](HARDWARE.md), the pcb is in [`hardware/pcb/`](hardware/pcb/), and the shell lives in [onshape](https://cad.onshape.com/documents/2305c442292adf64927b8d20/w/3c49c4e7ad3b6e8c1a842002/e/d1d79899f83cf3da0eeda4b4) (see [`CAD/README.md`](CAD/README.md)). not hardware-tested yet.
 
 ## in this repo
 
@@ -45,3 +45,28 @@ open source under [MIT](LICENSE). build one, change it, remix it, and if you mak
 unofficial fan build inspired by [creature's starboy](https://lilguy.net), not affiliated with them. "starboy" is their name, and the eye colors and odds are based on their public eye gallery.
 
 made by [sripadbuilds](https://github.com/nadellasripad11)
+
+## pcb
+
+![carrier pcb top](hardware/pcb/render-top.png)
+![carrier pcb schematic](hardware/pcb/schematic.png)
+
+## bom
+
+full order list with links in [`BOM.csv`](BOM.csv). summary:
+
+| part | qty | price |
+|------|-----|-------|
+| seeed xiao esp32c3 | 1 | $4.90 |
+| waveshare 1.28" round lcd 19192 | 1 | $14.99 |
+| easylander 402535 320mah lipo jst-ph | 1 | $8.69 |
+| carrier pcb (jlcpcb, 5 boards) | 5 | $3.00 |
+| qmi8658a imu | 2 | $4.00 |
+| max4467 mic amp | 2 | $5.68 |
+| ds18b20 + mic capsules + jst sockets | - | $3.33 |
+| 0603 resistors/caps + m2 screws | - | $4.90 |
+| keyrings | 1 pack | $2.33 |
+| shipping (parts) | - | $24.00 |
+| **parts subtotal** | | **$75.82** |
+| tools: hot plate, solder paste, iron, tweezers, cutters, multimeter | - | $75.61 |
+| **total** | | **$151.43** |
