@@ -13,7 +13,3 @@ clamp back plate + pcb into them. no snap fit.
 
 `starboy_shell.step` is the v2 shell export (3 solid bodies: front, back,
 bezel) and `../stl/` holds the matching v2 print files.
-
-`starboy_star.scad` + `starboy_assembly.step` are the v1 openscad version,
-kept for history. the v1 step is a faceted mesh export (no solid bodies) —
-use the onshape model / v2 exports for anything real.
