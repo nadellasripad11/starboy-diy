@@ -8,10 +8,10 @@ MAX4467EKA+T Mic Amp SOT-23-8,2,2.84,5.68,LCSC,https://www.lcsc.com/product-deta
 DS18B20 TO-92,2,0.56,1.12,LCSC,https://www.lcsc.com/product-detail/C376006.html,C376006; 1 used + 1 spare
 Electret Mic Capsule 6mm GMI6027P-2C44DB,5,0.32,1.58,LCSC,https://www.lcsc.com/product-detail/C233905.html,C233905; MOQ 5
 JST-PH 2pin Socket B2B-PH-K-S,20,0.03,0.63,LCSC,https://www.lcsc.com/product-detail/C131337.html,C131337; MOQ 20
-0603 Resistors 8 values x100,8,0.25,2.00,LCSC,https://www.lcsc.com,4.7k C99782 / 10k C98220 / 100k C14675 / 2k C105576 / 2.2k / 1M / 100R / 0R Yageo RC0603FR; MOQ 100 each
-0603 Capacitors 6 values x100,6,0.42,2.50,LCSC,https://www.lcsc.com,100nF C1591 / 10nF C1589 / 1nF C1588 / 100pF C14858 / 1uF / 10uF Samsung CL10; MOQ 100 each
+0603 Resistors 8 values x100,8,0.25,2.00,LCSC,https://www.lcsc.com/product-detail/C99782.html,Representative link 4.7k; 4.7k C99782 / 10k C98220 / 100k C14675 / 2k C105576 / 2.2k / 1M / 100R / 0R Yageo RC0603FR; MOQ 100 each
+0603 Capacitors 6 values x100,6,0.42,2.50,LCSC,https://www.lcsc.com/product-detail/C1591.html,Representative link 100nF; 100nF C1591 / 10nF C1589 / 1nF C1588 / 100pF C14858 / 1uF / 10uF Samsung CL10; MOQ 100 each
 M2x16 Self-Tapping Screws,100,0.004,0.40,LCSC,https://www.lcsc.com/category/1582.html,3 used to clamp back plate + PCB into shell bosses
-Split Key Rings 30mm 10-pack,1,2.33,2.33,AliExpress,https://www.aliexpress.com,Keyring through star point
+Split Key Rings 30mm 10-pack,1,2.33,2.33,AliExpress,https://www.aliexpress.com/item/1005010442114466.html,Keyring through star point
 Shipping LCSC+JLCPCB combined,1,12.00,12.00,LCSC/JLCPCB,https://www.lcsc.com/help-center/notice/combine-lcsc-jlcpcb-orders,Combined shipment estimate
 Shipping RobotShop display,1,6.00,6.00,RobotShop,https://www.RobotShop.com,Estimate
 Shipping Seeed XIAO,1,6.00,6.00,Seeed Studio,https://www.seeedstudio.com,Estimate
