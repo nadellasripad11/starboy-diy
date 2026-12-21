@@ -48,21 +48,21 @@
     { t: 9.65, caption: 'ignore him.',  sub: 'he falls asleep', sfx: 'soft',   kind: 'sleep' },
   ];
   const CUTS = [
-    { t: 15.0,  fx: 2,  name: 'hearts',  cw: 'confetti',    shape: 1 },
-    { t: 15.55, fx: 18, name: 'fire',    cw: 'classic',     shape: 2, mood: { blinkT: 0.4, pupR: 0.85, irY: 0.88, bwL: 7, bwR: 7, bwY: 2 } },
-    { t: 16.1,  fx: 16, name: 'galaxy',  cw: 'midnight',    shape: 1 },
-    { t: 16.65, fx: 1,  name: 'rainbow', cw: 'classic',     shape: 2 },
-    { t: 17.2,  fx: 6,  name: 'hypno',   cw: 'radioactive', shape: 1 },
+    { t: 15.0,  fx: 2,  name: 'hearts',  cw: 'berry',    shape: 1 },
+    { t: 15.55, fx: 18, name: 'fire',    cw: 'koi',     shape: 2, mood: { blinkT: 0.4, pupR: 0.85, irY: 0.88, bwL: 7, bwR: 7, bwY: 2 } },
+    { t: 16.1,  fx: 16, name: 'galaxy',  cw: 'cobalt',    shape: 1 },
+    { t: 16.65, fx: 1,  name: 'rainbow', cw: 'koi',     shape: 2 },
+    { t: 17.2,  fx: 6,  name: 'hypno',   cw: 'bumblebee', shape: 1 },
   ];
   const CHIPS = [
-    { t: 19.0,  text: 'esp32-c3 brain',      cw: 'starlight' },
-    { t: 19.35, text: '1.28" round screen',  cw: 'deepsea' },
-    { t: 19.7,  text: 'motion + temp + mic', cw: 'tangerine' },
-    { t: 20.05, text: '20.5mm chrome shell', cw: 'orchid' },
+    { t: 19.0,  text: 'esp32-c3 brain',      cw: 'twilight' },
+    { t: 19.35, text: '1.28" round screen',  cw: 'ink' },
+    { t: 19.7,  text: 'motion + temp + mic', cw: 'amber' },
+    { t: 20.05, text: '20.5mm chrome shell', cw: 'prism' },
   ];
   const SEED_TEXT = '> seed 1da79c35';
   const SEED_START = 22.05, SEED_STEP = 0.055, SEED_LAND = 23.3;
-  const RAREST = { cw: 'pinwheel', shape: 0 };   // 0.04%: a weight-2 colorway with the 10% dot shape
+  const RAREST = { cw: 'supernova', shape: 0 };   // 0.04%: a weight-2 colorway with the 10% dot shape
 
   // sound cues, read by promo/sfx.js
   const EVENTS = [];
@@ -194,7 +194,7 @@
   }
 
   function mainEye(t) {
-    let cwi = cw('starlight'), shape = 2, bump = 0;
+    let cwi = cw('twilight'), shape = 2, bump = 0;
     const eye = { ...BASE_EYE, fxP: t * 1.5, gx: Math.sin(t * 1.6) * 12, gy: Math.cos(t * 1.13) * 5, blinkT: blinkAt(t) };
 
     if (t < 1.15) {
@@ -706,7 +706,7 @@
     ctx.fillStyle = chrome(84, 0.8 + t * 0.6);
     ctx.fill();
     const avatarEye = { ...BASE_EYE, gx: Math.sin(t * 1.7) * 10, gy: Math.cos(t * 1.2) * 4, blinkT: blinkAt(t + 1.1), smile: t >= TAP ? 0.8 : 0 };
-    screen(ax, ay, 146, avatarEye, 2, cw('starlight'), t);
+    screen(ax, ay, 146, avatarEye, 2, cw('twilight'), t);
 
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
@@ -813,12 +813,12 @@
     ctx.save();
     ctx.globalAlpha = alpha;
     chromeRing(x, y, d / 2 + d * 0.045, 0.6);
-    screen(x, y, d, eye, 2, cw('starlight'), t);
+    screen(x, y, d, eye, 2, cw('twilight'), t);
     ctx.restore();
   }
 
   function coldOpen(t) {
-    background(t, E.COLORWAYS[cw('starlight')].body);
+    background(t, E.COLORWAYS[cw('twilight')].body);
     const out = easeInCubic(prog(t, 1.2, 0.4));
     const sx = Math.sin(t * 67) * 10 * (1 - out), sy = Math.cos(t * 53) * 6 * (1 - out);
     bigScreen(OPEN_X + sx, OPEN_Y + sy, OPEN_D * (1 - out * 0.8), panicEye(t), t, 1 - out);
@@ -829,7 +829,7 @@
   }
 
   // ─── vote, then loop back into the cold open ───────────
-  const VOTES = [{ cw: 'starlight', shape: 2 }, { cw: 'firetruck', shape: 3 }, { cw: 'lagoon', shape: 1 }, { cw: 'redeye', shape: 0 }];
+  const VOTES = [{ cw: 'twilight', shape: 2 }, { cw: 'supernova', shape: 3 }, { cw: 'seafoam', shape: 1 }, { cw: 'oddball', shape: 0 }];
   const VOTE_SLOTS = [[320, 880], [760, 880], [320, 1310], [760, 1310]];
   const LOOP0 = 34.6, LOOP1 = 35.4, CYCLE = 28.8, CYCLE_STEPS = 5;
   const VOTE_OUT = T.follow - 0.45;

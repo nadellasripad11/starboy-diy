@@ -264,7 +264,10 @@
   }
 
   // the site's hero look: big glowing mint eyes with tiny pupils ('dot')
-  const HERO = { cw: { name: 'mint', body: '#8ff3ea', pl: '#0e4d53', pr: '#0e4d53', w: 0 }, shape: 0 };
+  // the default face on the site: the real "mint" palette with orb pupils
+  const EYES = window.StarboyEyes;
+  const HERO = { cw: (EYES && EYES.COLORWAYS.find((c) => c.name === 'mint')) ||
+                     { name: 'mint', body: '#3ef2b5', hi: '#b9ffe6', pl: '#05261b', pr: '#05261b', style: 1, w: 28 }, shape: 0 };
 
   window.StarboyStar = { draw, GLOW, HERO };
 })();

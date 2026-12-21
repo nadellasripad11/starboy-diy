@@ -1,5 +1,5 @@
 // Runs every check in one go.
-//   node tools/test_all.js              parity + mood + seed tests
+//   node tools/test_all.js              parity + mood + seed + step counter tests
 //   node tools/test_all.js --compile    also builds both sketches (needs arduino-cli
 //                                       on PATH, or ARDUINO_CLI=path/to/arduino-cli)
 const { spawnSync } = require('child_process');
@@ -13,6 +13,7 @@ const steps = [
   { name: 'mood state machine', cmd: process.execPath, args: [path.join(__dirname, 'test_mood.js')] },
   { name: 'eye seeds', cmd: process.execPath, args: [path.join(__dirname, 'test_seed.js')] },
   { name: 'demo tour', cmd: process.execPath, args: [path.join(__dirname, 'test_demo.js')] },
+  { name: 'step counter', cmd: process.execPath, args: [path.join(__dirname, 'test_steps.js')] },
 ];
 
 if (process.argv.includes('--compile')) {

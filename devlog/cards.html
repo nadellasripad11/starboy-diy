@@ -290,7 +290,7 @@ Eye seed: 0x1DA79C35 | cat starlight</div>
       }
       if (best) placed.push(best);
     }
-    const names = ['starlight', 'redeye', 'deepsea', 'orchid', 'pistachio', 'wasp', 'arcade', 'classic', 'radioactive', 'ruby', 'iceberg', 'midnight', 'coral', 'tv', 'disco', 'butter', 'cricket', 'magenta', 'carp', 'skyline', 'tricolor', 'mermaid', 'chambray', 'heatwave', 'papaya'];
+    const names = ['comet', 'ember', 'bubblegum', 'lime', 'marigold', 'lilac', 'seafoam', 'cherry', 'denim', 'peach', 'snow', 'jade', 'cobalt', 'tomato', 'plum', 'sunset', 'ocean', 'matcha', 'rose', 'glacier', 'amber', 'scanline', 'candy', 'tiger', 'twilight'];
     const gazes = [[10, 4], [-8, 2], [14, -3], [-12, -4], [0, 6], [6, 0]];
     const cl = document.getElementById('cluster');
     placed.forEach((p, i) => {
@@ -309,7 +309,7 @@ Eye seed: 0x1DA79C35 | cat starlight</div>
 
   if (c === '2') {
     const row = document.getElementById('shapes');
-    [['dot', 'redeye', 0, '10%'], ['circle', 'orchid', 1, '40%'], ['cat', 'starlight', 2, '30%'], ['acorn', 'deepsea', 3, '20%']]
+    [['orb', 'comet', 0, '22%'], ['button', 'bubblegum', 1, '20%'], ['star', 'marigold', 5, '8%'], ['heart', 'plum', 7, '6%']]
       .forEach(([label, name, shape, pct]) => row.appendChild(cell(320, name, shape, { gx: 6, gy: 2 }, label, pct)));
   }
 
@@ -322,34 +322,34 @@ Eye seed: 0x1DA79C35 | cat starlight</div>
       ['shaken', 'gets mad', { pupR: 0.75, irY: 0.8, bwL: 14, bwR: 14, bwY: 4, colMix: 0.5, colOvr: '#ff0000' }],
       ['cold', 'shivers', { blinkT: 0.25, pupR: 0.6, irY: 1.2, bwL: 12, bwR: 12, bwY: 5, colMix: 0.5, colOvr: '#0000ff', fx: 10, fxP: 1.3 }],
       ['alone', 'dozes off', { blinkT: 0.62, pupR: 0.85, bwY: 5, gy: 6 }],
-    ].forEach(([label, sub, over]) => row.appendChild(cell(262, 'pistachio', 2, over, label, sub)));
+    ].forEach(([label, sub, over]) => row.appendChild(cell(262, 'matcha', 2, over, label, sub)));
   }
 
   if (c === '4') {
     const row = document.getElementById('rare');
     [
-      ['hearts', 'confetti', 1, { fx: 2, fxP: 0.4 }],
-      ['stars', 'chambray', 1, { fx: 3, fxP: 1 }],
-      ['hypno', 'radioactive', 1, { fx: 6, fxP: 0.55 }],
-      ['galaxy', 'midnight', 1, { fx: 16, fxP: 2.2 }],
-      ['fire', 'classic', 2, { fx: 18, fxP: 0.7, blinkT: 0.4, pupR: 0.85, irY: 0.88, bwL: 7, bwR: 7, bwY: 2 }],
-      ['dead', 'apricot', 1, { fx: 15 }],
-      ['rainbow', 'classic', 2, { fx: 1, fxP: 2.1 }],
-      ['laugh', 'coral', 3, { smile: 1, blinkT: 0.08 }],
-      ['loading', 'disco', 1, { fx: 7, fxP: 0.9 }],
-      ['derp', 'tangerine', 1, { fx: 9 }],
+      ['hearts', 'berry', 1, { fx: 2, fxP: 0.4 }],
+      ['stars', 'denim', 1, { fx: 3, fxP: 1 }],
+      ['hypno', 'bumblebee', 1, { fx: 6, fxP: 0.55 }],
+      ['galaxy', 'cobalt', 1, { fx: 16, fxP: 2.2 }],
+      ['fire', 'koi', 2, { fx: 18, fxP: 0.7, blinkT: 0.4, pupR: 0.85, irY: 0.88, bwL: 7, bwR: 7, bwY: 2 }],
+      ['dead', 'oddball', 1, { fx: 15 }],
+      ['rainbow', 'koi', 2, { fx: 1, fxP: 2.1 }],
+      ['laugh', 'tomato', 3, { smile: 1, blinkT: 0.08 }],
+      ['loading', 'cobalt', 1, { fx: 7, fxP: 0.9 }],
+      ['derp', 'amber', 1, { fx: 9 }],
     ].forEach(([label, name, shape, over]) => row.appendChild(cell(210, name, shape, over, label)));
   }
 
   if (c === '5') {
-    paint(document.getElementById('shell-eye'), 'starlight', 2, { gx: 8, gy: 2 });
+    paint(document.getElementById('shell-eye'), 'twilight', 2, { gx: 8, gy: 2 });
   }
 
   if (c === '6') {
     const grid = document.getElementById('swatches');
-    ['tangerine', 'deepsea', 'orchid', 'ruby', 'firetruck', 'midnight', 'redeye', 'porcelain', 'beetle', 'classic',
-     'coral', 'radioactive', 'disco', 'starlight', 'uv', 'magenta', 'alarm', 'heatwave', 'iceberg', 'pixel',
-     'mermaid', 'sakura', 'tv', 'pinwheel', 'carp', 'pearl', 'traffic', 'wasp', 'gelato', 'triple']
+    ['rose', 'glacier', 'amber', 'scanline', 'candy', 'tiger', 'twilight', 'reef', 'berry', 'ufo',
+     'synth', 'bumblebee', 'mantis', 'ink', 'static', 'lava', 'frostbite', 'stardust', 'nebula', 'aurora',
+     'opal', 'oddball', 'koi', 'firework', 'toxic', 'ghost', 'holo', 'prism', 'supernova', 'eclipse']
       .forEach((name, i) => {
         const idx = byName(name);
         grid.appendChild(cell(108, name, [1, 2, 3, 0, 1, 2, 1, 3][i % 8], { gx: 5, gy: 1 }, name, E.rarity(idx).toFixed(1) + '%'));
@@ -359,27 +359,27 @@ Eye seed: 0x1DA79C35 | cat starlight</div>
   const size = (id, px) => { const cv = document.getElementById(id); cv.width = cv.height = 240; cv.style.width = cv.style.height = px + 'px'; cv.style.borderRadius = '50%'; cv.style.background = '#000'; return cv; };
 
   if (c === '8') {
-    paint(document.getElementById('sb-eye'), 'starlight', 2,
+    paint(document.getElementById('sb-eye'), 'twilight', 2,
       { blinkT: 0.25, pupR: 0.6, irY: 1.2, bwL: 12, bwR: 12, bwY: 5, colMix: 0.5, colOvr: '#0000ff', fx: 10, fxP: 1.3, gx: 5 });
   }
 
   if (c === '9') {
-    paint(size('bug1a', 150), 'coral', 1, { gx: 0, gy: 0 });
-    paint(size('bug1b', 150), 'coral', 1, { gx: 20, gy: -14, blinkT: 0.25, pupR: 0.8 });
-    paint(size('bug2a', 150), 'deepsea', 3, { gx: 18, gy: 10 });
-    paint(size('bug2b', 150), 'deepsea', 3, { blinkT: 0.97, pupR: 0.7 });
-    paint(size('bug3a', 150), 'pistachio', 2, { blinkT: 0.97, pupR: 0.7 });
-    paint(size('bug3b', 150), 'pistachio', 2, { pupR: 1.25, irX: 1.05, irY: 1.05, bwY: -3 });
+    paint(size('bug1a', 150), 'tomato', 1, { gx: 0, gy: 0 });
+    paint(size('bug1b', 150), 'tomato', 1, { gx: 20, gy: -14, blinkT: 0.25, pupR: 0.8 });
+    paint(size('bug2a', 150), 'ink', 3, { gx: 18, gy: 10 });
+    paint(size('bug2b', 150), 'ink', 3, { blinkT: 0.97, pupR: 0.7 });
+    paint(size('bug3a', 150), 'matcha', 2, { blinkT: 0.97, pupR: 0.7 });
+    paint(size('bug3b', 150), 'matcha', 2, { pupR: 1.25, irX: 1.05, irY: 1.05, bwY: -3 });
   }
 
   if (c === '10') {
     const row = document.getElementById('seed-row');
-    [['tangerine', 0], ['orchid', 1], ['starlight', 2], ['deepsea', 3], ['redeye', 1], ['wasp', 0], ['mermaid', 1]].forEach(([name, shape]) => {
+    [['amber', 0], ['prism', 1], ['twilight', 2], ['ink', 3], ['oddball', 1], ['bumblebee', 0], ['reef', 1]].forEach(([name, shape]) => {
       const cv = eyeCanvas(150, name, shape, { gx: 4, gy: 1 });
-      if (name === 'starlight') cv.classList.add('sel');
+      if (name === 'twilight') cv.classList.add('sel');
       row.appendChild(cv);
     });
-    paint(document.getElementById('seed-eye'), 'starlight', 2, { gx: 6, gy: 1 });
+    paint(document.getElementById('seed-eye'), 'twilight', 2, { gx: 6, gy: 1 });
   }
 })();
 </script>

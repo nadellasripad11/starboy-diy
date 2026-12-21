@@ -214,6 +214,22 @@
             label = 'woke up';
           } else toIdle();
           break;
+        case 'walk': {
+          // ~110 steps a minute from 988 steps, so the walk crosses 1,000 and he celebrates
+          const stepMs = 545, n = 988 + Math.floor(t / stepMs);
+          if (n < 1000) {
+            const bob = Math.exp(-(t % stepMs) / 180);
+            Object.assign(tg, { smile: 0.35, irY: 1 - 0.06 * bob });
+            tg.gx = Math.sin(t * 0.0011) * 9 + Math.sin(t * 0.0029) * 4;
+            tg.gy = -4 + 6 * bob;
+            gazeSpd = 0.3; label = `walking · ${n} steps today`;
+          } else if (t < 12 * stepMs + 3500) {
+            Object.assign(tg, { pupR: 1.25, irX: 1.05, irY: 1.05, bwY: -3 });
+            tg.gy = Math.sin(t * 0.012) * 3;
+            fx = 3; label = '1,000 steps today · party';
+          } else toIdle();
+          break;
+        }
         case 'rare':
           if (t < 5500 && star.rareFx) {
             Object.assign(tg, star.rareFx.mood || {});
@@ -243,6 +259,11 @@
       const eye = { ...star.cur, blinkT: Math.max(star.cur.blinkT, blink), colOvr, fx, fxP: now / 1000 * (fx === 11 ? 3.6 : 1.5) };
       eye.blinkB = eye.blinkT * 0.45;
       E.render(g, eye, star.design.shape, star.design.cw, now);
+      if (star.mode === 'walk' && fx === 3) {   // the count, under his eyes, like the real screen
+        g.fillStyle = '#ffcc00'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.font = '700 30px ui-monospace, Menlo, monospace'; g.fillText('1,000', 120, 197);
+        g.font = '700 14px ui-monospace, Menlo, monospace'; g.fillText('steps today!', 120, 224);
+      }
       if (label !== star.label) { star.label = label; readout.textContent = label; }
     };
     return star;
@@ -259,6 +280,7 @@
     { mode: 'loud', sensor: 'mic', if: 'make a loud noise', then: 'jumps, then darts around nervously' },
     { mode: 'tilt', sensor: 'motion', if: 'tilt him', then: 'looks toward the ground' },
     { mode: 'sleep', sensor: 'timer', if: 'leave him alone', then: 'dozes off, dreams, then wakes up' },
+    { mode: 'walk', sensor: 'steps', if: 'take him for a walk', then: 'bobs along, counts every step, parties at 1,000' },
   ];
   const list = document.getElementById('reactions');
   for (const r of REACTIONS) {
@@ -287,7 +309,7 @@
     demo.design = design;
     demo.since = performance.now();
     const cw = E.COLORWAYS[design.colorway];
-    demoName.textContent = `${E.SHAPES[design.shape]} ${cw.name} · ${E.rarity(design.colorway).toFixed(1)}% colorway`;
+    demoName.textContent = `${cw.name} ${E.SHAPES[design.shape]} · ${cw.finish} · ${cw.tier}`;
   }
   showDemo(demo.design);
   document.getElementById('demo-next').addEventListener('click', () => showDemo(E.roll()));

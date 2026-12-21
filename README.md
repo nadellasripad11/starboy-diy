@@ -20,6 +20,7 @@ a chrome star keychain with a little screen for an eye. shake him and he gets di
 | take him below 10°c | shivers, then freezes blue |
 | make a loud noise | jumps and darts around |
 | ignore him | dozes off and dreams |
+| take him for a walk | bobs along, counts your steps, parties every 1,000 |
 
 every star rolls his own eyes the first time he turns on: one of **400 looks**, some only 0.04% rare. no app, no wifi.
 

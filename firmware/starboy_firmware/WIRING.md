@@ -163,9 +163,11 @@ laughing · shocked · "dead" eyes · galaxy swirl · heartbeat pulse · fire
 pupils · starfield dream · scanline glitch — 20 total, ~5 seconds each.
 
 **Eye design:** each unit rolls its eyes on first boot (seed stored in
-flash): one of 100 colorways and one of 4 shapes (dot 10%, circle 40%,
-cat 30%, acorn 20%). Colorways are weighted, so the rarest ones come up
-about 0.4% of the time.
+flash): one of 50 palettes and one of 8 pupil shapes (orb 22%, button 20%,
+slit 14%, donut 12%, plus 10%, star 8%, moon 8%, heart 6%). Each palette has
+a finish (solid, glow, ring, split, stripes, sparkle or holo) and a tier:
+common, uncommon, rare or legendary. The rarest look comes up about 0.04%
+of the time.
 
 ---
 

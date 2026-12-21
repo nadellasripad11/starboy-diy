@@ -14,20 +14,23 @@ const near = (a, b) => Math.abs(a - b) < 1e-6;
 const ino = read('firmware/starboy_firmware/starboy_firmware.ino');
 
 // ─── firmware tables ─────────────────────────────────────
-const fwColorways = [...ino.matchAll(/\{\s*"([a-z]+)",\s*0x([0-9A-F]{6}),\s*0x([0-9A-F]{6}),\s*0x([0-9A-F]{6}),\s*(\d+)\s*\}/g)]
-  .map((m) => ({ name: m[1], body: m[2].toLowerCase(), pl: m[3].toLowerCase(), pr: m[4].toLowerCase(), w: +m[5] }));
-const fwShapeWeight = ino.match(/SHAPE_WEIGHT\[4\]\s*=\s*\{([^}]+)\}/)[1].split(',').map(Number);
-const fwPupils = [...ino.matchAll(/\{\s*([\d.]+)f,\s*([\d.]+)f,\s*([\d.]+)f,\s*([\d.]+)f,\s*([\d.]+)f,\s*(true|false)\s*\}/g)]
-  .map((m) => [+m[1], +m[2], +m[3], +m[4], +m[5], m[6] === 'true']);
+const fwColorways = [...ino.matchAll(/\{\s*"([a-z]+)",\s*0x([0-9A-F]{6}),\s*0x([0-9A-F]{6}),\s*0x([0-9A-F]{6}),\s*0x([0-9A-F]{6}),\s*(\d),\s*(\d+)\s*\}/g)]
+  .map((m) => ({ name: m[1], body: m[2].toLowerCase(), hi: m[3].toLowerCase(), pl: m[4].toLowerCase(), pr: m[5].toLowerCase(), style: +m[6], w: +m[7] }));
+const fwShapeWeight = ino.match(/SHAPE_WEIGHT\[NUM_SHAPES\]\s*=\s*\{([^}]+)\}/)[1].split(',').map(Number);
+const fwShapeNames = [...ino.match(/SHAPE_NAMES\[NUM_SHAPES\]\s*=\s*\{([^}]+)\}/)[1].matchAll(/"([a-z]+)"/g)].map((m) => m[1]);
+const fwPupils = [...ino.matchAll(/\{\s*(\d),\s*(\d),\s*([\d.]+)f,\s*([\d.]+)f,\s*([\d.]+)f,\s*([\d.]+)f\s*\}/g)]
+  .map((m) => [+m[1], +m[2], +m[3], +m[4], +m[5], +m[6]]);
 const fwNum = (name) => +ino.match(new RegExp(`#define\\s+${name}\\s+\\(?[A-Z]*\\s*[-+]?\\s*([\\d.]+)`))[1];
 const fwGeom = { IRIS_RX: fwNum('IRIS_RX'), IRIS_RY: fwNum('IRIS_RY'), EYE_TILT: fwNum('EYE_TILT'), EYE_OFFSET: fwNum('EYE_R_X') };
 const fwTune = ino.match(/TUNING_DEFAULTS\s*=\s*\{([^}]+)\}/)[1].split(',').map((v) => parseFloat(v));
 const fwShakeMs = +ino.match(/#define\s+SHAKE_MS\s+(\d+)/)[1];
 
-expect(fwColorways.length === 100, `firmware has ${fwColorways.length} colorways, expected 100`);
+expect(fwColorways.length === 50, `firmware has ${fwColorways.length} palettes, expected 50`);
 expect(new Set(fwColorways.map((c) => c.name)).size === fwColorways.length, 'firmware colorway names are not unique');
 expect(fwShapeWeight.reduce((a, b) => a + b, 0) === 100, 'firmware shape weights do not add up to 100');
-expect(fwPupils.length === 4, `firmware has ${fwPupils.length} pupil shapes, expected 4`);
+expect(fwPupils.length === 8, `firmware has ${fwPupils.length} pupil shapes, expected 8`);
+expect(fwShapeNames.length === 8, `firmware has ${fwShapeNames.length} shape names, expected 8`);
+expect(+ino.match(/#define NUM_COLORWAYS (\d+)/)[1] === fwColorways.length, 'firmware: NUM_COLORWAYS does not match the palette table');
 
 // ─── a web renderer, loaded for real ─────────────────────
 function loadEyes(rel) {
@@ -42,16 +45,34 @@ function compareSource(label, src, colorways) {
   colorways.forEach((c, i) => {
     const f = fwColorways[i];
     if (!f) return;
-    const same = c.name === f.name && c.body.replace('#', '') === f.body && c.pl.replace('#', '') === f.pl &&
-                 c.pr.replace('#', '') === f.pr && c.w === f.w;
-    expect(same, `${label}: colorway #${i} ${c.name} ${c.body}/${c.pl}/${c.pr} w${c.w} != firmware ${f.name} #${f.body}/#${f.pl}/#${f.pr} w${f.w}`);
+    const same = c.name === f.name && c.body.replace('#', '') === f.body && c.hi.replace('#', '') === f.hi &&
+                 c.pl.replace('#', '') === f.pl && c.pr.replace('#', '') === f.pr && c.style === f.style && c.w === f.w;
+    expect(same, `${label}: palette #${i} ${c.name} ${c.body}/${c.hi}/${c.pl}/${c.pr} ${c.style} w${c.w} != firmware ${f.name} #${f.body}/#${f.hi}/#${f.pl}/#${f.pr} ${f.style} w${f.w}`);
   });
 
-  const pupils = [...src.matchAll(/\{\s*u:\s*([\d.]+),\s*v:\s*([\d.]+),\s*rxF:\s*([\d.]+),\s*ryF:\s*([\d.]+),\s*tilt:\s*([\d.]+),\s*round:\s*(true|false)\s*\}/g)]
-    .map((m) => [+m[1], +m[2], +m[3], +m[4], +m[5], m[6] === 'true']);
-  expect(pupils.length === 4, `${label}: found ${pupils.length} pupil shapes`);
-  pupils.forEach((p, i) => expect(fwPupils[i] && p.every((v, j) => (typeof v === 'boolean' ? v === fwPupils[i][j] : near(v, fwPupils[i][j]))),
+  const pupils = [...src.matchAll(/\{\s*kind:\s*(\d),\s*poly:\s*(\d),\s*u:\s*([\d.]+),\s*v:\s*([\d.]+),\s*size:\s*([\d.]+),\s*asp:\s*([\d.]+)\s*\}/g)]
+    .map((m) => [+m[1], +m[2], +m[3], +m[4], +m[5], +m[6]]);
+  expect(pupils.length === 8, `${label}: found ${pupils.length} pupil shapes`);
+  pupils.forEach((p, i) => expect(fwPupils[i] && p.every((v, j) => near(v, fwPupils[i][j])),
     `${label}: pupil shape ${i} [${p}] != firmware [${fwPupils[i]}]`));
+  // the shine, finishes and outline shapes use the same numbers on both sides
+  const pairs = [
+    ['ppx - 0.26 * rx, l1y = ppy - 0.30 * ry, l1r = 0.14 * rx', 'ppx - 0.26f * rx, l1y = ppy - 0.30f * ry, l1r = 0.14f * rx'],
+    ['ppx + 0.12 * rx, l2y = ppy + 0.16 * ry, l2r = 0.055 * rx', 'ppx + 0.12f * rx, l2y = ppy + 0.16f * ry, l2r = 0.055f * rx'],
+    ['rx * 0.72, ry * 0.72', 'rx * 0.72f, ry * 0.72f'], ['rx * 0.42, ry * 0.42', 'rx * 0.42f, ry * 0.42f'],
+    ['rx * 0.80, ry * 0.82', 'rx * 0.80f, ry * 0.82f'], ['ey - 0.10 * ry', 'ey - 0.10f * ry'],
+    ['sy > ey + 0.12 * ry', 'sy > ey + 0.12f * ry'], ['(sy - ey + 900) / 9', '(sy - ey + 900.0f) / 9.0f'],
+    ['(sy - ey) / ry * 1.6), bodyC, 0.25', '(sy - ey) / ry * 1.6f), bodyC, 0.25f'], ['now * 0.0009', 'nowMs * 0.0009f'],
+    ['1 + 2.2 * Math.abs(Math.sin(twinkle + k * 1.7))', '1.0f + 2.2f * fabsf(sinf(nowMs * 0.003f + k * 1.7f))'],
+    ['ppx - side * 0.45 * R, ppy - 0.30 * R, 0.80 * R', 'ppx - side * 0.45f * R, ppy - 0.30f * R, 0.80f * R'],
+    ['prx * 0.5, pry * 0.5', 'prx * 0.5f, pry * 0.5f'], ['i % 2 ? 0.46 : 1.0', '(i % 2) ? 0.46f : 1.0f'],
+    ['const w = 0.36', 'const float w = 0.36f'], ['Math.cos(4 * t)) / 17 - 0.12', 'cosf(4 * t)) / 17 - 0.12f'],
+    ['[-0.55, -0.35], [0.45, -0.55], [-0.35, 0.55], [0.60, 0.25], [0.05, -0.75]', '{-0.55f,-0.35f}, {0.45f,-0.55f}, {-0.35f,0.55f}, {0.60f,0.25f}, {0.05f,-0.75f}'],
+  ];
+  for (const [js, fw] of pairs) {
+    expect(src.includes(js), `${label}: no longer contains "${js}"; update this check and the firmware together`);
+    expect(ino.includes(fw), `firmware: no longer contains "${fw}", but ${label} still does`);
+  }
 
   for (const key of ['IRIS_RX', 'IRIS_RY', 'EYE_TILT']) {
     const m = src.match(new RegExp(`${key}\\s*=\\s*([\\d.]+)`));
@@ -65,6 +86,8 @@ function compareSource(label, src, colorways) {
 const E = loadEyes('web/eyes.js');
 compareSource('web/eyes.js', read('web/eyes.js'), E.COLORWAYS);
 expect(E.SHAPE_WEIGHT.join() === fwShapeWeight.join(), `web/eyes.js: shape weights ${E.SHAPE_WEIGHT} != firmware ${fwShapeWeight}`);
+expect(E.SHAPES.join() === fwShapeNames.join(), `web/eyes.js: shape names ${E.SHAPES} != firmware ${fwShapeNames}`);
+expect(E.FINISHES.join() === [...ino.match(/FINISH_NAMES\[7\] = \{([^}]+)\}/)[1].matchAll(/"([a-z]+)"/g)].map((m) => m[1]).join(), 'web/eyes.js: finish names differ from firmware FINISH_NAMES');
 
 // the preview page uses the website's renderer instead of keeping its own copy
 const preview = read('firmware/eye_preview.html');

@@ -27,6 +27,7 @@
 #include <TFT_eSPI.h>
 #include <Wire.h>
 #include "qmi8658.h"
+#include "steps.h"
 #include <OneWire.h>
 #include <DallasTemperature.h>
 #include <Preferences.h>
@@ -70,118 +71,79 @@ OneWire           oneWire(ONE_WIRE_BUS);
 DallasTemperature ds18b20(&oneWire);
 Preferences       prefs;
 
-// ─── Eye design: 100 colorways × 4 shapes ────────────────
-// Eye style, colours and odds are based on Creature's public eye gallery; the
-// colorway names are our own. Each eye is a flat block of colour on
-// black with a pupil in a second colour. The rarest colorways give the two
-// eyes different pupils. weight = how often a colorway gets rolled.
-struct Colorway { const char *name; uint32_t body, pupL, pupR; uint8_t weight; };
-const Colorway COLORWAYS[100] = {
-  { "tangerine",    0xF99F05, 0x6E6123, 0x6E6123, 10 },
-  { "pistachio",    0xC7FBA6, 0x5E6E06, 0x5E6E06, 10 },
-  { "fern",         0x039442, 0x71FF6F, 0x71FF6F, 10 },
-  { "lagoon",       0x6FF5D0, 0x106E54, 0x106E54, 10 },
-  { "deepsea",      0x0059A3, 0x0095FF, 0x0095FF, 10 },
-  { "cricket",      0x42DE86, 0x436A16, 0x436A16, 10 },
-  { "chambray",     0x6C92F8, 0x102A6E, 0x102A6E, 10 },
-  { "orchid",       0xF8AFFB, 0xF006B4, 0xF006B4, 10 },
-  { "raspberry",    0xA10180, 0xFC609C, 0xFC609C, 10 },
-  { "grapefruit",   0xF6759F, 0x56031F, 0x56031F, 10 },
-  { "ruby",         0xAE0002, 0xFF5252, 0xFF5252, 10 },
-  { "slate",        0x645252, 0xA4A4A4, 0xA4A4A4, 10 },
-  { "fuchsia",      0xDD06CB, 0x7B1612, 0x7B1612, 10 },
-  { "violet",       0x7260E6, 0x622058, 0x622058, 10 },
-  { "firetruck",    0xF20F07, 0xFFFFFF, 0xFFFFFF,  8 },
-  { "clover",       0x59BF05, 0xFFFFFF, 0xFFFFFF,  8 },
-  { "skyline",      0x05A8F9, 0xFCEEEE, 0xFCEEEE,  8 },
-  { "midnight",     0x4028FF, 0xEBFFFC, 0xEBFFFC,  8 },
-  { "confetti",     0xF442E7, 0xFFFFFF, 0xFFFFFF,  8 },
-  { "frost",        0xFBFBFB, 0x167B61, 0x167B61,  9 },
-  { "redeye",       0xFFFFFF, 0xFF0000, 0xFF0000,  9 },
-  { "cloud",        0xFFFFFF, 0x5A79F3, 0x5A79F3,  9 },
-  { "yogurt",       0xFFECE0, 0xCE0959, 0xCE0959,  9 },
-  { "apricot",      0xFDFBE2, 0xF76E5D, 0xF76E5D,  9 },
-  { "sunbeam",      0xE0F4FB, 0xDE9109, 0xDE9109,  9 },
-  { "porcelain",    0xFCD9CF, 0x070571, 0x070571,  9 },
-  { "lavender",     0xE1BFE1, 0x2722DB, 0x2722DB,  9 },
-  { "lemonade",     0xF9FFB2, 0xCA00CA, 0xCA00CA,  9 },
-  { "mojito",       0xEAFCC5, 0x09B6CE, 0x09B6CE,  9 },
-  { "butter",       0xF6E5A5, 0x0D73F7, 0x0D73F7,  9 },
-  { "peppermint",   0x9CFBD5, 0x790C05, 0x790C05,  9 },
-  { "beetle",       0xC3110E, 0x000000, 0x000000,  7 },
-  { "olive",        0x8BD67C, 0x230606, 0x230606,  7 },
-  { "abyss",        0x0F7BA9, 0x000000, 0x000000,  7 },
-  { "amethyst",     0xE202E8, 0x0A0A0A, 0x0A0A0A,  7 },
-  { "classic",      0xFFFFFF, 0x000000, 0x000000,  7 },
-  { "coral",        0xF95320, 0x044A5F, 0x044A5F,  3 },
-  { "halloween",    0xE87102, 0x55FC6E, 0x55FC6E,  3 },
-  { "citrus",       0xF6FD21, 0x1C9DE3, 0x1C9DE3,  3 },
-  { "radioactive",  0xE9F905, 0x360342, 0x360342,  3 },
-  { "electric",     0xC4F41D, 0x530AEC, 0x530AEC,  3 },
-  { "neon",         0x95F124, 0xF50DCF, 0xF50DCF,  3 },
-  { "parrot",       0x55F927, 0x9F7717, 0x9F7717,  3 },
-  { "venus",        0x15F817, 0x5E045E, 0x5E045E,  3 },
-  { "emerald",      0x14DA70, 0x3516AF, 0x3516AF,  3 },
-  { "dusk",         0xAE2400, 0xF855FC, 0xF855FC,  3 },
-  { "bluebird",     0x15ABF8, 0x5E2304, 0x5E2304,  3 },
-  { "disco",        0x024BDE, 0xFB4CC3, 0xFB4CC3,  3 },
-  { "starlight",    0x7B43F5, 0xF6BD49, 0xF6BD49,  3 },
-  { "radar",        0x126487, 0x2EE605, 0x2EE605,  3 },
-  { "papaya",       0x84FB8E, 0xF64982, 0xF64982,  3 },
-  { "uv",           0x6922F0, 0xA3F410, 0xA3F410,  3 },
-  { "bubblewrap",   0xF474DC, 0xE8FCA6, 0xE8FCA6,  3 },
-  { "grape",        0x7202FC, 0xFDB0CE, 0xFDB0CE,  3 },
-  { "firefly",      0x7768FE, 0x55FC87, 0x55FC87,  3 },
-  { "magenta",      0xD602E8, 0xFBF823, 0xFBF823,  3 },
-  { "forest",       0x1E6935, 0xFC7AC0, 0xFC7AC0,  3 },
-  { "tropic",       0x018335, 0x23FAFB, 0x23FAFB,  3 },
-  { "alien",        0xF40DF8, 0x19F515, 0x19F515,  3 },
-  { "wintergreen",  0x9CFBCE, 0x790572, 0x790572,  3 },
-  { "arcade",       0xFA486F, 0x92FABE, 0x92FABE,  3 },
-  { "harbor",       0x14ABD6, 0xEEFA24, 0xEEFA24,  3 },
-  { "snowcone",     0xC206AD, 0x49F6D9, 0x49F6D9,  3 },
-  { "alarm",        0xFD0C0D, 0x2905E6, 0x2905E6,  3 },
-  { "heatwave",     0x994400, 0x00EEFF, 0x00EEFF,  3 },
-  { "bruise",       0xB60080, 0x429EFB, 0x429EFB,  3 },
-  { "iceberg",      0x71FEAE, 0x5598FC, 0x5598FC,  3 },
-  { "pitaya",       0xB60053, 0xCFFA0F, 0xCFFA0F,  3 },
-  { "rosehip",      0xB6003C, 0x05E605, 0x05E605,  3 },
-  { "beet",         0xC5013C, 0x09CE93, 0x09CE93,  3 },
-  { "wax",          0x973849, 0xF7FBBC, 0xF7FBBC,  3 },
-  { "pixel",        0x737373, 0x09E151, 0x09E151,  3 },
-  { "chime",        0xBEBEBE, 0xE42D06, 0xE42D06,  3 },
-  { "letter",       0xBE6A6A, 0x76D8EB, 0x76D8EB,  5 },
-  { "terracotta",   0xCC6262, 0x3E4002, 0x3E4002,  5 },
-  { "fruitpunch",   0xF6826C, 0x95059B, 0x95059B,  5 },
-  { "duckpond",     0x7B8401, 0x0737A7, 0x0737A7,  5 },
-  { "ketchup",      0x60A611, 0xB4040F, 0xB4040F,  5 },
-  { "honey",        0x509156, 0xF4C524, 0xF4C524,  5 },
-  { "mermaid",      0x02B0B6, 0x7923FB, 0x7923FB,  5 },
-  { "sandcastle",   0xB8804A, 0xF7F574, 0xF7F574,  5 },
-  { "balloon",      0x7DB5F4, 0xC10787, 0xC10787,  5 },
-  { "swamp",        0xA7AFF6, 0x837605, 0x837605,  5 },
-  { "dustbunny",    0xEC75F6, 0x564803, 0x564803,  5 },
-  { "sakura",       0xFCB7F2, 0x069A1E, 0x069A1E,  5 },
-  { "riverbank",    0xFCB7C3, 0x068F9A, 0x068F9A,  5 },
-  { "tv",           0x666666, 0x000000, 0xFFFFFF,  2 },
-  { "pencil",       0x666666, 0xFFEDED, 0x000000,  2 },
-  { "pinwheel",     0xB60207, 0xD2F9F9, 0x60D105,  2 },
-  { "argyle",       0xB865A8, 0x76D8EB, 0x8F1716,  2 },
-  { "carp",         0xFE6873, 0x0A0A0A, 0xD0F910,  2 },
-  { "pearl",        0xD1D9FA, 0xC11207, 0xD20ADF,  2 },
-  { "traffic",      0x34F7FD, 0x038C03, 0xF91024,  2 },
-  { "wasp",         0xFDCB21, 0x0A0A0A, 0xD10566,  2 },
-  { "pond",         0xD1F63B, 0x10812B, 0x0F91F4,  2 },
-  { "movie",        0xEAF66E, 0xBB240A, 0x0964E7,  2 },
-  { "tricolor",     0xF6EAB9, 0x177E39, 0x2722DB,  2 },
-  { "parasol",      0xE7E3E9, 0xF65F28, 0x4F6BF8,  2 },
-  { "gelato",       0xE4F4E2, 0x4A0A99, 0xDB8405,  2 },
-  { "triple",       0x87493B, 0xEB76DD, 0xB7ABF3,  2 },
+// ─── Eye design: 50 palettes × 8 pupils = 400 looks ──────
+// All designed for starboy diy. A palette is a body colour, a second colour
+// (`hi`), the two pupil colours and a finish that says how the body is
+// painted with them. weight = how often it gets rolled (common 28, uncommon
+// 17, rare 12, legendary 6). Keep in sync with web/eyes.js
+// (tools/check_parity.js checks).
+enum Finish : uint8_t { FIN_SOLID = 0, FIN_GLOW, FIN_RING, FIN_SPLIT, FIN_STRIPES, FIN_SPARKLE, FIN_HOLO };
+const char *FINISH_NAMES[7] = { "solid", "glow", "ring", "split", "stripes", "sparkle", "holo" };
+//   solid   flat body
+//   glow    lit from inside: two lighter rings toward `hi`
+//   ring    a `hi` rim around the body
+//   split   body on top, `hi` along the bottom
+//   stripes `hi` bands across the body
+//   sparkle twinkling `hi` flecks
+//   holo    a rainbow that slides down the eye
+struct Colorway { const char *name; uint32_t body, hi, pupL, pupR; uint8_t style, weight; };
+#define NUM_COLORWAYS 50
+const Colorway COLORWAYS[NUM_COLORWAYS] = {
+  { "mint",       0x3EF2B5, 0xB9FFE6, 0x05261B, 0x05261B, 1, 28 },  // glow, common
+  { "comet",      0x7CC8FF, 0xDFF3FF, 0x081A36, 0x081A36, 1, 28 },  // glow, common
+  { "ember",      0xFF7B2E, 0xFFC98A, 0x2B0C00, 0x2B0C00, 1, 28 },  // glow, common
+  { "bubblegum",  0xFF86C3, 0xFFD6EC, 0x3B0A24, 0x3B0A24, 1, 28 },  // glow, common
+  { "lime",       0xAEF03A, 0xEAFFB0, 0x1A2600, 0x1A2600, 1, 28 },  // glow, common
+  { "marigold",   0xFFB627, 0xFFF0B8, 0x3A2400, 0x3A2400, 1, 28 },  // glow, common
+  { "lilac",      0xB79CFF, 0xECE3FF, 0x1D0F45, 0x1D0F45, 1, 28 },  // glow, common
+  { "seafoam",    0x59E0C8, 0x1B8F7F, 0x04201B, 0x04201B, 2, 28 },  // ring, common
+  { "cherry",     0xFF4D5E, 0xFFB3BA, 0x2E0006, 0x2E0006, 1, 28 },  // glow, common
+  { "denim",      0x4C7DFF, 0xA8C1FF, 0x060F33, 0x060F33, 2, 28 },  // ring, common
+  { "peach",      0xFFAB8A, 0xFFE2D6, 0x3D1206, 0x3D1206, 0, 28 },  // solid, common
+  { "snow",       0xF2F6FF, 0xF2F6FF, 0x1B2A4A, 0x1B2A4A, 0, 28 },  // solid, common
+  { "jade",       0x22C97E, 0x8FF0C2, 0x02261A, 0x02261A, 1, 28 },  // glow, common
+  { "cobalt",     0x2F6BFF, 0x7FD0FF, 0xFFFFFF, 0xFFFFFF, 1, 28 },  // glow, common
+  { "tomato",     0xFF5A36, 0xFFD23F, 0x2A0800, 0x2A0800, 2, 28 },  // ring, common
+  { "plum",       0x9B4DFF, 0xD9B8FF, 0x15003A, 0x15003A, 1, 28 },  // glow, common
+  { "sunset",     0xFF6F61, 0xFFC65C, 0x2A0A1A, 0x2A0A1A, 3, 28 },  // split, common
+  { "ocean",      0x1FB6FF, 0x0A5CFF, 0xE9FBFF, 0xE9FBFF, 3, 28 },  // split, common
+  { "matcha",     0xA8D672, 0xE6F5C9, 0x2F3D12, 0x2F3D12, 0, 28 },  // solid, common
+  { "rose",       0xFF8FAB, 0xFF4D79, 0x3A0016, 0x3A0016, 2, 28 },  // ring, common
+  { "glacier",    0xBFF4FF, 0x5CC8FF, 0x06324A, 0x06324A, 2, 28 },  // ring, common
+  { "amber",      0xFFB000, 0xFFE08A, 0x301B00, 0x301B00, 1, 28 },  // glow, common
+  { "scanline",   0x39FF9F, 0x0C7A4A, 0x002612, 0x002612, 4, 17 },  // stripes, uncommon
+  { "candy",      0xFF7AD9, 0xFFF1A8, 0x2A0030, 0x2A0030, 4, 17 },  // stripes, uncommon
+  { "tiger",      0xFF9A1F, 0x2A1400, 0x2A1400, 0x2A1400, 4, 17 },  // stripes, uncommon
+  { "twilight",   0x6A5CFF, 0xFF7AB6, 0xFFF3C4, 0xFFF3C4, 3, 17 },  // split, uncommon
+  { "reef",       0x00D1C1, 0xFF8A5B, 0x00262A, 0x00262A, 3, 17 },  // split, uncommon
+  { "berry",      0xE0218A, 0x6A0DAD, 0xFFD1EC, 0xFFD1EC, 2, 17 },  // ring, uncommon
+  { "ufo",        0x8CFF3A, 0xF6FFD9, 0x2A0038, 0x2A0038, 1, 17 },  // glow, uncommon
+  { "synth",      0xFF5FD2, 0x5FF2FF, 0x1D0033, 0x1D0033, 3, 17 },  // split, uncommon
+  { "bumblebee",  0xFFD21F, 0x1B1400, 0x1B1400, 0x1B1400, 4, 17 },  // stripes, uncommon
+  { "mantis",     0x6DFF6D, 0x1B4D00, 0xFF3D7F, 0xFF3D7F, 2, 17 },  // ring, uncommon
+  { "ink",        0x1B2440, 0x7AA2FF, 0x9EC1FF, 0x9EC1FF, 2, 17 },  // ring, uncommon
+  { "static",     0xE8E8E8, 0x9A9A9A, 0x111111, 0x111111, 4, 17 },  // stripes, uncommon
+  { "lava",       0xFF3B1F, 0xFFD000, 0x260000, 0x260000, 1, 17 },  // glow, uncommon
+  { "frostbite",  0xDFF8FF, 0x7FD8FF, 0x0B3D91, 0x0B3D91, 3, 17 },  // split, uncommon
+  { "stardust",   0x3A2A8C, 0xFFF6C9, 0xFFD36B, 0xFFD36B, 5, 12 },  // sparkle, rare
+  { "nebula",     0x6B2FD6, 0xFFD1F5, 0x140033, 0x140033, 5, 12 },  // sparkle, rare
+  { "aurora",     0x2FFFA8, 0x8A5CFF, 0x04201A, 0x04201A, 3, 12 },  // split, rare
+  { "opal",       0xFFE6F7, 0x9FF5FF, 0x6B3AA8, 0x6B3AA8, 5, 12 },  // sparkle, rare
+  { "oddball",    0xF4F4F4, 0xFFFFFF, 0xFF3B5C, 0x2F7BFF, 0, 12 },  // solid, rare
+  { "koi",        0xFFFFFF, 0xFF6A2B, 0x111111, 0xFF6A2B, 2, 12 },  // ring, rare
+  { "firework",   0x2B1055, 0xFF5EC4, 0xFFE14D, 0xFFE14D, 5, 12 },  // sparkle, rare
+  { "toxic",      0xC6FF00, 0x1F2B00, 0xFF00B8, 0xFF00B8, 4, 12 },  // stripes, rare
+  { "ghost",      0xE9F0FF, 0xFFFFFF, 0x6F7FA8, 0x6F7FA8, 1, 12 },  // glow, rare
+  { "holo",       0xC0C0FF, 0xFFFFFF, 0x101020, 0x101020, 6,  6 },  // holo, legendary
+  { "prism",      0xFFFFFF, 0xFFFFFF, 0xFF2BD6, 0x00E5FF, 6,  6 },  // holo, legendary
+  { "supernova",  0xFF4E1A, 0xFFF3B0, 0xFFF8E0, 0xFFF8E0, 1,  6 },  // glow, legendary
+  { "eclipse",    0x050505, 0xFFB347, 0xFFE6B3, 0xFFE6B3, 2,  6 },  // ring, legendary
+  { "goldrush",   0xFFCF33, 0xFFFFFF, 0x3A2200, 0x3A2200, 5,  6 },  // sparkle, legendary
 };
 
-enum EyeShape : uint8_t { SHAPE_DOT = 0, SHAPE_CIRCLE, SHAPE_CAT, SHAPE_ACORN };
-const char   *SHAPE_NAMES[4]  = { "dot", "circle", "cat", "acorn" };
-const uint8_t SHAPE_WEIGHT[4] = { 10, 40, 30, 20 };   // percent
+#define NUM_SHAPES 8
+const char   *SHAPE_NAMES[NUM_SHAPES]  = { "orb", "button", "slit", "donut", "plus", "star", "moon", "heart" };
+const uint8_t SHAPE_WEIGHT[NUM_SHAPES] = { 22, 20, 14, 12, 10, 8, 8, 6 };   // percent
 
 inline uint16_t rgb565(uint32_t c) {
   return ((c >> 16 & 0xF8) << 8) | ((c >> 8 & 0xFC) << 3) | ((c & 0xFF) >> 3);
@@ -192,6 +154,8 @@ uint32_t eyeSeed;
 uint8_t  d_colorway;
 uint8_t  d_shape;
 uint16_t d_irisC;     // eye body
+uint16_t d_hiC;       // second colour for the finish
+uint8_t  d_style;     // finish (glow, ring, ...)
 uint16_t d_pupilC;    // left pupil
 uint16_t d_pupilC2;   // right pupil
 
@@ -313,6 +277,8 @@ enum StarState : uint8_t {
   S_STARTLED, S_ANXIOUS, S_OVERWHELMED,
   S_TILT,
   S_DOZE, S_MICROSLEEP, S_SLEEP, S_DREAMING,
+  // Walks (see walks.ino)
+  S_WALK, S_WALK_TIRED, S_WALK_DONE, S_STEP_PARTY,
   // Rare specials
   S_RARE_RAINBOW, S_RARE_HEARTS, S_RARE_STARS,
   S_RARE_GLITCH, S_RARE_MATRIX, S_RARE_SPIRAL,
@@ -346,6 +312,16 @@ float  frameScale=1.0f;
 float  ambientTemp=20.0f;
 int    soundPeak=0;
 uint32_t shakeStart=0;
+
+// ─── Walks: pocket step counter (logic in steps.h, glue in walks.ino) ───
+StepCounter steps;
+bool     stepParty   = false;   // just crossed another 1,000 steps today
+uint32_t stepPartyAt = 0;       // the milestone being celebrated
+bool     simWalk     = false;   // console `walk on`: fake footsteps, for testing without walking
+#define WALK_TIRED_STEPS   3000                    // one walk this long and he starts to flag
+#define WALK_SUMMARY_STEPS 50                      // shorter walks don't show a count at the end
+#define STEP_MILESTONE     1000                    // a little party every 1,000 steps in a day
+#define NEW_DAY_MS         (6UL * 3600UL * 1000UL) // no steps for 6 h: the next walk starts a new day
 // Tilt is measured against where he's been resting lately, not against lying
 // flat. A keychain hangs upright, 90° from flat, which used to keep him in
 // S_TILT forever, and awake, since tilt counted as attention.
@@ -448,8 +424,10 @@ void setup() {
   setBacklight(BL_AWAKE);
 
   loadTuning();
+  loadSteps();
 
   // Eye design (load or generate)
+  buildPolys();
   initEyeDesign();
   Serial.println("type `help` for the tuning console");
 
@@ -478,6 +456,7 @@ void loop() {
 
   handleSerial();
   readSensors();
+  stepTick();
   updateState();
   updateInterp();
   updateBacklight();
@@ -491,6 +470,7 @@ void loop() {
   // only ~3% of the time, so a clap could slip past a sleeping star.
   while (millis() - now < frameMs) {
     if (HAS_MIC) listenMic();
+    stepTick();   // footsteps are ~2 Hz: keep sampling while the frame waits
     delay(8);
   }
 }
@@ -515,28 +495,30 @@ void initEyeDesign() {
   };
 
   uint16_t total = 0;
-  for (int i = 0; i < 100; i++) total += COLORWAYS[i].weight;
+  for (int i = 0; i < NUM_COLORWAYS; i++) total += COLORWAYS[i].weight;
   uint16_t pick = rnd(total);
-  d_colorway = 99;
-  for (int i = 0; i < 100; i++) {
+  d_colorway = NUM_COLORWAYS - 1;
+  for (int i = 0; i < NUM_COLORWAYS; i++) {
     if (pick < COLORWAYS[i].weight) { d_colorway = i; break; }
     pick -= COLORWAYS[i].weight;
   }
 
   pick = rnd(100);
-  d_shape = SHAPE_ACORN;
-  for (int i = 0; i < 4; i++) {
+  d_shape = NUM_SHAPES - 1;
+  for (int i = 0; i < NUM_SHAPES; i++) {
     if (pick < SHAPE_WEIGHT[i]) { d_shape = i; break; }
     pick -= SHAPE_WEIGHT[i];
   }
 
   const Colorway &cw = COLORWAYS[d_colorway];
   d_irisC   = rgb565(cw.body);
+  d_hiC     = rgb565(cw.hi);
+  d_style   = cw.style;
   d_pupilC  = rgb565(cw.pupL);
   d_pupilC2 = rgb565(cw.pupR);
 
-  Serial.printf("Eye seed: 0x%08X | %s %s | colorway %.1f%% | shape %u%%\n",
-                eyeSeed, SHAPE_NAMES[d_shape], cw.name,
+  Serial.printf("Eye seed: 0x%08X | %s %s (%s) | palette %.1f%% | pupil %u%%\n",
+                eyeSeed, SHAPE_NAMES[d_shape], cw.name, FINISH_NAMES[cw.style],
                 100.0f * cw.weight / total, SHAPE_WEIGHT[d_shape]);
 }
 
@@ -637,6 +619,16 @@ void readSensors() {
 // ════════════════════════════════════════════════════════
 // STATE MACHINE
 // ════════════════════════════════════════════════════════
+void naturalBlink(uint32_t now) {
+  if (now - lastBlink <= nextBlink) return;
+  blinkPhase = 1;
+  blinkPhaseMs = now;
+  lastBlink = now;
+  nextBlink = random(2200, 6500);
+  // Occasional double blink
+  if (random(10) == 0) nextBlink = 200;
+}
+
 void setState(StarState s) {
   if (curState == s) return;
   curState = s;
@@ -668,8 +660,39 @@ void updateState() {
     return;
   }
 
+  // ── WALK ── going for a walk wakes him up, and he comes along
+  if (walkingNow() && (curState <= S_SUSPICIOUS || curState == S_TILT ||
+                       (curState >= S_DOZE && curState <= S_DREAMING))) {
+    setState(S_WALK);
+    dozeLevel = 0;
+    lastInteract = now;
+    return;
+  }
+
   // ── STATE-SPECIFIC TRANSITIONS ──
   switch (curState) {
+
+    case S_WALK:
+    case S_WALK_TIRED:
+      if (walkingNow()) {
+        lastInteract = now;
+        naturalBlink(now);
+        if (stepParty) { stepParty = false; setState(S_STEP_PARTY); }
+        else if (curState == S_WALK && steps.walk >= WALK_TIRED_STEPS) setState(S_WALK_TIRED);
+      } else {
+        saveSteps();
+        setState(steps.walk >= WALK_SUMMARY_STEPS ? S_WALK_DONE : S_IDLE);
+      }
+      break;
+
+    case S_WALK_DONE:
+      naturalBlink(now);
+      if (age > 4000) { setState(S_IDLE); setTarget(10); }
+      break;
+
+    case S_STEP_PARTY:
+      if (age > 3500) setState(walkingNow() ? S_WALK : S_IDLE);
+      break;
 
     case S_DIZZY_MILD:
       dizzyAngle += 0.08f;
@@ -811,14 +834,7 @@ void updateState() {
     }
 
     // Natural blink
-    if (now - lastBlink > nextBlink && curState != S_SLEEP && curState != S_DOZE) {
-      blinkPhase = 1;
-      blinkPhaseMs = now;
-      lastBlink = now;
-      nextBlink = random(2200, 6500);
-      // Occasional double blink
-      if (random(10) == 0) nextBlink = 200;
-    }
+    if (curState != S_SLEEP && curState != S_DOZE) naturalBlink(now);
   }
 
   // ── BLINK STATE MACHINE ──
@@ -840,6 +856,38 @@ void updateState() {
   // ── TARGET UPDATES per state ──
   uint32_t t = now; // used for oscillators below
   switch (curState) {
+
+    case S_WALK: {
+      // eyes up and looking around at the scenery, bobbing with every step
+      float bob = stepBob(now);
+      setTarget(46);
+      eyeT.gx = sinf(t * 0.0011f) * 9.0f + sinf(t * 0.0029f) * 4.0f;
+      eyeT.gy = -4.0f + 6.0f * bob;
+      eyeT.irY = 1.0f - 0.06f * bob;
+      eyeT.smile = 0.35f;
+      break;
+    }
+
+    case S_WALK_TIRED: {
+      // a long walk: droopy, heavier bob, a bead of sweat
+      float bob = stepBob(now);
+      setTarget(19);
+      eyeT.gx = sinf(t * 0.0007f) * 5.0f;
+      eyeT.gy = 3.0f + 7.0f * bob;
+      eyeT.fx = 12; eyeT.fxP = t * 0.0012f;
+      break;
+    }
+
+    case S_WALK_DONE:
+      setTarget(38);   // warm happy, while the walk's steps show underneath
+      eyeT.gy = -2.0f;
+      break;
+
+    case S_STEP_PARTY:
+      setTarget(42);   // wide, with star pupils, for every 1,000 steps in a day
+      eyeT.fx = 3; eyeT.fxP = age * 0.0016f;
+      eyeT.gy = sinf(age * 0.012f) * 3.0f;
+      break;
 
     case S_DIZZY_MILD:
     case S_DIZZY_SEVERE: {
@@ -1095,13 +1143,16 @@ void drawFrame() {
     drawEye(EYE_R_X, EYE_Y, false);
   }
 
+  drawStepText();
   spr.pushSprite(0, 0);
 }
 
 // Row span of a rotated, filled ellipse at screen row y. False if the row misses it.
-static bool ellSpan(float cx, float cy, float rx, float ry, float ang,
-                    float y, float &x0, float &x1) {
-  float c = cosf(ang), s = sinf(ang), dy = y - cy;
+// c, s: cos and sin of the ellipse's angle, worked out once per eye (sinf and
+// cosf are slow on the ESP32-C3, which has no floating-point hardware).
+static bool ellSpanCS(float cx, float cy, float rx, float ry, float c, float s,
+                      float y, float &x0, float &x1) {
+  float dy = y - cy;
   float irx = 1.0f / (rx * rx), iry = 1.0f / (ry * ry);
   float A = c * c * irx + s * s * iry;
   float B = 2.0f * dy * c * s * (irx - iry);
@@ -1113,16 +1164,80 @@ static bool ellSpan(float cx, float cy, float rx, float ry, float ang,
   x1 = cx + (-B + r) / (2.0f * A);
   return true;
 }
+static bool ellSpan(float cx, float cy, float rx, float ry, float ang,
+                    float y, float &x0, float &x1) {
+  return ellSpanCS(cx, cy, rx, ry, cosf(ang), sinf(ang), y, x0, x1);
+}
+static bool circleSpan(float cx, float cy, float r, float y, float &x0, float &x1) {
+  float dy = y - cy, h = r * r - dy * dy;
+  if (h <= 0) return false;
+  float w = sqrtf(h);
+  x0 = cx - w; x1 = cx + w;
+  return true;
+}
 
-// Pupil placement per shape, as fractions of the eye body. u points toward
-// the nose, v points down, tilt leans the top of the pupil toward the nose.
-struct PupilDef { float u, v, rxF, ryF, tilt; bool round; };
-const PupilDef PUPILS[4] = {
-  { 0.50f, 0.00f, 0.11f, 0.00f, 0.00f, true  },  // dot
-  { 0.33f, 0.03f, 0.50f, 0.00f, 0.00f, true  },  // circle
-  { 0.36f, 0.00f, 0.21f, 0.66f, 0.14f, false },  // cat
-  { 0.19f, 0.24f, 0.50f, 0.92f, 0.06f, false },  // acorn, runs off the bottom edge
+// Pupils. kind: 0 ellipse, 1 donut, 2 moon, 3 outline (POLYS[poly]).
+// u points toward the nose and v down, as fractions of the eye body; size is
+// the radius as a fraction of the eye's width, asp its height / width.
+struct PupilDef { uint8_t kind, poly; float u, v, size, asp; };
+const PupilDef PUPILS[NUM_SHAPES] = {
+  { 0, 0, 0.30f, 0.02f, 0.30f, 1.00f },  // orb
+  { 0, 0, 0.22f, 0.04f, 0.52f, 1.04f },  // button
+  { 0, 0, 0.30f, 0.00f, 0.15f, 4.20f },  // slit
+  { 1, 0, 0.27f, 0.02f, 0.44f, 1.00f },  // donut
+  { 3, 1, 0.27f, 0.02f, 0.40f, 1.00f },  // plus
+  { 3, 0, 0.25f, 0.03f, 0.50f, 1.00f },  // star
+  { 2, 0, 0.27f, 0.02f, 0.42f, 1.00f },  // moon
+  { 3, 2, 0.25f, 0.04f, 0.46f, 1.00f },  // heart
 };
+
+// Unit outlines for the star, plus and heart pupils. Built once at boot from
+// the same formulas as POLYS in web/eyes.js.
+static float POLY_STAR[10][2], POLY_PLUS[12][2], POLY_HEART[24][2];
+static float (*const POLYS[3])[2] = { POLY_STAR, POLY_PLUS, POLY_HEART };
+static const uint8_t POLY_N[3] = { 10, 12, 24 };
+
+void buildPolys() {
+  for (int i = 0; i < 10; i++) {
+    float a = -PI / 2 + i * PI / 5, r = (i % 2) ? 0.46f : 1.0f;
+    POLY_STAR[i][0] = r * cosf(a); POLY_STAR[i][1] = r * sinf(a);
+  }
+  const float w = 0.36f;
+  const float plus[12][2] = { {-w,-1}, {w,-1}, {w,-w}, {1,-w}, {1,w}, {w,w},
+                              {w,1}, {-w,1}, {-w,w}, {-1,w}, {-1,-w}, {-w,-w} };
+  memcpy(POLY_PLUS, plus, sizeof plus);
+  for (int i = 0; i < 24; i++) {
+    float t = i * 2 * PI / 24, s = sinf(t);
+    POLY_HEART[i][0] = 16 * s * s * s / 17;
+    POLY_HEART[i][1] = -(13 * cosf(t) - 5 * cosf(2 * t) - 2 * cosf(3 * t) - cosf(4 * t)) / 17 - 0.12f;
+  }
+}
+
+// Where row y crosses an outline (even-odd), as [x0, x1] pairs into out.
+static int polySpans(float (*pts)[2], int n, float ox, float oy, float sc,
+                     float y, float *out, int maxPairs) {
+  float xs[8];
+  int k = 0;
+  for (int i = 0; i < n && k < 8; i++) {
+    const float *p = pts[i], *q = pts[(i + 1) % n];
+    float py = oy + p[1] * sc, qy = oy + q[1] * sc;
+    if ((py <= y) != (qy <= y)) {
+      float px = ox + p[0] * sc, qx = ox + q[0] * sc;
+      xs[k++] = px + (y - py) * (qx - px) / (qy - py);
+    }
+  }
+  for (int i = 1; i < k; i++) {   // insertion sort, k is tiny
+    float v = xs[i]; int j = i - 1;
+    while (j >= 0 && xs[j] > v) { xs[j + 1] = xs[j]; j--; }
+    xs[j + 1] = v;
+  }
+  int m = 0;
+  for (int i = 0; i + 1 < k && m < maxPairs; i += 2, m++) { out[2 * m] = xs[i]; out[2 * m + 1] = xs[i + 1]; }
+  return m;
+}
+
+// sparkle flecks, as fractions of the eye (u toward the nose, v down)
+static const float SPARKLES[5][2] = { {-0.55f,-0.35f}, {0.45f,-0.55f}, {-0.35f,0.55f}, {0.60f,0.25f}, {0.05f,-0.75f} };
 
 // Set by drawEye() so the per-eye effects know where to draw
 float    fxPx, fxPy, fxRx, fxRy, fxSide;
@@ -1158,27 +1273,41 @@ void drawEye(int cx, int cy, bool isLeft) {
   float ex = cx + gx * 0.35f;
   float ey = cy + gy * 0.35f;
   float bodyAng = -side * EYE_TILT;     // top of each eye leans outward
+  float bc = cosf(bodyAng), bs = sinf(bodyAng);
 
   // Blinking squashes the whole eye toward a point just below its middle
   float open  = 1.0f - 0.94f * constrain(eye.blinkT, 0.0f, 1.0f);
   float pivot = ey + ry * 0.45f;
 
+  // Pupil
   const PupilDef &pd = PUPILS[d_shape];
-  float pupScale = constrain(eye.pupR, 0.4f, 1.6f);
-  float prx = pd.rxF * rx * pupScale;
-  float pry = pd.round ? prx : pd.ryF * ry * pupScale;
+  float ps  = constrain(eye.pupR, 0.4f, 1.6f);
+  float R   = pd.size * rx * ps;
+  float prx = R, pry = R * pd.asp;
   float pu = pd.u, pv = pd.v;
   if (eye.fx == 9) { pu = min(0.62f, pu + 0.30f); pv -= 0.10f; }   // derp: cross-eyed
   float ppx = ex + side * pu * rx + gx * 0.65f;
   float ppy = ey + pv * ry + gy * 0.55f;
-  float pupAng = side * pd.tilt;
+  float pext = max(prx, pry) * 1.05f;
+  float pc = cosf(side * 0.04f), psn = sinf(side * 0.04f);
   bool drawPupil = !fxReplacesPupil(eye.fx);
 
-  uint16_t bodyC = (eye.colMix > 0.5f) ? eye.colOvr
-                                       : blend565(d_irisC, eye.colOvr, eye.colMix);
-  if (eye.fx == 1)  bodyC = hue565(eye.fxP * 1.5f + (isLeft ? 0.0f : 0.6f));
-  if (eye.fx == 16) bodyC = blend565(bodyC, 0x0009, 0.8f);
+  // Shine: a big highlight up and out from the pupil, a small one below it
+  float l1x = ppx - 0.26f * rx, l1y = ppy - 0.30f * ry, l1r = 0.14f * rx;
+  float l2x = ppx + 0.12f * rx, l2y = ppy + 0.16f * ry, l2r = 0.055f * rx;
+
+  // Colours
+  auto mix = [&](uint16_t c) -> uint16_t {
+    return (eye.colMix > 0.5f) ? eye.colOvr : blend565(c, eye.colOvr, eye.colMix);
+  };
+  uint16_t bodyC = mix(d_irisC), hiC = mix(d_hiC);
+  uint8_t  style = d_style;
+  if (eye.fx == 1)  { bodyC = hue565(eye.fxP * 1.5f + (isLeft ? 0.0f : 0.6f)); style = FIN_SOLID; }
+  if (eye.fx == 16) { bodyC = blend565(bodyC, 0x0009, 0.8f); style = FIN_SOLID; }
+  if (style == FIN_HOLO && eye.colMix > 0.5f) style = FIN_SOLID;   // a mood colour wins over the rainbow
   uint16_t pupC = isLeft ? d_pupilC : d_pupilC2;
+  uint16_t glowMid = blend565(bodyC, hiC, 0.5f);
+  float gcy = ey - 0.10f * ry;   // glow centre: a little above the middle
 
   // Expression lids: a slanted black cut across the top (angry, drowsy)
   // and a flat one along the bottom
@@ -1197,13 +1326,19 @@ void drawEye(int cx, int cy, bool isLeft) {
 
   int y0 = max(0,     (int)floorf(pivot + (ey - ry - 2 - pivot) * open));
   int y1 = min(H - 1, (int)ceilf (pivot + (ey + ry + 2 - pivot) * open));
-  uint32_t glitchSeed = millis() / 90;
+  uint32_t nowMs = millis();
+  uint32_t glitchSeed = nowMs / 90;
+  float holoT = nowMs * 0.0009f + (isLeft ? 0.0f : 0.5f);
+  float sparkR[5];
+  for (int k = 0; k < 5; k++) sparkR[k] = 1.0f + 2.2f * fabsf(sinf(nowMs * 0.003f + k * 1.7f));
+  float pup[6];
+  int   npup;
 
   for (int Y = y0; Y <= y1; Y++) {
     if (Y > botCut) break;
     float sy = pivot + (Y - pivot) / open;
     float bx0, bx1;
-    if (!ellSpan(ex, ey, rx, ry, bodyAng, sy, bx0, bx1)) continue;
+    if (!ellSpanCS(ex, ey, rx, ry, bc, bs, sy, bx0, bx1)) continue;
 
     if (cutDepth > 0.3f || cutSlope != 0.0f) {
       if (fabsf(cutSlope) < 1e-4f) {
@@ -1224,25 +1359,73 @@ void drawEye(int cx, int cy, bool isLeft) {
       h ^= h >> 13;
       if ((h & 7) == 0) { shift = (int)((h >> 4) % 17) - 8; swapC = (h >> 9) & 1; }
     }
-    uint16_t rowBody = swapC ? pupC : bodyC;
-    uint16_t rowPup  = swapC ? bodyC : pupC;
 
-    float px0 = 0, px1 = 0;
-    bool pupRow = drawPupil && ellSpan(ppx, ppy, prx, pry, pupAng, sy, px0, px1);
+    // this row's body colour, by finish
+    uint16_t rowBody = bodyC;
+    if      (style == FIN_RING) rowBody = hiC;                                   // rim first
+    else if (style == FIN_SPLIT && sy > ey + 0.12f * ry) rowBody = hiC;
+    else if (style == FIN_STRIPES && ((int)floorf((sy - ey + 900.0f) / 9.0f) & 1)) rowBody = hiC;
+    else if (style == FIN_HOLO) rowBody = blend565(hue565(holoT + (sy - ey) / ry * 1.6f), bodyC, 0.25f);
+    uint16_t rowPup = pupC;
+    if (swapC) { uint16_t t = rowBody; rowBody = rowPup; rowPup = t; }
+
+    // pupil spans on this row
+    npup = 0;
+    if (drawPupil && sy >= ppy - pext && sy <= ppy + pext) {
+      float a0, a1, b0, b1;
+      if (pd.kind == 0) {
+        if (ellSpanCS(ppx, ppy, prx, pry, pc, psn, sy, a0, a1)) { pup[0] = a0; pup[1] = a1; npup = 1; }
+      } else if (pd.kind == 1) {          // donut
+        bool o = ellSpanCS(ppx, ppy, prx, pry, 1, 0, sy, a0, a1);
+        bool i = ellSpanCS(ppx, ppy, prx * 0.5f, pry * 0.5f, 1, 0, sy, b0, b1);
+        if (o && i) { pup[0] = a0; pup[1] = b0; pup[2] = b1; pup[3] = a1; npup = 2; }
+        else if (o) { pup[0] = a0; pup[1] = a1; npup = 1; }
+      } else if (pd.kind == 2) {          // moon: a circle with a bite out of it
+        bool a = circleSpan(ppx, ppy, R, sy, a0, a1);
+        bool m = circleSpan(ppx - side * 0.45f * R, ppy - 0.30f * R, 0.80f * R, sy, b0, b1);
+        if (a && m) { pup[0] = a0; pup[1] = min(a1, b0); pup[2] = max(a0, b1); pup[3] = a1; npup = 2; }
+        else if (a) { pup[0] = a0; pup[1] = a1; npup = 1; }
+      } else {
+        npup = polySpans(POLYS[pd.poly], POLY_N[pd.poly], ppx, ppy, R, sy, pup, 3);
+      }
+    }
 
     auto seg = [&](float a0, float a1) {
       if (a1 - a0 < 0.5f) return;
+      // one piece of colour, clipped to this piece of the eye
+      auto put = [&](float x0, float x1, uint16_t c) {
+        float q0 = max(x0, a0), q1 = min(x1, a1);
+        if (q1 - q0 < 0.5f) return;
+        int j0 = (int)lroundf(q0) + shift;
+        spr.drawFastHLine(j0, Y, max(1, (int)lroundf(q1) + shift - j0), c);
+      };
       int i0 = (int)lroundf(a0) + shift, i1 = (int)lroundf(a1) + shift;
       if (eye.fx == 20) {   // rgb split fringes
         spr.drawFastHLine(i0 - 3, Y, i1 - i0, 0xF800);
         spr.drawFastHLine(i0 + 3, Y, i1 - i0, 0x07FF);
       }
       spr.drawFastHLine(i0, Y, i1 - i0, rowBody);
-      if (!pupRow) return;
-      float q0 = max(px0, a0), q1 = min(px1, a1);
-      if (q1 - q0 < 0.5f) return;
-      int j0 = (int)lroundf(q0) + shift;
-      spr.drawFastHLine(j0, Y, max(1, (int)lroundf(q1) + shift - j0), rowPup);
+
+      float x0, x1;
+      if (!swapC) {
+        if (style == FIN_GLOW) {
+          if (fabsf(sy - gcy) < ry * 0.72f && ellSpanCS(ex, gcy, rx * 0.72f, ry * 0.72f, bc, bs, sy, x0, x1)) put(x0, x1, glowMid);
+          if (fabsf(sy - gcy) < ry * 0.42f && ellSpanCS(ex, gcy, rx * 0.42f, ry * 0.42f, bc, bs, sy, x0, x1)) put(x0, x1, hiC);
+        } else if (style == FIN_RING) {
+          if (ellSpanCS(ex, ey, rx * 0.80f, ry * 0.82f, bc, bs, sy, x0, x1)) put(x0, x1, bodyC);
+        } else if (style == FIN_SPARKLE) {
+          for (int k = 0; k < 5; k++) {
+            float fy = ey + SPARKLES[k][1] * ry;
+            if (fabsf(sy - fy) >= sparkR[k]) continue;
+            if (circleSpan(ex + side * SPARKLES[k][0] * rx, fy, sparkR[k], sy, x0, x1)) put(x0, x1, hiC);
+          }
+        }
+      }
+      for (int k = 0; k < npup; k++) put(pup[2 * k], pup[2 * k + 1], rowPup);
+      if (drawPupil && !swapC) {
+        if (fabsf(sy - l1y) < l1r && circleSpan(l1x, l1y, l1r, sy, x0, x1)) put(x0, x1, TFT_WHITE);
+        if (fabsf(sy - l2y) < l2r && circleSpan(l2x, l2y, l2r, sy, x0, x1)) put(x0, x1, TFT_WHITE);
+      }
     };
 
     if (smileK > 1e-6f && Y > smileBase) {

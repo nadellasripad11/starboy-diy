@@ -27,11 +27,11 @@ function referenceDesign(seed) {
     return Number(((s >> 8n) % BigInt(n)) & 0xffffn);
   };
   const total = W.reduce((a, b) => a + b, 0);
-  let pick = rnd(total), colorway = 99;
-  for (let i = 0; i < 100; i++) { if (pick < W[i]) { colorway = i; break; } pick -= W[i]; }
+  let pick = rnd(total), colorway = W.length - 1;
+  for (let i = 0; i < W.length; i++) { if (pick < W[i]) { colorway = i; break; } pick -= W[i]; }
   pick = rnd(100);
-  let shape = 3;
-  for (let i = 0; i < 4; i++) { if (pick < SW[i]) { shape = i; break; } pick -= SW[i]; }
+  let shape = SW.length - 1;
+  for (let i = 0; i < SW.length; i++) { if (pick < SW[i]) { shape = i; break; } pick -= SW[i]; }
   return { colorway, shape };
 }
 
@@ -58,27 +58,27 @@ test('same seed always gives the same look', () => {
 
 test('odds over 400,000 seeds match the published rarity', () => {
   const N = 400000;
-  const cw = new Array(100).fill(0), sh = [0, 0, 0, 0];
+  const cw = new Array(W.length).fill(0), sh = new Array(SW.length).fill(0);
   for (let i = 0; i < N; i++) {
     const d = designFromSeed((Math.floor(rand() * 0xffffffff) >>> 0) || 1, W, SW);
     cw[d.colorway]++; sh[d.shape]++;
   }
   const total = W.reduce((a, b) => a + b, 0);
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < W.length; i++) {
     const expected = N * W[i] / total;
     const sigma = Math.sqrt(expected);
     assert(Math.abs(cw[i] - expected) < 6 * sigma,
       `colorway ${E.COLORWAYS[i].name}: ${cw[i]} rolls, expected about ${expected.toFixed(0)}`);
   }
-  for (let j = 0; j < 4; j++) {
+  for (let j = 0; j < SW.length; j++) {
     const expected = N * SW[j] / 100;
     assert(Math.abs(sh[j] - expected) < 6 * Math.sqrt(expected), `shape ${E.SHAPES[j]}: ${sh[j]}, expected about ${expected}`);
   }
 });
 
 test('every one of the 400 looks has a seed, and that seed rolls it back', () => {
-  for (let c = 0; c < 100; c++) {
-    for (let s = 0; s < 4; s++) {
+  for (let c = 0; c < W.length; c++) {
+    for (let s = 0; s < SW.length; s++) {
       const seed = findSeed(c, s, W, SW, rand);
       assert(seed !== null, `no seed found for ${E.SHAPES[s]} ${E.COLORWAYS[c].name}`);
       assert(seed !== 0, 'found seed 0, which the firmware ignores');

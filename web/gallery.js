@@ -5,7 +5,6 @@
   const pointer = { x: -1e4, y: -1e4, at: -1e9 };
   window.addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.at = performance.now(); }, { passive: true });
 
-  const tierOf = (pct) => (pct >= 0.4 ? 'common' : pct >= 0.2 ? 'uncommon' : pct >= 0.08 ? 'rare' : 'legendary');
   const grid = document.getElementById('grid');
   const looks = [];
   E.COLORWAYS.forEach((cw, i) => E.SHAPES.forEach((shape, j) => {
@@ -17,8 +16,8 @@
     cv.setAttribute('role', 'img');
     cv.setAttribute('aria-label', `${shape} ${cw.name} eyes`);
     const cap = document.createElement('figcaption');
-    const tier = tierOf(pct);
-    cap.innerHTML = `<b>${cw.name}</b>${shape} · ${pct.toFixed(2)}%<br><span class="tier ${tier}">${tier}</span>`;
+    const tier = cw.tier;
+    cap.innerHTML = `<b>${cw.name}</b>${shape} · ${cw.finish} · ${pct.toFixed(2)}%<br><span class="tier ${tier}">${tier}</span>`;
     fig.append(cv, cap);
     fig.tabIndex = 0;
     fig.setAttribute('role', 'button');
@@ -80,7 +79,7 @@
     const cw = E.COLORWAYS[colorway];
     const pct = E.rarity(colorway) * E.SHAPE_WEIGHT[shape] / 100;
     pickName.textContent = `${E.SHAPES[shape]} ${cw.name}`;
-    pickOdds.textContent = `${pct.toFixed(2)}% · ${tierOf(pct)}`;
+    pickOdds.textContent = `${pct.toFixed(2)}% · ${cw.tier} · ${cw.finish}`;
     pickCmd.textContent = `seed ${S.toHex(seed)}`;
     copyBtn.textContent = 'copy';
     panel.hidden = false;

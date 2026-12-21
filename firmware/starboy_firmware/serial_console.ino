@@ -15,6 +15,8 @@
 //   fake sound <p2p>       pretend the mic hears this level
 //   fake off               go back to the real sensors
 //   debug on|off           print sensor values every second
+//   steps / steps reset    step counts (today, this walk, all time) / zero them
+//   walk on|off            fake footsteps at 110 a minute, to test walks at a desk
 // ============================================================
 
 struct NamedState { const char *name; StarState state; };
@@ -44,7 +46,9 @@ static const char *stateName(uint8_t s) {
   for (const auto &m : MOODS) if (m.state == s) return m.name;
   for (const auto &r : RARES) if (r.state == s) return r.name;
   return s == S_TILT ? "tilt" : s == S_RECOVERING ? "recovering" :
-         s == S_MICROSLEEP ? "microsleep" : s == S_BLINK ? "blink" : "?";
+         s == S_MICROSLEEP ? "microsleep" : s == S_BLINK ? "blink" :
+         s == S_WALK ? "walk" : s == S_WALK_TIRED ? "tired walk" :
+         s == S_WALK_DONE ? "walk done" : s == S_STEP_PARTY ? "step party" : "?";
 }
 
 // ─── tuning in flash ─────────────────────────────────────
@@ -87,11 +91,18 @@ static void printHelp() {
   Serial.println(F("commands: status | hw | demo | mood <name> | fx <name> | reroll | seed <hex>"));
   Serial.println(F("          set <shake|cold|loud|doze|sleep|rare|tempoffset> <value> | save | defaults"));
   Serial.println(F("          fake temp <c> | fake sound <p2p> | fake off | debug on|off"));
+  Serial.println(F("          steps | steps reset | walk on|off"));
   Serial.print(F("moods: "));
   for (const auto &m : MOODS) { Serial.print(m.name); Serial.print(' '); }
   Serial.print(F("\nrare fx: "));
   for (const auto &r : RARES) { Serial.print(r.name); Serial.print(' '); }
   Serial.println();
+}
+
+static void printSteps() {
+  Serial.printf("steps today %lu | this walk %lu%s | all time %lu | %.0f a minute\n",
+                (unsigned long)steps.today, (unsigned long)steps.walk, walkingNow() ? " (walking)" : "",
+                (unsigned long)steps.total, walkingNow() ? steps.cadence : 0.0f);
 }
 
 static void printStatus() {
@@ -106,6 +117,7 @@ static void printStatus() {
                 tune.shakeOnG, tune.coldC, tune.loudP2P,
                 (unsigned long)(tune.dozeMs / 1000), (unsigned long)(tune.sleepMs / 1000), (unsigned long)(tune.rareMs / 1000),
                 tune.tempOffsetC);
+  printSteps();
 }
 
 // Day-one wiring check without reflashing the hardware test sketch.
@@ -301,6 +313,17 @@ static void runCommand(String line) {
     else if (arg.startsWith("temp ")) { fakeTempOn = true;  fakeTempC = arg.substring(5).toFloat(); Serial.printf("fake temp %.1fC\n", fakeTempC); }
     else if (arg.startsWith("sound ")){ fakeSoundOn = true; fakeSound = arg.substring(6).toInt();   Serial.printf("fake sound %d\n", fakeSound); }
     else Serial.println(F("usage: fake temp <c> | fake sound <p2p> | fake off"));
+    return;
+  }
+  if (cmd == "steps") {
+    if (arg == "reset") { resetSteps(); Serial.println(F("step counts zeroed")); }
+    printSteps();
+    return;
+  }
+  if (cmd == "walk") {
+    simWalk = (arg == "on");
+    Serial.println(simWalk ? F("fake walk on: 110 steps a minute. he joins in after 6 steps")
+                           : F("fake walk off"));
     return;
   }
   if (cmd == "debug") {
