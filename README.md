@@ -2,7 +2,7 @@
 
 # starboy diy
 
-[![tests](https://github.com/nadellasripad11/starboy-diy/actions/workflows/tests.yml/badge.svg)](https://github.com/nadellasripad11/starboy-diy/actions/workflows/tests.yml) [![firmware](https://github.com/nadellasripad11/starboy-diy/actions/workflows/firmware.yml/badge.svg)](https://github.com/nadellasripad11/starboy-diy/actions/workflows/firmware.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-2a6fdb.svg)](LICENSE)
+[![tests](https://github.com/nadellasripad11/starboy-diy/actions/workflows/tests.yml/badge.svg)](https://github.com/nadellasripad11/starboy-diy/actions/workflows/tests.yml) [![firmware](https://github.com/nadellasripad11/starboy-diy/actions/workflows/firmware.yml/badge.svg)](https://github.com/nadellasripad11/starboy-diy/actions/workflows/firmware.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-2a6fdb.svg)](LICENSE) [![share on x](https://img.shields.io/badge/share%20on%20x-000000?logo=x&logoColor=white)](https://twitter.com/intent/tweet?text=i%20found%20a%20pocket%20pet%20you%20build%20by%20hand%3A%20a%20chrome%20star%20keychain%20with%20a%20round-screen%20eye%20that%20gets%20dizzy%2C%20shivers%20and%20panics.%20open%20source%2C%20esp32-c3&url=https%3A%2F%2Fgithub.com%2Fnadellasripad11%2Fstarboy-diy&hashtags=esp32%2C3dprinting%2Copensource)
 
 a chrome star keychain with a little screen for an eye. shake him and he gets dizzy, take him somewhere cold and he shivers, yell and he panics. leave him alone and he falls asleep.
 

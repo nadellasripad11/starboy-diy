@@ -79,6 +79,11 @@
   .navlinks { display: flex; gap: 8px; }
   .navlinks a { font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 9px 12px; border: 1px solid var(--line); background: rgba(255,255,255,.06); }
   .navlinks a:hover { background: #fff; color: var(--mat); }
+  .navlinks a.gh-star { display: inline-flex; align-items: center; gap: 7px; background: var(--hl, #ffe14d); color: #10224d; border-color: transparent; font-weight: 700; }
+  .navlinks a.gh-star svg { width: 12px; height: 12px; fill: currentColor; transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
+  .navlinks a.gh-star:hover { background: #fff; color: #10224d; }
+  .navlinks a.gh-star:hover svg { transform: rotate(72deg) scale(1.2); }
+  .navlinks a.gh-star .n { padding-left: 7px; border-left: 1px solid rgba(16,34,77,.35); font-variant-numeric: tabular-nums; }
 
   /* ── sheet 1: the hero drawing ── */
   .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 28px; align-items: center; padding: 34px 0 40px; min-height: 640px; }
@@ -338,6 +343,7 @@
       <a href="eyes.html" target="_blank" rel="noopener">eye looks</a>
       <a href="#inside">what's inside</a>
       <a href="flash.html">install</a>
+      <a class="gh-star keep roll" href="https://github.com/nadellasripad11/starboy-diy" target="_blank" rel="noopener" aria-label="star starboy diy on github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></svg>star<span class="n" hidden></span></a>
     </div>
   </nav>
 
@@ -507,6 +513,7 @@
 <script src="sheet.js"></script>
 <script src="motion.js"></script>
 <script src="textfx.js"></script>
+<script src="ghstar.js"></script>
 <script src="hoverfx.js"></script>
 </body>
 </html>
