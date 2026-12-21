@@ -58,6 +58,7 @@
   }
   .pref { font: inherit; color: var(--ink); background: var(--soft); border: 0; border-radius: 999px; padding: 2px 10px; cursor: pointer; }
   .pref[aria-pressed="false"] { color: var(--muted); }
+  .sim-note { font: 500 11px/1.5 var(--mono, monospace); letter-spacing: .08em; text-transform: uppercase; opacity: .8; margin: 6px 0 0; }
 </style>
 </head>
 <body>
@@ -72,6 +73,7 @@
 
   <header>
     <h1 data-fx="heading">tuning console</h1>
+    <p class="sim-note">simulator: runs the real firmware logic in your browser, no star needed. the hardware isn't built yet.</p>
     <p class="lead" data-fx="text">every star listens over usb. plug him in, open a serial monitor and you can make him shiver, play any effect, check his wiring or change how sensitive he is, all without reflashing.</p>
   </header>
 

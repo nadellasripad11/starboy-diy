@@ -4,13 +4,21 @@
 
 [![tests](https://github.com/nadellasripad11/starboy-diy/actions/workflows/tests.yml/badge.svg)](https://github.com/nadellasripad11/starboy-diy/actions/workflows/tests.yml) [![firmware](https://github.com/nadellasripad11/starboy-diy/actions/workflows/firmware.yml/badge.svg)](https://github.com/nadellasripad11/starboy-diy/actions/workflows/firmware.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-2a6fdb.svg)](LICENSE) [![share on x](https://img.shields.io/badge/share%20on%20x-000000?logo=x&logoColor=white)](https://twitter.com/intent/tweet?text=i%20found%20a%20pocket%20pet%20you%20build%20by%20hand%3A%20a%20chrome%20star%20keychain%20with%20a%20round-screen%20eye%20that%20gets%20dizzy%2C%20shivers%20and%20panics.%20open%20source%2C%20esp32-c3&url=https%3A%2F%2Fgithub.com%2Fnadellasripad11%2Fstarboy-diy&hashtags=esp32%2C3dprinting%2Copensource)
 
-a chrome star keychain with a little screen for an eye. shake him and he gets dizzy, take him somewhere cold and he shivers, yell and he panics. leave him alone and he falls asleep.
+an **esp32-c3 diy virtual pet keychain**: a 3d printed chrome star with a little round screen for an eye. shake him and he gets dizzy, take him somewhere cold and he shivers, yell and he panics, walk and he counts your steps. leave him alone and he falls asleep.
+
+| | |
+|-|-|
+| **status** | software done and tested on every push · hardware designed, **not built yet** |
+| **skill level** | intermediate to advanced: fine-pitch smd soldering, one chip needs hot air or a reflow plate |
+| **soldering** | yes, about 2–3 h on the carrier pcb |
+| **cost** | ~$36 of parts in one star · $75.82 to order one delivered (pcb minimums, spares, shipping) · tools extra |
+| **time** | a weekend of building, plus 1–3 weeks for parts to arrive |
 
 **[try him live](https://starboy-diy.nadellasripad11.workers.dev/)** · **[build your own](guide/)** · **[install the firmware](https://starboy-diy.nadellasripad11.workers.dev/flash)** · **[parts list](BOM.md)**
 
 <img src="images/starboy.gif" alt="starboy reacting: shaken he gets dizzy, below 10°c he shivers, yelled at he jumps, left alone he falls asleep">
 
-<sub>simulated with the real eye code while the parts are on the way</sub>
+<sub>**simulator, not real footage.** rendered from the real eye code. real footage comes once the parts arrive.</sub>
 
 ## what he does
 
@@ -43,7 +51,7 @@ a seeed xiao esp32c3, a 1.28" round screen, a qmi8658a motion sensor, a ds18b20,
 
 open source under [MIT](LICENSE). build one, change it, remix it, and if you make one, open an issue with a photo.
 
-unofficial fan build inspired by [creature's starboy](https://lilguy.net), not affiliated with them. "starboy" is their name, and the eye colors and odds are based on their public eye gallery.
+unofficial fan build inspired by [creature's starboy](https://lilguy.net), not affiliated with them. "starboy" is their name. the eye palettes, pupils and odds are our own.
 
 made by [sripadbuilds](https://github.com/nadellasripad11)
 

@@ -210,6 +210,7 @@
   /* the whole star, straight on, with the live screen laid into its opening */
   .starbox { position: relative; width: 100%; aspect-ratio: 1; }
   .starbox img { pointer-events: none; }
+  .starbox .sim-tag { left: 4%; top: 6%; }
   .starbox img { display: block; width: 100%; height: auto; }
   .starbox canvas { position: absolute; left: 50%; top: 50%; width: 46%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #000;
     box-shadow: 0 0 0 2px rgba(143,243,234,.85), 0 0 26px 4px rgba(143,243,234,.45); }
@@ -236,6 +237,7 @@
   .dims b { font: 700 13px/1 var(--mono); color: #fff; background: rgba(12, 31, 71, .4); border: 1px solid #fff; padding: 4px 8px; margin-right: 6px; }
   .demo { margin: 0; background: #fff; padding: 12px; box-shadow: 0 14px 30px -10px rgba(8, 20, 50, .55); rotate: 1deg; }
   .demo-stage { position: relative; aspect-ratio: 1; overflow: hidden; background: #f8f8f8; }
+  .sim-tag { position: absolute; left: 10px; top: 10px; z-index: 2; font: 700 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #10224d; background: var(--hl); padding: 6px 8px; rotate: -3deg; }
   .demo-stage img { display: block; width: 100%; height: auto; }
   .demo-stage canvas { position: absolute; left: 50%; top: 50%; width: 31.8%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #000;
     box-shadow: 0 0 0 2px rgba(143,243,234,.85), 0 0 16px 2px rgba(143,243,234,.4); }
@@ -447,7 +449,7 @@
   <div class="wrap">
     <div class="sheetno"><span class="label">sheet 3 · behaviour</span></div>
     <h2 data-fx="heading">what he does</h2>
-    <p class="lead" data-fx="text">tap a reaction and watch the screen. it's the same animation code that runs on the real star. want to be his sensors yourself? try the <a href="sandbox.html">sensor sandbox</a>.</p>
+    <p class="lead" data-fx="text">tap a reaction and watch the screen. this is a simulator: it runs the same animation code as the real star, but the hardware isn't built yet. want to be his sensors yourself? try the <a href="sandbox.html">sensor sandbox</a>.</p>
     <div class="try">
       <div>
         <div class="reactions" id="reactions"></div>
@@ -457,7 +459,7 @@
         </div>
       </div>
       <div class="sticky">
-        <div class="starbox"><img src="shell_cut.png" width="900" height="900" alt=""><canvas id="try-eye" width="240" height="240" aria-label="starboy's screen showing the selected reaction"></canvas></div>
+        <div class="starbox"><span class="sim-tag">simulator</span><img src="shell_cut.png" width="900" height="900" alt=""><canvas id="try-eye" width="240" height="240" aria-label="starboy's screen showing the selected reaction"></canvas></div>
         <p class="readout" id="try-readout" aria-live="polite">idle · looking around</p>
       </div>
     </div>
@@ -468,7 +470,7 @@
   <div class="wrap">
     <div class="sheetno"><span class="label">sheet 4 · parts</span></div>
     <h2 data-fx="heading">what's inside</h2>
-    <p class="lead" data-fx="text">everything is hand-wired on a little prototype board, so it all folds into a shell thinner than your thumb.</p>
+    <p class="lead" data-fx="text">everything solders onto one small round carrier pcb, so it all folds into a shell thinner than your thumb.</p>
     <div class="inside">
       <div>
         <div class="parts">
@@ -485,6 +487,7 @@
         <figure class="demo">
           <div class="demo-stage">
             <img src="shell_flat.png" width="900" height="900" alt="the star shell seen straight on, with live eyes playing inside the round screen" loading="lazy">
+            <span class="sim-tag">simulator · real eye code</span>
             <canvas id="demo-eye" width="240" height="240" aria-hidden="true"></canvas>
           </div>
           <figcaption><span id="demo-name"></span><button class="chip" type="button" id="demo-next">next look</button></figcaption>

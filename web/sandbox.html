@@ -78,6 +78,7 @@
   @media (prefers-reduced-motion: reduce) { #shake.held { animation: none; } }
   .pref { font: inherit; color: var(--ink); background: var(--soft); border: 0; border-radius: 999px; padding: 2px 10px; cursor: pointer; }
   .pref[aria-pressed="false"] { color: var(--muted); }
+  .sim-note { font: 500 11px/1.5 var(--mono, monospace); letter-spacing: .08em; text-transform: uppercase; opacity: .8; margin: 6px 0 0; }
 </style>
 </head>
 <body>
@@ -91,6 +92,7 @@
   </nav>
   <header>
     <h1 data-fx="heading">sensor sandbox</h1>
+    <p class="sim-note">simulator: runs the real firmware logic in your browser, no star needed. the hardware isn't built yet.</p>
     <p class="lead" data-fx="text">you're his sensors now. change the temperature, make some noise, shake him, or just walk away, and he reacts with the same mood logic that runs on the real star.</p>
   </header>
 
