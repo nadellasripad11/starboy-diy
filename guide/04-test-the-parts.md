@@ -33,4 +33,4 @@ a beep where there shouldn't be one is a fault in the board itself. it's rare, b
 
 ## 4. the xiao on its own
 
-plug the xiao into your computer, open the [installer page](https://starboy-diy.nadellasripad11.workers.dev/flash) in chrome or edge and install the **hardware test**. if it installs, the xiao works. all the sensor checks will fail for now, which is expected: nothing's connected yet.
+plug the xiao into your computer, open the [installer page](https://starboy-diy.nadellasripad11.workers.dev/flash) in chrome or edge and install the **hardware test** (or flash it from a terminal, see [the command line way](06-flash-the-firmware.md#the-command-line-way)). if it installs, the xiao works. all the sensor checks will fail for now, which is expected: nothing's connected yet.
