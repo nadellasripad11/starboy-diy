@@ -2,7 +2,7 @@
 // firmware/starboy_firmware/starboy_firmware.ino. Draws into a 240×240
 // canvas, the same resolution as the GC9A01 display on the real star.
 (function () {
-  // 50 palettes × 8 pupils = 400 looks, all designed for starboy diy.
+  // 50 palettes × 20 faces = 1000 looks, all designed for starboy diy.
   // name body hi pupilL pupilR finish tier
   //   finish: how the eye body is painted, using `hi` as the second colour
   //     solid · glow (lit from inside) · ring (hi rim) · split (hi bottom half)
@@ -22,8 +22,8 @@
   // Pupils. kind: 0 ellipse · 1 donut · 2 moon · 3 polygon (POLYS[poly]).
   // u points toward the nose and v down, as fractions of the eye body;
   // size is the pupil radius as a fraction of the eye's width, asp its height/width.
-  const SHAPES = ['orb', 'button', 'slit', 'donut', 'plus', 'star', 'moon', 'heart'];
-  const SHAPE_WEIGHT = [22, 20, 14, 12, 10, 8, 8, 6];
+  const SHAPES = ['orb', 'button', 'slit', 'donut', 'plus', 'star', 'moon', 'heart', 'sly', 'sleepy', 'grumpy', 'puppy', 'beam', 'sideeye', 'skeptic', 'shock', 'squint', 'feline', 'derp', 'toon'];
+  const SHAPE_WEIGHT = [8, 8, 6, 5, 4, 4, 4, 3, 8, 8, 7, 6, 6, 6, 4, 4, 3, 2, 2, 2];
   const PUPILS = [
     { kind: 0, poly: 0, u: 0.30, v: 0.02, size: 0.30, asp: 1.00 },
     { kind: 0, poly: 0, u: 0.22, v: 0.04, size: 0.52, asp: 1.04 },
@@ -33,6 +33,44 @@
     { kind: 3, poly: 0, u: 0.25, v: 0.03, size: 0.50, asp: 1.00 },
     { kind: 2, poly: 0, u: 0.27, v: 0.02, size: 0.42, asp: 1.00 },
     { kind: 3, poly: 2, u: 0.25, v: 0.04, size: 0.46, asp: 1.00 },
+    { kind: 0, poly: 0, u: 0.34, v: 0.10, size: 0.40, asp: 1.00 },
+    { kind: 0, poly: 0, u: 0.10, v: 0.22, size: 0.42, asp: 1.00 },
+    { kind: 0, poly: 0, u: 0.34, v: 0.20, size: 0.34, asp: 1.00 },
+    { kind: 0, poly: 0, u: 0.16, v: 0.16, size: 0.60, asp: 1.04 },
+    { kind: 0, poly: 0, u: 0.16, v: 0.00, size: 0.44, asp: 1.10 },
+    { kind: 0, poly: 0, u: 0.00, v: 0.10, size: 0.40, asp: 1.00 },
+    { kind: 0, poly: 0, u: 0.18, v: 0.10, size: 0.36, asp: 1.00 },
+    { kind: 0, poly: 0, u: 0.12, v: 0.00, size: 0.16, asp: 1.00 },
+    { kind: 0, poly: 0, u: 0.24, v: 0.06, size: 0.42, asp: 1.00 },
+    { kind: 0, poly: 0, u: 0.16, v: 0.04, size: 0.13, asp: 4.60 },
+    { kind: 0, poly: 0, u: 0.00, v: 0.00, size: 0.34, asp: 1.00 },
+    { kind: 3, poly: 3, u: 0.18, v: 0.16, size: 0.50, asp: 1.35 },
+  ];
+  // Faces: how each look holds its eyes. w h shine, then seven numbers for the
+  // left eye and seven for the right: top lid (height, slope), bottom lid
+  // (height, slope), pupil shift (right, down), pupil scale. Lid heights are in
+  // eye radii from the middle (-2 and 2 = no lid), slopes tip toward the nose.
+  const FACES = [
+    [1, 1, 1, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1],  // orb
+    [1, 1, 1, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1],  // button
+    [1, 1, 1, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1],  // slit
+    [1, 1, 1, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1],  // donut
+    [1, 1, 1, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1],  // plus
+    [1, 1, 1, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1],  // star
+    [1, 1, 1, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1],  // moon
+    [1, 1, 1, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1],  // heart
+    [1, 1.04, 0, -2, 0, 0.42, -0.16, 0, 0, 1, -2, 0, 0.34, 0.30, 0, -0.06, 0.92],  // sly
+    [1, 0.96, 0, 0.02, 0.05, 2, 0, 0, 0, 1, 0.02, 0.05, 2, 0, 0, 0, 1],  // sleepy
+    [1, 1, 0, -0.18, 0.52, 2, 0, 0, 0, 1, -0.18, 0.52, 2, 0, 0, 0, 1],  // grumpy
+    [1, 1, 1, -0.38, -0.42, 2, 0, 0, 0, 1, -0.38, -0.42, 2, 0, 0, 0, 1],  // puppy
+    [1, 1.05, 0, -2, 0, 0.18, 0, 0, -0.18, 1, -2, 0, 0.18, 0, 0, -0.18, 1],  // beam
+    [1, 0.96, 0, -0.20, 0, 2, 0, 0.52, 0, 1, -0.20, 0, 2, 0, 0.52, 0, 1],  // sideeye
+    [1, 1, 0, 0.02, 0.14, 2, 0, 0, 0.12, 1, -2, 0, 2, 0, 0, -0.08, 0.85],  // skeptic
+    [1, 1.12, 0, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1],  // shock
+    [1, 0.95, 0, -0.26, 0.14, 0.44, -0.10, 0, 0, 1, -0.26, 0.14, 0.44, -0.10, 0, 0, 1],  // squint
+    [1, 0.94, 0, -0.42, 0.46, 0.62, 0.34, 0, 0, 1, -0.42, 0.46, 0.62, 0.34, 0, 0, 1],  // feline
+    [1, 1, 0, -2, 0, 2, 0, -0.34, -0.34, 1.25, -2, 0, 2, 0, -0.18, 0.40, 0.75],  // derp
+    [0.80, 1.14, 0, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1],  // toon
   ];
   // unit outlines, built from the same formulas as buildPolys() in the firmware
   const POLYS = (() => {
@@ -47,7 +85,13 @@
       const t = i * 2 * Math.PI / 24, s = Math.sin(t);
       heart.push([16 * s * s * s / 17, -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 17 - 0.12]);
     }
-    return [star, plus, heart];
+    // toon pupil: a circle with a slice missing, like a pie
+    const pie = [[0, 0]];
+    for (let i = 0; i < 20; i++) {
+      const a = -0.35 + i * (2 * Math.PI - 0.80) / 19;
+      pie.push([Math.cos(a), Math.sin(a)]);
+    }
+    return [star, plus, heart, pie];
   })();
   const CX = 120, CY = 120, H = 240, IRIS_RX = 48, IRIS_RY = 56, EYE_TILT = 0.10;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -56,7 +100,24 @@
   const blend = (a, b, t) => { const A = hex(a), B = hex(b); t = clamp(t, 0, 1); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
   const hue = (p) => '#' + [0, 2.094, 4.189].map((o) => ((128 + 127 * Math.sin(p + o)) | 0).toString(16).padStart(2, '0')).join('');
 
-  function hline(g, x, y, w, c) { if (w <= 0) return; g.fillStyle = c; g.fillRect(x, y, w, 1); }
+  // The eyes are drawn row by row into this pixel buffer and painted once per
+  // frame. Hundreds of 1px fillRects per eye made pages full of eyes crawl.
+  const BUF = new Uint32Array(H * H), rgba = new Map();
+  let IMG = null;
+  function pack(c) {   // '#rrggbb' as a little-endian canvas pixel
+    let v = rgba.get(c);
+    if (v === undefined) {
+      const n = parseInt(c.slice(1), 16);
+      v = (0xff000000 | (n & 255) << 16 | (n & 0xff00) | n >>> 16) >>> 0;
+      if (rgba.size > 4000) rgba.clear();   // rainbow finishes make new colours forever
+      rgba.set(c, v);
+    }
+    return v;
+  }
+  function hline(x, y, w, c) {
+    const x0 = Math.max(0, x), x1 = Math.min(H, x + w);
+    if (x1 > x0 && y >= 0 && y < H) BUF.fill(pack(c), y * H + x0, y * H + x1);
+  }
   function circle(g, x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x + 0.5, y + 0.5, r + 0.5, 0, Math.PI * 2); g.fill(); }
   function tri(g, x0, y0, x1, y1, x2, y2, c) { g.fillStyle = c; g.beginPath(); g.moveTo(x0 + .5, y0 + .5); g.lineTo(x1 + .5, y1 + .5); g.lineTo(x2 + .5, y2 + .5); g.closePath(); g.fill(); }
 
@@ -80,11 +141,11 @@
     return [cx - w, cx + w];
   }
   // where row y crosses a closed outline (even-odd), as [x0, x1] pairs
-  function polySpans(pts, ox, oy, sc, y, out) {
+  function polySpans(pts, ox, oy, sc, y, out, asp = 1) {
     const xs = [];
     for (let i = 0, n = pts.length; i < n; i++) {
       const p = pts[i], q = pts[(i + 1) % n];
-      const py = oy + p[1] * sc, qy = oy + q[1] * sc;
+      const py = oy + p[1] * sc * asp, qy = oy + q[1] * sc * asp;
       if ((py <= y) !== (qy <= y)) {
         const px = ox + p[0] * sc, qx = ox + q[0] * sc;
         xs.push(px + (y - py) * (qx - px) / (qy - py));
@@ -96,10 +157,12 @@
 
   const REPLACES_PUPIL = new Set([2, 3, 6, 7, 8, 15, 16, 18]);
 
-  function drawEye(g, cx, cy, isLeft, eye, shape, cw, now) {
+  function drawEye(cx, cy, isLeft, eye, shape, cw, now) {
     const side = isLeft ? 1 : -1;
     const gx = clamp(eye.gx, -26, 26), gy = clamp(eye.gy, -18, 18);
     let rx = IRIS_RX * clamp(eye.irX, 0.5, 1.02), ry = IRIS_RY * clamp(eye.irY, 0.5, 1.2);
+    const fc = FACES[shape], fo = isLeft ? 3 : 10;
+    rx *= fc[0]; ry *= fc[1];
     if (eye.fx === 17) {
       const a = Math.max(0, Math.sin(eye.fxP * 3)), b = Math.max(0, Math.sin(eye.fxP * 3 - 0.7));
       const beat = a ** 12 + 0.6 * b ** 12;
@@ -110,11 +173,11 @@
     const open = 1 - 0.94 * clamp(eye.blinkT, 0, 1), pivot = ey + ry * 0.45;
 
     // pupil
-    const pd = PUPILS[shape], ps = clamp(eye.pupR, 0.4, 1.6);
+    const pd = PUPILS[shape], ps = clamp(eye.pupR, 0.4, 1.6) * fc[fo + 6];
     const R = pd.size * rx * ps, prx = R, pry = R * pd.asp;
     let pu = pd.u, pv = pd.v;
     if (eye.fx === 9) { pu = Math.min(0.62, pu + 0.30); pv -= 0.10; }
-    const ppx = ex + side * pu * rx + gx * 0.65, ppy = ey + pv * ry + gy * 0.55;
+    const ppx = ex + (side * pu + fc[fo + 4]) * rx + gx * 0.65, ppy = ey + (pv + fc[fo + 5]) * ry + gy * 0.55;
     const drawPupil = !REPLACES_PUPIL.has(eye.fx);
     const pupTop = ppy - Math.max(prx, pry) * 1.05, pupBot = ppy + Math.max(prx, pry) * 1.05;
 
@@ -141,6 +204,10 @@
     const botCut = bot - Math.max(0, eye.blinkB - 0.45 * eye.blinkT) * ry * 1.4;
     const smile = clamp(eye.smile, 0, 1);
     const smileBase = bot - smile * ry * 0.45 * open, smileK = smile * ry * 0.45 * open / (1.69 * rx * rx);
+    // Face lids: they lift out of the way when his eyes go wide or an effect takes over
+    const lift = eye.fx !== 0 ? 1.5 : clamp((eye.irY - 1) / 0.1, 0, 1) * 1.5;
+    const lidT = ey + (fc[fo] - lift) * ry, lidTm = fc[fo + 1] * side * ry / rx;
+    const lidB = ey + (fc[fo + 2] + lift) * ry, lidBm = fc[fo + 3] * side * ry / rx;
     const y0 = Math.max(0, Math.floor(pivot + (ey - ry - 2 - pivot) * open));
     const y1 = Math.min(H - 1, Math.ceil(pivot + (ey + ry + 2 - pivot) * open));
     const glitchSeed = Math.floor(now / 90);
@@ -158,6 +225,11 @@
         if (Math.abs(cutSlope) < 1e-4) { if (Y < cutA) continue; }
         else { const xl = (Y - cutA) / cutSlope; if (cutSlope > 0) bx1 = Math.min(bx1, xl); else bx0 = Math.max(bx0, xl); }
       }
+      const lt = sy - lidT, lb = sy - lidB;
+      if (Math.abs(lidTm) < 1e-4) { if (lt < 0) continue; }
+      else if (lidTm > 0) bx1 = Math.min(bx1, ex + lt / lidTm); else bx0 = Math.max(bx0, ex + lt / lidTm);
+      if (Math.abs(lidBm) < 1e-4) { if (lb > 0) continue; }
+      else if (lidBm > 0) bx0 = Math.max(bx0, ex + lb / lidBm); else bx1 = Math.min(bx1, ex + lb / lidBm);
       if (bx1 - bx0 < 0.5) continue;
 
       let shift = 0, swapC = false;
@@ -189,7 +261,7 @@
           const a = circleSpan(ppx, ppy, R, sy), m = circleSpan(ppx - side * 0.45 * R, ppy - 0.30 * R, 0.80 * R, sy);
           if (a && m) { pupSpans.push([a[0], Math.min(a[1], m[0])], [Math.max(a[0], m[1]), a[1]]); } else if (a) pupSpans.push(a);
         } else {
-          polySpans(POLYS[pd.poly], ppx, ppy, R, sy, pupSpans);
+          polySpans(POLYS[pd.poly], ppx, ppy, R, sy, pupSpans, pd.asp);
         }
       }
 
@@ -200,11 +272,11 @@
           const q0 = Math.max(x0, a0), q1 = Math.min(x1, a1);
           if (q1 - q0 < 0.5) return;
           const j0 = Math.round(q0) + shift;
-          hline(g, j0, Y, Math.max(1, Math.round(q1) + shift - j0), c);
+          hline(j0, Y, Math.max(1, Math.round(q1) + shift - j0), c);
         };
         const i0 = Math.round(a0) + shift, i1 = Math.round(a1) + shift;
-        if (eye.fx === 20) { hline(g, i0 - 3, Y, i1 - i0, '#ff0000'); hline(g, i0 + 3, Y, i1 - i0, '#00ffff'); }
-        hline(g, i0, Y, i1 - i0, rowBody);
+        if (eye.fx === 20) { hline(i0 - 3, Y, i1 - i0, '#ff0000'); hline(i0 + 3, Y, i1 - i0, '#00ffff'); }
+        hline(i0, Y, i1 - i0, rowBody);
 
         if (!swapC) {
           if (style === 1) {
@@ -224,7 +296,7 @@
           }
         }
         for (const p of pupSpans) put(p[0], p[1], rowPup);
-        if (drawPupil && !swapC) {
+        if (drawPupil && !swapC && fc[2]) {
           if (Math.abs(sy - l1y) < l1r) { const s = circleSpan(l1x, l1y, l1r, sy); if (s) put(s[0], s[1], '#ffffff'); }
           if (Math.abs(sy - l2y) < l2r) { const s = circleSpan(l2x, l2y, l2r, sy); if (s) put(s[0], s[1], '#ffffff'); }
         }
@@ -237,7 +309,8 @@
     }
 
     const F = { px: ppx, py: pivot + (ppy - pivot) * open, rx, ry: ry * open, side, body: bodyC, pup: pupC };
-    if (eye.fx !== 0 && (open > 0.3 || eye.fx === 11)) drawFX(g, eye, T(ex), T(pivot + (ey - pivot) * open), F);
+    // effects go on top, after the buffer is painted
+    return eye.fx !== 0 && (open > 0.3 || eye.fx === 11) ? (g) => drawFX(g, eye, T(ex), T(pivot + (ey - pivot) * open), F) : null;
   }
   // sparkle flecks, as fractions of the eye (u toward the nose, v down)
   const SPARKLES = [[-0.55, -0.35], [0.45, -0.55], [-0.35, 0.55], [0.60, 0.25], [0.05, -0.75]];
@@ -332,10 +405,13 @@
   }
 
   function render(g, eye, shape, cw, now) {
-    g.fillStyle = '#000';
-    g.fillRect(0, 0, 240, 240);
-    drawEye(g, CX - 52, CY, true, eye, shape, cw, now);
-    drawEye(g, CX + 52, CY, false, eye, shape, cw, now);
+    BUF.fill(0xff000000);
+    const fxL = drawEye(CX - 52, CY, true, eye, shape, cw, now);
+    const fxR = drawEye(CX + 52, CY, false, eye, shape, cw, now);
+    if (!IMG) IMG = new ImageData(new Uint8ClampedArray(BUF.buffer), H, H);
+    g.putImageData(IMG, 0, 0);
+    if (fxL) fxL(g);
+    if (fxR) fxR(g);
   }
 
   function weightedPick(weights) {
@@ -349,5 +425,5 @@
   }
   const rarity = (i) => 100 * COLORWAYS[i].w / TOTAL;
 
-  window.StarboyEyes = { COLORWAYS, SHAPES, SHAPE_WEIGHT, FINISHES, render, roll, rarity, clamp };
+  window.StarboyEyes = { COLORWAYS, SHAPES, SHAPE_WEIGHT, FACES, FINISHES, render, roll, rarity, clamp };
 })();

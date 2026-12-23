@@ -12,7 +12,7 @@
     const fig = document.createElement('figure');
     fig.className = 'look';
     const cv = document.createElement('canvas');
-    cv.width = cv.height = 240;
+    cv.width = cv.height = 1;   // sized to 240 only while on screen, or 1000 of these eat ~230 MB
     cv.setAttribute('role', 'img');
     cv.setAttribute('aria-label', `${shape} ${cw.name} eyes`);
     const cap = document.createElement('figcaption');
@@ -107,9 +107,13 @@
     show(d.colorway, d.shape, seed);
   });
 
+  const byCanvas = new Map(looks.map((l) => [l.cv, l]));
   const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-    const l = looks.find((x) => x.cv === en.target);
-    if (l) l.visible = en.isIntersecting;
+    const l = byCanvas.get(en.target);
+    if (!l) return;
+    l.visible = en.isIntersecting;
+    l.cv.width = l.cv.height = l.visible ? 240 : 1;
+    if (l.visible) draw(l, performance.now(), 16);
   }), { rootMargin: '120px' });
   looks.forEach((l) => io.observe(l.cv));
 
@@ -138,7 +142,6 @@
   }
 
   const start = performance.now();
-  looks.forEach((l) => draw(l, start, 16));
   let last = start;
   function loop(now) {
     const dt = Math.min(100, now - last); last = now;

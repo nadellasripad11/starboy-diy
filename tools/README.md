@@ -7,7 +7,7 @@ scripts for checking the firmware and website, and for drawing the pictures.
 | `test_all.js` | runs every check below. add `--compile` to also build both sketches (set `ARDUINO_CLI` if arduino-cli isn't on your PATH) |
 | `check_parity.js` | checks ~300 values match between the firmware, the website, the preview page and the sandbox: colorways, odds, pupil shapes, geometry, thresholds, mood timings. fails with the exact file and value if anything drifted |
 | `test_mood.js` | tests the mood logic with a fake clock, so the slow paths (freezing, falling asleep) finish instantly |
-| `test_seed.js` | checks the website's seed math against a second implementation, confirms the odds over 400,000 rolls, and finds a seed for all 400 looks |
+| `test_seed.js` | checks the website's seed math against a second implementation, confirms the odds over 400,000 rolls, and finds a seed for all 1,000 looks |
 | `test_demo.js` | checks the `demo` tour ends every step in the right mood |
 | `serve.js` | serves `web/` locally: `node tools/serve.js 8766` |
 | `render_shell.js` | renders the shell pictures in `web/` from the stl files |

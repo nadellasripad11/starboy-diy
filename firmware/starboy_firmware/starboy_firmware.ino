@@ -71,7 +71,7 @@ OneWire           oneWire(ONE_WIRE_BUS);
 DallasTemperature ds18b20(&oneWire);
 Preferences       prefs;
 
-// ─── Eye design: 50 palettes × 8 pupils = 400 looks ──────
+// ─── Eye design: 50 palettes × 20 faces = 1000 looks ─────
 // All designed for starboy diy. A palette is a body colour, a second colour
 // (`hi`), the two pupil colours and a finish that says how the body is
 // painted with them. weight = how often it gets rolled (common 28, uncommon
@@ -141,9 +141,9 @@ const Colorway COLORWAYS[NUM_COLORWAYS] = {
   { "goldrush",   0xFFCF33, 0xFFFFFF, 0x3A2200, 0x3A2200, 5,  6 },  // sparkle, legendary
 };
 
-#define NUM_SHAPES 8
-const char   *SHAPE_NAMES[NUM_SHAPES]  = { "orb", "button", "slit", "donut", "plus", "star", "moon", "heart" };
-const uint8_t SHAPE_WEIGHT[NUM_SHAPES] = { 22, 20, 14, 12, 10, 8, 8, 6 };   // percent
+#define NUM_SHAPES 20
+const char   *SHAPE_NAMES[NUM_SHAPES]  = { "orb", "button", "slit", "donut", "plus", "star", "moon", "heart", "sly", "sleepy", "grumpy", "puppy", "beam", "sideeye", "skeptic", "shock", "squint", "feline", "derp", "toon" };
+const uint8_t SHAPE_WEIGHT[NUM_SHAPES] = { 8, 8, 6, 5, 4, 4, 4, 3, 8, 8, 7, 6, 6, 6, 4, 4, 3, 2, 2, 2 };   // percent
 
 inline uint16_t rgb565(uint32_t c) {
   return ((c >> 16 & 0xF8) << 8) | ((c >> 8 & 0xFC) << 3) | ((c & 0xFF) >> 3);
@@ -1189,13 +1189,53 @@ const PupilDef PUPILS[NUM_SHAPES] = {
   { 3, 0, 0.25f, 0.03f, 0.50f, 1.00f },  // star
   { 2, 0, 0.27f, 0.02f, 0.42f, 1.00f },  // moon
   { 3, 2, 0.25f, 0.04f, 0.46f, 1.00f },  // heart
+  { 0, 0, 0.34f, 0.10f, 0.40f, 1.00f },  // sly
+  { 0, 0, 0.10f, 0.22f, 0.42f, 1.00f },  // sleepy
+  { 0, 0, 0.34f, 0.20f, 0.34f, 1.00f },  // grumpy
+  { 0, 0, 0.16f, 0.16f, 0.60f, 1.04f },  // puppy
+  { 0, 0, 0.16f, 0.00f, 0.44f, 1.10f },  // beam
+  { 0, 0, 0.00f, 0.10f, 0.40f, 1.00f },  // sideeye
+  { 0, 0, 0.18f, 0.10f, 0.36f, 1.00f },  // skeptic
+  { 0, 0, 0.12f, 0.00f, 0.16f, 1.00f },  // shock
+  { 0, 0, 0.24f, 0.06f, 0.42f, 1.00f },  // squint
+  { 0, 0, 0.16f, 0.04f, 0.13f, 4.60f },  // feline
+  { 0, 0, 0.00f, 0.00f, 0.34f, 1.00f },  // derp
+  { 3, 3, 0.18f, 0.16f, 0.50f, 1.35f },  // toon
+};
+
+// Faces: how each look holds its eyes. w h shine, then seven numbers for the
+// left eye and seven for the right: top lid (height, slope), bottom lid
+// (height, slope), pupil shift (right, down), pupil scale. Lid heights are in
+// eye radii from the middle (-2 and 2 = no lid), slopes tip toward the nose.
+// Same table as FACES in web/eyes.js.
+const float FACES[NUM_SHAPES][17] = {
+  { 1, 1, 1, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1 },  // orb
+  { 1, 1, 1, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1 },  // button
+  { 1, 1, 1, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1 },  // slit
+  { 1, 1, 1, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1 },  // donut
+  { 1, 1, 1, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1 },  // plus
+  { 1, 1, 1, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1 },  // star
+  { 1, 1, 1, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1 },  // moon
+  { 1, 1, 1, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1 },  // heart
+  { 1, 1.04f, 0, -2, 0, 0.42f, -0.16f, 0, 0, 1, -2, 0, 0.34f, 0.30f, 0, -0.06f, 0.92f },  // sly
+  { 1, 0.96f, 0, 0.02f, 0.05f, 2, 0, 0, 0, 1, 0.02f, 0.05f, 2, 0, 0, 0, 1 },  // sleepy
+  { 1, 1, 0, -0.18f, 0.52f, 2, 0, 0, 0, 1, -0.18f, 0.52f, 2, 0, 0, 0, 1 },  // grumpy
+  { 1, 1, 1, -0.38f, -0.42f, 2, 0, 0, 0, 1, -0.38f, -0.42f, 2, 0, 0, 0, 1 },  // puppy
+  { 1, 1.05f, 0, -2, 0, 0.18f, 0, 0, -0.18f, 1, -2, 0, 0.18f, 0, 0, -0.18f, 1 },  // beam
+  { 1, 0.96f, 0, -0.20f, 0, 2, 0, 0.52f, 0, 1, -0.20f, 0, 2, 0, 0.52f, 0, 1 },  // sideeye
+  { 1, 1, 0, 0.02f, 0.14f, 2, 0, 0, 0.12f, 1, -2, 0, 2, 0, 0, -0.08f, 0.85f },  // skeptic
+  { 1, 1.12f, 0, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1 },  // shock
+  { 1, 0.95f, 0, -0.26f, 0.14f, 0.44f, -0.10f, 0, 0, 1, -0.26f, 0.14f, 0.44f, -0.10f, 0, 0, 1 },  // squint
+  { 1, 0.94f, 0, -0.42f, 0.46f, 0.62f, 0.34f, 0, 0, 1, -0.42f, 0.46f, 0.62f, 0.34f, 0, 0, 1 },  // feline
+  { 1, 1, 0, -2, 0, 2, 0, -0.34f, -0.34f, 1.25f, -2, 0, 2, 0, -0.18f, 0.40f, 0.75f },  // derp
+  { 0.80f, 1.14f, 0, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1 },  // toon
 };
 
 // Unit outlines for the star, plus and heart pupils. Built once at boot from
 // the same formulas as POLYS in web/eyes.js.
-static float POLY_STAR[10][2], POLY_PLUS[12][2], POLY_HEART[24][2];
-static float (*const POLYS[3])[2] = { POLY_STAR, POLY_PLUS, POLY_HEART };
-static const uint8_t POLY_N[3] = { 10, 12, 24 };
+static float POLY_STAR[10][2], POLY_PLUS[12][2], POLY_HEART[24][2], POLY_PIE[21][2];
+static float (*const POLYS[4])[2] = { POLY_STAR, POLY_PLUS, POLY_HEART, POLY_PIE };
+static const uint8_t POLY_N[4] = { 10, 12, 24, 21 };
 
 void buildPolys() {
   for (int i = 0; i < 10; i++) {
@@ -1211,16 +1251,22 @@ void buildPolys() {
     POLY_HEART[i][0] = 16 * s * s * s / 17;
     POLY_HEART[i][1] = -(13 * cosf(t) - 5 * cosf(2 * t) - 2 * cosf(3 * t) - cosf(4 * t)) / 17 - 0.12f;
   }
+  // toon pupil: a circle with a slice missing, like a pie
+  POLY_PIE[0][0] = POLY_PIE[0][1] = 0;
+  for (int i = 0; i < 20; i++) {
+    float a = -0.35f + i * (2 * PI - 0.80f) / 19;
+    POLY_PIE[i + 1][0] = cosf(a); POLY_PIE[i + 1][1] = sinf(a);
+  }
 }
 
 // Where row y crosses an outline (even-odd), as [x0, x1] pairs into out.
-static int polySpans(float (*pts)[2], int n, float ox, float oy, float sc,
+static int polySpans(float (*pts)[2], int n, float ox, float oy, float sc, float asp,
                      float y, float *out, int maxPairs) {
   float xs[8];
   int k = 0;
   for (int i = 0; i < n && k < 8; i++) {
     const float *p = pts[i], *q = pts[(i + 1) % n];
-    float py = oy + p[1] * sc, qy = oy + q[1] * sc;
+    float py = oy + p[1] * sc * asp, qy = oy + q[1] * sc * asp;
     if ((py <= y) != (qy <= y)) {
       float px = ox + p[0] * sc, qx = ox + q[0] * sc;
       xs[k++] = px + (y - py) * (qx - px) / (qy - py);
@@ -1263,6 +1309,8 @@ void drawEye(int cx, int cy, bool isLeft) {
   // width is capped so the two eyes never merge; tall stretches are fine
   float rx = IRIS_RX * constrain(eye.irX, 0.5f, 1.02f);
   float ry = IRIS_RY * constrain(eye.irY, 0.5f, 1.2f);
+  const float *fc = FACES[d_shape], *fe = fc + (isLeft ? 3 : 10);
+  rx *= fc[0]; ry *= fc[1];
   if (eye.fx == 17) {   // heartbeat: two quick thumps per cycle
     float a = max(0.0f, sinf(eye.fxP * 3.0f));
     float b = max(0.0f, sinf(eye.fxP * 3.0f - 0.7f));
@@ -1281,13 +1329,13 @@ void drawEye(int cx, int cy, bool isLeft) {
 
   // Pupil
   const PupilDef &pd = PUPILS[d_shape];
-  float ps  = constrain(eye.pupR, 0.4f, 1.6f);
+  float ps  = constrain(eye.pupR, 0.4f, 1.6f) * fe[6];
   float R   = pd.size * rx * ps;
   float prx = R, pry = R * pd.asp;
   float pu = pd.u, pv = pd.v;
   if (eye.fx == 9) { pu = min(0.62f, pu + 0.30f); pv -= 0.10f; }   // derp: cross-eyed
-  float ppx = ex + side * pu * rx + gx * 0.65f;
-  float ppy = ey + pv * ry + gy * 0.55f;
+  float ppx = ex + (side * pu + fe[4]) * rx + gx * 0.65f;
+  float ppy = ey + (pv + fe[5]) * ry + gy * 0.55f;
   float pext = max(prx, pry) * 1.05f;
   float pc = cosf(side * 0.04f), psn = sinf(side * 0.04f);
   bool drawPupil = !fxReplacesPupil(eye.fx);
@@ -1324,6 +1372,11 @@ void drawEye(int cx, int cy, bool isLeft) {
   float smileBase = bot - smile * ry * 0.45f * open;
   float smileK    = smile * ry * 0.45f * open / (1.69f * rx * rx);   // arc spans the full eye width
 
+  // Face lids: they lift out of the way when his eyes go wide or an effect takes over
+  float lift  = (eye.fx != 0) ? 1.5f : constrain((eye.irY - 1.0f) / 0.1f, 0.0f, 1.0f) * 1.5f;
+  float lidT  = ey + (fe[0] - lift) * ry, lidTm = fe[1] * side * ry / rx;
+  float lidB  = ey + (fe[2] + lift) * ry, lidBm = fe[3] * side * ry / rx;
+
   int y0 = max(0,     (int)floorf(pivot + (ey - ry - 2 - pivot) * open));
   int y1 = min(H - 1, (int)ceilf (pivot + (ey + ry + 2 - pivot) * open));
   uint32_t nowMs = millis();
@@ -1349,6 +1402,13 @@ void drawEye(int cx, int cy, bool isLeft) {
         else              bx0 = max(bx0, xl);
       }
     }
+    float lt = sy - lidT, lb = sy - lidB;
+    if (fabsf(lidTm) < 1e-4f) { if (lt < 0) continue; }
+    else if (lidTm > 0) bx1 = min(bx1, ex + lt / lidTm);
+    else                bx0 = max(bx0, ex + lt / lidTm);
+    if (fabsf(lidBm) < 1e-4f) { if (lb > 0) continue; }
+    else if (lidBm > 0) bx0 = max(bx0, ex + lb / lidBm);
+    else                bx1 = min(bx1, ex + lb / lidBm);
     if (bx1 - bx0 < 0.5f) continue;
 
     // glitch: random bands of rows jump sideways and swap colours
@@ -1386,7 +1446,7 @@ void drawEye(int cx, int cy, bool isLeft) {
         if (a && m) { pup[0] = a0; pup[1] = min(a1, b0); pup[2] = max(a0, b1); pup[3] = a1; npup = 2; }
         else if (a) { pup[0] = a0; pup[1] = a1; npup = 1; }
       } else {
-        npup = polySpans(POLYS[pd.poly], POLY_N[pd.poly], ppx, ppy, R, sy, pup, 3);
+        npup = polySpans(POLYS[pd.poly], POLY_N[pd.poly], ppx, ppy, R, pd.asp, sy, pup, 3);
       }
     }
 
@@ -1422,7 +1482,7 @@ void drawEye(int cx, int cy, bool isLeft) {
         }
       }
       for (int k = 0; k < npup; k++) put(pup[2 * k], pup[2 * k + 1], rowPup);
-      if (drawPupil && !swapC) {
+      if (drawPupil && !swapC && fc[2] > 0) {
         if (fabsf(sy - l1y) < l1r && circleSpan(l1x, l1y, l1r, sy, x0, x1)) put(x0, x1, TFT_WHITE);
         if (fabsf(sy - l2y) < l2r && circleSpan(l2x, l2y, l2r, sy, x0, x1)) put(x0, x1, TFT_WHITE);
       }

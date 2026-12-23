@@ -28,8 +28,8 @@ const fwShakeMs = +ino.match(/#define\s+SHAKE_MS\s+(\d+)/)[1];
 expect(fwColorways.length === 50, `firmware has ${fwColorways.length} palettes, expected 50`);
 expect(new Set(fwColorways.map((c) => c.name)).size === fwColorways.length, 'firmware colorway names are not unique');
 expect(fwShapeWeight.reduce((a, b) => a + b, 0) === 100, 'firmware shape weights do not add up to 100');
-expect(fwPupils.length === 8, `firmware has ${fwPupils.length} pupil shapes, expected 8`);
-expect(fwShapeNames.length === 8, `firmware has ${fwShapeNames.length} shape names, expected 8`);
+expect(fwPupils.length === 20, `firmware has ${fwPupils.length} pupil shapes, expected 20`);
+expect(fwShapeNames.length === 20, `firmware has ${fwShapeNames.length} shape names, expected 20`);
 expect(+ino.match(/#define NUM_COLORWAYS (\d+)/)[1] === fwColorways.length, 'firmware: NUM_COLORWAYS does not match the palette table');
 
 // ─── a web renderer, loaded for real ─────────────────────
@@ -52,7 +52,7 @@ function compareSource(label, src, colorways) {
 
   const pupils = [...src.matchAll(/\{\s*kind:\s*(\d),\s*poly:\s*(\d),\s*u:\s*([\d.]+),\s*v:\s*([\d.]+),\s*size:\s*([\d.]+),\s*asp:\s*([\d.]+)\s*\}/g)]
     .map((m) => [+m[1], +m[2], +m[3], +m[4], +m[5], +m[6]]);
-  expect(pupils.length === 8, `${label}: found ${pupils.length} pupil shapes`);
+  expect(pupils.length === 20, `${label}: found ${pupils.length} pupil shapes`);
   pupils.forEach((p, i) => expect(fwPupils[i] && p.every((v, j) => near(v, fwPupils[i][j])),
     `${label}: pupil shape ${i} [${p}] != firmware [${fwPupils[i]}]`));
   // the shine, finishes and outline shapes use the same numbers on both sides
@@ -66,6 +66,8 @@ function compareSource(label, src, colorways) {
     ['1 + 2.2 * Math.abs(Math.sin(twinkle + k * 1.7))', '1.0f + 2.2f * fabsf(sinf(nowMs * 0.003f + k * 1.7f))'],
     ['ppx - side * 0.45 * R, ppy - 0.30 * R, 0.80 * R', 'ppx - side * 0.45f * R, ppy - 0.30f * R, 0.80f * R'],
     ['prx * 0.5, pry * 0.5', 'prx * 0.5f, pry * 0.5f'], ['i % 2 ? 0.46 : 1.0', '(i % 2) ? 0.46f : 1.0f'],
+    ['-0.35 + i * (2 * Math.PI - 0.80) / 19', '-0.35f + i * (2 * PI - 0.80f) / 19'],
+    ['(eye.irY - 1) / 0.1, 0, 1) * 1.5', '(eye.irY - 1.0f) / 0.1f, 0.0f, 1.0f) * 1.5f'],
     ['const w = 0.36', 'const float w = 0.36f'], ['Math.cos(4 * t)) / 17 - 0.12', 'cosf(4 * t)) / 17 - 0.12f'],
     ['[-0.55, -0.35], [0.45, -0.55], [-0.35, 0.55], [0.60, 0.25], [0.05, -0.75]', '{-0.55f,-0.35f}, {0.45f,-0.55f}, {-0.35f,0.55f}, {0.60f,0.25f}, {0.05f,-0.75f}'],
   ];
@@ -87,6 +89,10 @@ const E = loadEyes('web/eyes.js');
 compareSource('web/eyes.js', read('web/eyes.js'), E.COLORWAYS);
 expect(E.SHAPE_WEIGHT.join() === fwShapeWeight.join(), `web/eyes.js: shape weights ${E.SHAPE_WEIGHT} != firmware ${fwShapeWeight}`);
 expect(E.SHAPES.join() === fwShapeNames.join(), `web/eyes.js: shape names ${E.SHAPES} != firmware ${fwShapeNames}`);
+const fwFaces = ino.match(/FACES\[NUM_SHAPES\]\[17\] = \{\n([\s\S]*?)\n\};/)[1].split('\n')
+  .map((l) => l.match(/\{([^}]+)\}/)[1].split(',').map(parseFloat));
+expect(fwFaces.length === 20 && E.FACES.length === 20, `faces: firmware ${fwFaces.length}, web ${E.FACES.length}, expected 20`);
+fwFaces.forEach((f, i) => expect(E.FACES[i] && f.length === 17 && f.every((v, k) => near(v, E.FACES[i][k])), `face ${fwShapeNames[i]}: web [${E.FACES[i]}] != firmware [${f}]`));
 expect(E.FINISHES.join() === [...ino.match(/FINISH_NAMES\[7\] = \{([^}]+)\}/)[1].matchAll(/"([a-z]+)"/g)].map((m) => m[1]).join(), 'web/eyes.js: finish names differ from firmware FINISH_NAMES');
 
 // the preview page uses the website's renderer instead of keeping its own copy
@@ -217,7 +223,7 @@ for (const rel of ['web/app.js', 'devlog/cards.html']) {
 // ─── rarity math sanity ──────────────────────────────────
 const total = fwColorways.reduce((a, c) => a + c.w, 0);
 const rarest = Math.min(...fwColorways.map((c) => c.w)) / total * Math.min(...fwShapeWeight);
-expect(Math.abs(rarest - 0.04) < 0.005, `rarest look is ${rarest.toFixed(3)}%, but the site and devlog say 0.04%`);
+expect(Math.abs(rarest - 0.012) < 0.002, `rarest look is ${rarest.toFixed(3)}%, but the site says 0.01%`);
 expect(E.rarity(0).toFixed(1) === (100 * fwColorways[0].w / total).toFixed(1), 'web rarity() disagrees with firmware weights');
 
 if (failures.length) {
