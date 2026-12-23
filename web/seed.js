@@ -27,7 +27,7 @@
   }
 
   // Random search for a seed that rolls a given look. The rarest look is 1 in
-  // ~2500, so this almost always finishes in a few milliseconds.
+  // ~8300, so this almost always finishes in a few milliseconds.
   function findSeed(colorway, shape, weights, shapeWeights, random = Math.random, maxTries = 2000000) {
     for (let i = 0; i < maxTries; i++) {
       const seed = (Math.floor(random() * 0xffffffff) >>> 0) || 1;

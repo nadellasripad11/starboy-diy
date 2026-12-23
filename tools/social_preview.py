@@ -73,7 +73,7 @@ d.text((x0, 450), "shake him, he gets dizzy.", font=sub, fill=(255, 255, 255, 20
 
 tags = font(MONO, 17)
 tx = x0
-for t in ["ESP32-C3", "3D PRINTED", "400 EYE LOOKS"]:
+for t in ["ESP32-C3", "3D PRINTED", "1000 EYE LOOKS"]:
     w = d.textlength(t, font=tags)
     d.rectangle([tx, 524, tx + w + 24, 558], outline=WHITE, width=2, fill=(12, 31, 71, 70))
     d.text((tx + 12, 531), t, font=tags, fill=WHITE)

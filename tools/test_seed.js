@@ -76,7 +76,7 @@ test('odds over 400,000 seeds match the published rarity', () => {
   }
 });
 
-test('every one of the 400 looks has a seed, and that seed rolls it back', () => {
+test('every one of the 1000 looks has a seed, and that seed rolls it back', () => {
   for (let c = 0; c < W.length; c++) {
     for (let s = 0; s < SW.length; s++) {
       const seed = findSeed(c, s, W, SW, rand);

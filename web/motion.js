@@ -141,10 +141,10 @@
     }
   }
 
-  // ─── the 400 counts up when the bar comes into view ───
+  // ─── the 1,000 counts up when the bar comes into view ───
   const count = $('.looks .count');
   const countBar = count && count.closest('a');
-  if (countBar) countBar.setAttribute('aria-label', 'view all 400 eye looks');
+  if (countBar) countBar.setAttribute('aria-label', 'view all 1,000 eye looks');
   let countFrom = -1;
 
   // ─── stage ───
@@ -252,12 +252,12 @@
       }
     }
 
-    // the 400 counts up once
+    // the 1,000 counts up once
     if (count && countFrom < 0 && count.getBoundingClientRect().top < H * 0.9) countFrom = now;
     if (countFrom >= 0) {
       const k = clamp01((now - countFrom) / 1600);
-      const n = Math.round(400 * (1 - Math.pow(2, -10 * k)));
-      const s = String(k >= 1 ? 400 : n);
+      const n = Math.round(1000 * (1 - Math.pow(2, -10 * k)));
+      const s = (k >= 1 ? 1000 : n).toLocaleString('en-US');
       if (count.textContent !== s) count.textContent = s;
     }
 

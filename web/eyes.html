@@ -5,7 +5,7 @@
 <script src="gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>eye looks · starboy diy</title>
-<meta name="description" content="all 400 eye looks a starboy can roll: 50 palettes across 8 pupil shapes, each with its own rarity.">
+<meta name="description" content="all 1,000 eye looks a starboy can roll: 50 palettes across 20 faces, each with its own rarity.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap">
@@ -52,7 +52,7 @@
   .tier.rare { background: #dfe6ff; }
   .tier.legendary { background: #2b2c2f; color: #f6bd49; }
   footer { border-top: 1px solid var(--line); padding: 36px 0 60px; color: var(--muted); font-size: 15px; }
-  .look { cursor: pointer; border-radius: 16px; padding: 6px 2px; }
+  .look { cursor: pointer; border-radius: 16px; padding: 6px 2px; content-visibility: auto; contain-intrinsic-size: auto 200px; }
   .look:hover canvas { transform: scale(1.04); }
   .look canvas { transition: transform .2s; }
   .seed-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -86,10 +86,10 @@
   </nav>
   <header>
     <h1 data-fx="heading">eye looks</h1>
-    <p class="lead" data-fx="text">every starboy rolls one of these the first time he turns on, and keeps it forever. 50 palettes across 8 pupil shapes, and the percentage is how often each exact look comes up. tap one to get the seed that gives a star those eyes.</p>
+    <p class="lead" data-fx="text">every starboy rolls one of these the first time he turns on, and keeps it forever. 50 palettes across 20 faces, and the percentage is how often each exact look comes up. tap one to get the seed that gives a star those eyes.</p>
   </header>
   <div class="controls">
-    <div class="group" id="shape-group"><span>shape</span></div>
+    <div class="group" id="shape-group"><span>face</span></div>
     <div class="group" id="sort-group"><span>sort</span></div>
     <form class="seed-form" id="seed-form">
       <label for="seed-input" style="color: var(--muted); font-size: 15px;">your star's seed</label>
