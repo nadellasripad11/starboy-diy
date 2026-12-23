@@ -34,7 +34,7 @@
   for (let n = 0; picks.length < 8 && n < 400000; n++) {
     roll = (Math.imul(roll, 1664525) + 1013904223) >>> 0;
     const seed = roll || 1;
-    const d = S.designFromSeed(seed, WEIGHTS, E.SHAPE_WEIGHT);
+    const d = S.designFromSeed(seed, WEIGHTS, E.SHAPE_WEIGHT, E.EXTRA_WEIGHT);
     if (seenCw.has(d.colorway)) continue;
     const needShape = picks.length >= 4 && seenShape.size < 4 && seenShape.has(d.shape);
     if (needShape) continue;
@@ -52,7 +52,7 @@
 
   function tile(p, x, y, d) {
     const cw = E.COLORWAYS[p.colorway];
-    E.render(eg, BASE, p.shape, cw, 0);
+    E.render(eg, BASE, p.shape, cw, 0, p.extra);
     ctx.save();
     ctx.translate(x, y);
     ctx.beginPath();

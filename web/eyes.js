@@ -2,7 +2,7 @@
 // firmware/starboy_firmware/starboy_firmware.ino. Draws into a 240×240
 // canvas, the same resolution as the GC9A01 display on the real star.
 (function () {
-  // 50 palettes × 20 faces = 1000 looks, all designed for starboy diy.
+  // 50 palettes × 20 faces × 10 extras = 10,000 looks, all designed for starboy diy.
   // name body hi pupilL pupilR finish tier
   //   finish: how the eye body is painted, using `hi` as the second colour
   //     solid · glow (lit from inside) · ring (hi rim) · split (hi bottom half)
@@ -72,6 +72,9 @@
     [1, 1, 0, -2, 0, 2, 0, -0.34, -0.34, 1.25, -2, 0, 2, 0, -0.18, 0.40, 0.75],  // derp
     [0.80, 1.14, 0, -2, 0, 2, 0, 0, 0, 1, -2, 0, 2, 0, 0, 0, 1],  // toon
   ];
+  // Extras: worn on top of the eyes, drawn by drawExtra()
+  const EXTRAS = ['plain', 'lashes', 'blush', 'brows', 'freckles', 'specs', 'scar', 'horns', 'monocle', 'halo'];
+  const EXTRA_WEIGHT = [40, 12, 10, 10, 8, 7, 5, 4, 2, 2];
   // unit outlines, built from the same formulas as buildPolys() in the firmware
   const POLYS = (() => {
     const star = [], plus = [], heart = [];
@@ -309,8 +312,12 @@
     }
 
     const F = { px: ppx, py: pivot + (ppy - pivot) * open, rx, ry: ry * open, side, body: bodyC, pup: pupC };
-    // effects go on top, after the buffer is painted
-    return eye.fx !== 0 && (open > 0.3 || eye.fx === 11) ? (g) => drawFX(g, eye, T(ex), T(pivot + (ey - pivot) * open), F) : null;
+    // effects and extras go on top, after the buffer is painted
+    return {
+      fx: eye.fx !== 0 && (open > 0.3 || eye.fx === 11) ? (g) => drawFX(g, eye, T(ex), T(pivot + (ey - pivot) * open), F) : null,
+      ex, ey, rx, ry, open, pivot, lidT, lidTm, cutDepth, cutA, cutSlope,
+      acc: luma(bodyC) >= luma(hiC) ? bodyC : hiC,   // whichever of his colours shows up on black
+    };
   }
   // sparkle flecks, as fractions of the eye (u toward the nose, v down)
   const SPARKLES = [[-0.55, -0.35], [0.45, -0.55], [-0.35, 0.55], [0.60, 0.25], [0.05, -0.75]];
@@ -338,6 +345,71 @@
   }
   function drop(g, x, y, r, tip, c) { circle(g, x, y, r, c); tri(g, x - r, y, x + r, y, x, y - tip, c); }
   function diamond(g, x, y, r, c) { tri(g, x - r, y, x + r, y, x, y - r, c); tri(g, x - r, y, x + r, y, x, y + r, c); }
+
+  const luma = (c) => { const [r, gr, b] = hex(c); return 2 * r + 5 * gr + b; };
+  function blob(g, x, y, rx, ry, c) { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill(); }
+  // an ellipse outline: outer radii rx, ry, drawn t thick inwards
+  function ring(g, x, y, rx, ry, t, c) { g.strokeStyle = c; g.lineWidth = t; g.beginPath(); g.ellipse(x, y, rx - t / 2, ry - t / 2, 0, 0, Math.PI * 2); g.stroke(); }
+  // screen y of the top of the visible eye at x, lids and blink included
+  function edgeTop(e, x) {
+    const q = clamp((x - e.ex) / e.rx, -1, 1);
+    let y = Math.max(e.ey - e.ry * Math.sqrt(1 - q * q), e.lidT + e.lidTm * (x - e.ex));
+    y = e.pivot + (y - e.pivot) * e.open;
+    return e.cutDepth > 0.3 ? Math.max(y, e.cutA + e.cutSlope * x) : y;
+  }
+  // Same numbers, in the same order, as drawExtra() in firmware/starboy_firmware/extras.ino
+  function drawExtra(g, extra, k, e, now) {
+    const L = k === 0, side = L ? 1 : -1;
+    switch (extra) {
+      case 1:   // lashes: three on the outer half of the top lid
+        for (let i = 0; i < 3; i++) {
+          const x = e.ex - side * (0.36 + 0.25 * i) * e.rx, y = edgeTop(e, x) + 1;
+          thickLine(g, x, y, x - side * (5 + 4 * i), y - (14 - 3 * i), 5, e.acc);
+        }
+        break;
+      case 2:   // blush
+        blob(g, e.ex - side * 24, e.ey + 67, 13, 7, '#ff6f9c');
+        break;
+      case 3: { // brows: ride on the top lid
+        const xi = e.ex + side * 0.60 * e.rx, xm = e.ex - side * 0.05 * e.rx, xo = e.ex - side * 0.70 * e.rx;
+        const yi = edgeTop(e, xi) - 12, ym = edgeTop(e, xm) - 12, yo = edgeTop(e, xo) - 12;
+        thickLine(g, xi, yi, xm, ym, 7, e.acc);
+        thickLine(g, xm, ym, xo, yo, 7, e.acc);
+        break;
+      }
+      case 4:   // freckles
+        circle(g, e.ex - side * 34, e.ey + 58, 3, '#d9935f');
+        circle(g, e.ex - side * 22, e.ey + 68, 3, '#d9935f');
+        circle(g, e.ex - side * 9, e.ey + 63, 3, '#d9935f');
+        break;
+      case 5:   // specs: a round frame and a stub of the arm
+        ring(g, e.ex, e.ey, 48, 57, 3, '#000000');
+        ring(g, e.ex, e.ey, 52, 61, 5, '#ffffff');
+        thickLine(g, e.ex - side * 51, e.ey - 8, e.ex - side * 64, e.ey - 12, 5, '#ffffff');
+        break;
+      case 6:   // scar, over the left eye only
+        if (!L) break;
+        thickLine(g, e.ex - 16, e.ey - 64, e.ex + 6, e.ey + 62, 9, '#000000');
+        thickLine(g, e.ex - 16, e.ey - 64, e.ex + 6, e.ey + 62, 5, '#ff9d9d');
+        for (let i = 0; i < 3; i++) {
+          const x = e.ex - 12 + 7 * i, y = e.ey - 40 + 40 * i;
+          thickLine(g, x - 8, y + 2, x + 8, y - 2, 5, '#ff9d9d');
+        }
+        break;
+      case 7:   // horns
+        tri(g, e.ex + side * 2, e.ey - 61, e.ex - side * 28, e.ey - 50, e.ex - side * 20, e.ey - 88, '#ff3030');
+        break;
+      case 8:   // monocle on the right eye, with a chain
+        if (L) break;
+        ring(g, e.ex, e.ey, 48, 57, 3, '#000000');
+        ring(g, e.ex, e.ey, 52, 61, 5, '#ffc83d');
+        for (let i = 0; i < 5; i++) circle(g, e.ex + 38 - 6 * i, e.ey + 54 + 8 * i, 2, '#ffc83d');
+        break;
+      case 9:   // halo, once for the pair, bobbing
+        if (L) ring(g, e.ex + 52, e.ey - 87 + 2 * Math.sin(now * 0.002), 40, 11, 5, '#ffd84a');
+        break;
+    }
+  }
 
   function drawFX(g, eye, cx, cy, F) {
     const p = eye.fxP, px = T(F.px), py = T(F.py), r = Math.max(4, T(F.rx * 0.42));
@@ -404,14 +476,15 @@
     }
   }
 
-  function render(g, eye, shape, cw, now) {
+  function render(g, eye, shape, cw, now, extra = 0) {
     BUF.fill(0xff000000);
-    const fxL = drawEye(CX - 52, CY, true, eye, shape, cw, now);
-    const fxR = drawEye(CX + 52, CY, false, eye, shape, cw, now);
+    const L = drawEye(CX - 52, CY, true, eye, shape, cw, now);
+    const R = drawEye(CX + 52, CY, false, eye, shape, cw, now);
     if (!IMG) IMG = new ImageData(new Uint8ClampedArray(BUF.buffer), H, H);
     g.putImageData(IMG, 0, 0);
-    if (fxL) fxL(g);
-    if (fxR) fxR(g);
+    if (L.fx) L.fx(g);
+    if (R.fx) R.fx(g);
+    if (extra) { drawExtra(g, extra, 0, L, now); drawExtra(g, extra, 1, R, now); }
   }
 
   function weightedPick(weights) {
@@ -421,9 +494,13 @@
     return weights.length - 1;
   }
   function roll() {
-    return { colorway: weightedPick(COLORWAYS.map((c) => c.w)), shape: weightedPick(SHAPE_WEIGHT) };
+    return { colorway: weightedPick(COLORWAYS.map((c) => c.w)), shape: weightedPick(SHAPE_WEIGHT), extra: weightedPick(EXTRA_WEIGHT) };
   }
   const rarity = (i) => 100 * COLORWAYS[i].w / TOTAL;
 
-  window.StarboyEyes = { COLORWAYS, SHAPES, SHAPE_WEIGHT, FACES, FINISHES, render, roll, rarity, clamp };
+  // how rare one exact look is, as "1 in N"
+  const oneIn = (d) => Math.round(1 / (COLORWAYS[d.colorway].w / TOTAL * SHAPE_WEIGHT[d.shape] / 100 * EXTRA_WEIGHT[d.extra] / 100));
+  const nameOf = (d) => `${SHAPES[d.shape]} ${COLORWAYS[d.colorway].name}${d.extra ? ' + ' + EXTRAS[d.extra] : ''}`;
+
+  window.StarboyEyes = { EXTRAS, EXTRA_WEIGHT, oneIn, nameOf, COLORWAYS, SHAPES, SHAPE_WEIGHT, FACES, FINISHES, render, roll, rarity, clamp };
 })();

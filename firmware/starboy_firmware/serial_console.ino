@@ -109,7 +109,7 @@ static void printStatus() {
   const Colorway &cw = COLORWAYS[d_colorway];
   Serial.printf("state %s for %lus | idle %lus\n", stateName(curState),
                 (unsigned long)((millis() - stateMs) / 1000), (unsigned long)((millis() - lastInteract) / 1000));
-  Serial.printf("eyes  %s %s (seed 0x%08X)\n", SHAPE_NAMES[d_shape], cw.name, eyeSeed);
+  Serial.printf("eyes  %s %s, %s (seed 0x%08X)\n", SHAPE_NAMES[d_shape], cw.name, EXTRA_NAMES[d_extra], eyeSeed);
   Serial.printf("sense shake %.1f | temp %.1fC%s | sound %d%s | tilt %.0f deg from rest | imu %s\n",
                 shakeE, ambientTemp, fakeTempOn ? " (fake)" : "", soundPeak, fakeSoundOn ? " (fake)" : "",
                 tiltLean, imuOK ? "ok" : "missing");

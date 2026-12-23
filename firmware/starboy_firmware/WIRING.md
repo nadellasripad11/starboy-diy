@@ -163,12 +163,14 @@ laughing · shocked · "dead" eyes · galaxy swirl · heartbeat pulse · fire
 pupils · starfield dream · scanline glitch — 20 total, ~5 seconds each.
 
 **Eye design:** each unit rolls its eyes on first boot (seed stored in
-flash): one of 50 palettes and one of 20 faces. A face is a pupil plus the
+flash): one of 50 palettes, one of 20 faces and one of 10 extras
+(40% get none; the rest get lashes, blush, brows, freckles, specs, a scar,
+horns, a monocle or a halo). A face is a pupil plus the
 way he holds his lids: orb, button and sly are the most common (8% each), derp,
 feline and toon the rarest (2% each). Each palette has
 a finish (solid, glow, ring, split, stripes, sparkle or holo) and a tier:
-common, uncommon, rare or legendary. The rarest look comes up about 0.01%
-of the time.
+common, uncommon, rare or legendary. The rarest look comes up about 1 in
+413,000.
 
 ---
 

@@ -131,7 +131,7 @@
       let html = '';
       for (let i = 0; i < 14; i++) {
         const d = E.roll();
-        E.render(g, { ...look, gx: Math.random() * 24 - 12, gy: Math.random() * 10 - 5 }, d.shape, E.COLORWAYS[d.colorway], 0);
+        E.render(g, { ...look, gx: Math.random() * 24 - 12, gy: Math.random() * 10 - 5 }, d.shape, E.COLORWAYS[d.colorway], 0, d.extra);
         html += `<div class="rb-eye"><img alt="" src="${cv.toDataURL()}"></div>`;
       }
       track.innerHTML = html + html;   // two copies, so it can wrap without a seam
@@ -141,10 +141,10 @@
     }
   }
 
-  // ─── the 1,000 counts up when the bar comes into view ───
+  // ─── the 10,000 counts up when the bar comes into view ───
   const count = $('.looks .count');
   const countBar = count && count.closest('a');
-  if (countBar) countBar.setAttribute('aria-label', 'view all 1,000 eye looks');
+  if (countBar) countBar.setAttribute('aria-label', 'view all 10,000 eye looks');
   let countFrom = -1;
 
   // ─── stage ───
@@ -252,12 +252,12 @@
       }
     }
 
-    // the 1,000 counts up once
+    // the 10,000 counts up once
     if (count && countFrom < 0 && count.getBoundingClientRect().top < H * 0.9) countFrom = now;
     if (countFrom >= 0) {
       const k = clamp01((now - countFrom) / 1600);
-      const n = Math.round(1000 * (1 - Math.pow(2, -10 * k)));
-      const s = (k >= 1 ? 1000 : n).toLocaleString('en-US');
+      const n = Math.round(10000 * (1 - Math.pow(2, -10 * k)));
+      const s = (k >= 1 ? 10000 : n).toLocaleString('en-US');
       if (count.textContent !== s) count.textContent = s;
     }
 

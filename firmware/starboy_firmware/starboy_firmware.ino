@@ -71,7 +71,7 @@ OneWire           oneWire(ONE_WIRE_BUS);
 DallasTemperature ds18b20(&oneWire);
 Preferences       prefs;
 
-// ─── Eye design: 50 palettes × 20 faces = 1000 looks ─────
+// ─── Eye design: 50 palettes × 20 faces × 10 extras = 10,000 looks ─
 // All designed for starboy diy. A palette is a body colour, a second colour
 // (`hi`), the two pupil colours and a finish that says how the body is
 // painted with them. weight = how often it gets rolled (common 28, uncommon
@@ -145,6 +145,11 @@ const Colorway COLORWAYS[NUM_COLORWAYS] = {
 const char   *SHAPE_NAMES[NUM_SHAPES]  = { "orb", "button", "slit", "donut", "plus", "star", "moon", "heart", "sly", "sleepy", "grumpy", "puppy", "beam", "sideeye", "skeptic", "shock", "squint", "feline", "derp", "toon" };
 const uint8_t SHAPE_WEIGHT[NUM_SHAPES] = { 8, 8, 6, 5, 4, 4, 4, 3, 8, 8, 7, 6, 6, 6, 4, 4, 3, 2, 2, 2 };   // percent
 
+// worn on top of the eyes, drawn by drawExtra() in extras.ino
+#define NUM_EXTRAS 10
+const char   *EXTRA_NAMES[NUM_EXTRAS]  = { "plain", "lashes", "blush", "brows", "freckles", "specs", "scar", "horns", "monocle", "halo" };
+const uint8_t EXTRA_WEIGHT[NUM_EXTRAS] = { 40, 12, 10, 10, 8, 7, 5, 4, 2, 2 };   // percent
+
 inline uint16_t rgb565(uint32_t c) {
   return ((c >> 16 & 0xF8) << 8) | ((c >> 8 & 0xFC) << 3) | ((c & 0xFF) >> 3);
 }
@@ -153,6 +158,7 @@ inline uint16_t rgb565(uint32_t c) {
 uint32_t eyeSeed;
 uint8_t  d_colorway;
 uint8_t  d_shape;
+uint8_t  d_extra;
 uint16_t d_irisC;     // eye body
 uint16_t d_hiC;       // second colour for the finish
 uint8_t  d_style;     // finish (glow, ring, ...)
@@ -368,6 +374,7 @@ void updateState();
 void updateInterp();
 void drawFrame();
 void drawEye(int cx, int cy, bool isLeft);
+void drawExtra(uint8_t extra, int k);
 void drawSpecialFX(int cx, int cy);
 void drawFXMatrix();
 void drawFXStarfield();
@@ -510,6 +517,13 @@ void initEyeDesign() {
     pick -= SHAPE_WEIGHT[i];
   }
 
+  pick = rnd(100);
+  d_extra = NUM_EXTRAS - 1;
+  for (int i = 0; i < NUM_EXTRAS; i++) {
+    if (pick < EXTRA_WEIGHT[i]) { d_extra = i; break; }
+    pick -= EXTRA_WEIGHT[i];
+  }
+
   const Colorway &cw = COLORWAYS[d_colorway];
   d_irisC   = rgb565(cw.body);
   d_hiC     = rgb565(cw.hi);
@@ -517,9 +531,9 @@ void initEyeDesign() {
   d_pupilC  = rgb565(cw.pupL);
   d_pupilC2 = rgb565(cw.pupR);
 
-  Serial.printf("Eye seed: 0x%08X | %s %s (%s) | palette %.1f%% | pupil %u%%\n",
-                eyeSeed, SHAPE_NAMES[d_shape], cw.name, FINISH_NAMES[cw.style],
-                100.0f * cw.weight / total, SHAPE_WEIGHT[d_shape]);
+  Serial.printf("Eye seed: 0x%08X | %s %s, %s (%s) | 1 in %.0f\n",
+                eyeSeed, SHAPE_NAMES[d_shape], cw.name, EXTRA_NAMES[d_extra], FINISH_NAMES[cw.style],
+                10000.0f * total / ((float)cw.weight * SHAPE_WEIGHT[d_shape] * EXTRA_WEIGHT[d_extra]));
 }
 
 // ════════════════════════════════════════════════════════
@@ -1141,6 +1155,7 @@ void drawFrame() {
   else {
     drawEye(EYE_L_X, EYE_Y, true);
     drawEye(EYE_R_X, EYE_Y, false);
+    if (d_extra) { drawExtra(d_extra, 0); drawExtra(d_extra, 1); }
   }
 
   drawStepText();
@@ -1288,6 +1303,11 @@ static const float SPARKLES[5][2] = { {-0.55f,-0.35f}, {0.45f,-0.55f}, {-0.35f,0
 // Set by drawEye() so the per-eye effects know where to draw
 float    fxPx, fxPy, fxRx, fxRy, fxSide;
 uint16_t fxBodyC, fxPupC;
+
+// Where each eye and its lids ended up, for the extras. 0 = left, 1 = right.
+struct EyeGeo { float ex, ey, rx, ry, open, pivot, lidT, lidTm, cutDepth, cutA, cutSlope; uint16_t acc; };
+EyeGeo geo[2];
+static int luma565(uint16_t c) { return 2 * (c >> 11 << 3) + 5 * (c >> 5 << 2 & 0xFC) + (c << 3 & 0xF8); }
 
 static uint16_t hue565(float p) {
   return tft.color565((int)(128 + 127 * sinf(p)),
@@ -1497,6 +1517,8 @@ void drawEye(int cx, int cy, bool isLeft) {
     }
   }
 
+  geo[isLeft ? 0 : 1] = { ex, ey, rx, ry, open, pivot, lidT, lidTm, cutDepth, cutA, cutSlope,
+                          luma565(bodyC) >= luma565(hiC) ? bodyC : hiC };   // the one that shows up on black
   fxPx = ppx;
   fxPy = pivot + (ppy - pivot) * open;
   fxRx = rx;

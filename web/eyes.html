@@ -5,7 +5,7 @@
 <script src="gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>eye looks · starboy diy</title>
-<meta name="description" content="all 1,000 eye looks a starboy can roll: 50 palettes across 20 faces, each with its own rarity.">
+<meta name="description" content="all 10,000 eye looks a starboy can roll: 50 palettes across 20 faces and 10 extras, each with its own rarity.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap">
@@ -55,6 +55,8 @@
   .look { cursor: pointer; border-radius: 16px; padding: 6px 2px; content-visibility: auto; contain-intrinsic-block-size: auto 200px; min-width: 0; }
   .look:hover canvas { transform: scale(1.04); }
   .look canvas { transition: transform .2s; }
+  .more { text-align: center; padding-bottom: 80px; }
+  .grid { padding-bottom: 40px; }
   .seed-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .seed-form input { font: 700 15px/1 ui-monospace, Menlo, Consolas, monospace; padding: 10px 12px; border-radius: 999px; border: 2px solid var(--line); background: #fff; color: var(--ink); width: 150px; }
   .seed-form input:focus { border-color: var(--ink); outline: none; }
@@ -86,10 +88,11 @@
   </nav>
   <header>
     <h1 data-fx="heading">eye looks</h1>
-    <p class="lead" data-fx="text">every starboy rolls one of these the first time he turns on, and keeps it forever. 50 palettes across 20 faces, and the percentage is how often each exact look comes up. tap one to get the seed that gives a star those eyes.</p>
+    <p class="lead" data-fx="text">every starboy rolls one of these the first time he turns on, and keeps it forever. 50 palettes, 20 faces and 10 extras, and the odds are how often each exact look comes up. tap one to get the seed that gives a star those eyes.</p>
   </header>
   <div class="controls">
     <div class="group" id="shape-group"><span>face</span></div>
+    <div class="group" id="extra-group"><span>extra</span></div>
     <div class="group" id="sort-group"><span>sort</span></div>
     <form class="seed-form" id="seed-form">
       <label for="seed-input" style="color: var(--muted); font-size: 15px;">your star's seed</label>
@@ -100,6 +103,7 @@
     <span class="count" id="count" aria-live="polite"></span>
   </div>
   <div class="grid" id="grid"></div>
+  <div class="more"><button class="chip" type="button" id="more">show 100 more</button></div>
   <footer>made by sripadbuilds · unofficial fan build, not affiliated with <a href="https://lilguy.net">creature</a> · intro <button class="pref" type="button" id="intro-pref" aria-pressed="true">on</button> · <a href="./?intro">watch it</a></footer>
 </div>
 <div class="pick" id="pick" role="dialog" aria-labelledby="pick-name" hidden>

@@ -64,7 +64,7 @@ then:
 1. open [`firmware/starboy_firmware/starboy_firmware.ino`](../firmware/starboy_firmware/starboy_firmware.ino).
 2. check **tools → board** is **XIAO_ESP32C3** and **usb cdc on boot** is **enabled**.
 3. pick the port and click **upload**.
-4. when it finishes, the screen wakes up and he rolls his eyes. the first boot picks his palette and face forever, so this is the fun part.
+4. when it finishes, the screen wakes up and he rolls his eyes. the first boot picks his palette, face and extra forever, so this is the fun part.
 
 ## if the upload won't start
 

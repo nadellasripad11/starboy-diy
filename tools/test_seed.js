@@ -12,6 +12,7 @@ vm.runInContext(fs.readFileSync(path.join(root, 'web/eyes.js'), 'utf8'), ctx);
 const E = ctx.window.StarboyEyes;
 const W = E.COLORWAYS.map((c) => c.w);
 const SW = [...E.SHAPE_WEIGHT];
+const XW = [...E.EXTRA_WEIGHT];
 
 let passed = 0;
 const failed = [];
@@ -32,7 +33,10 @@ function referenceDesign(seed) {
   pick = rnd(100);
   let shape = SW.length - 1;
   for (let i = 0; i < SW.length; i++) { if (pick < SW[i]) { shape = i; break; } pick -= SW[i]; }
-  return { colorway, shape };
+  pick = rnd(100);
+  let extra = XW.length - 1;
+  for (let i = 0; i < XW.length; i++) { if (pick < XW[i]) { extra = i; break; } pick -= XW[i]; }
+  return { colorway, shape, extra };
 }
 
 // deterministic pseudo-random for the tests themselves
@@ -43,25 +47,25 @@ test('matches a BigInt reference for 50,000 seeds, including edge values', () =>
   const seeds = [1, 2, 0xff, 0x100, 0xffff, 0x10000, 0x7fffffff, 0x80000000, 0xdeadbeef, 0xfffffffe, 0xffffffff];
   for (let i = 0; i < 50000; i++) seeds.push((Math.floor(rand() * 0xffffffff) >>> 0) || 1);
   for (const seed of seeds) {
-    const a = designFromSeed(seed, W, SW), b = referenceDesign(seed);
-    assert(a.colorway === b.colorway && a.shape === b.shape,
+    const a = designFromSeed(seed, W, SW, XW), b = referenceDesign(seed);
+    assert(a.colorway === b.colorway && a.shape === b.shape && a.extra === b.extra,
       `seed ${toHex(seed)}: port gave ${a.colorway}/${a.shape}, reference ${b.colorway}/${b.shape}`);
   }
 });
 
 test('same seed always gives the same look', () => {
   for (const seed of [1, 0xdeadbeef, 0x1a2b3c4d]) {
-    const a = designFromSeed(seed, W, SW), b = designFromSeed(seed, W, SW);
-    assert(a.colorway === b.colorway && a.shape === b.shape, `seed ${toHex(seed)} changed between calls`);
+    const a = designFromSeed(seed, W, SW, XW), b = designFromSeed(seed, W, SW, XW);
+    assert(a.colorway === b.colorway && a.shape === b.shape && a.extra === b.extra, `seed ${toHex(seed)} changed between calls`);
   }
 });
 
 test('odds over 400,000 seeds match the published rarity', () => {
   const N = 400000;
-  const cw = new Array(W.length).fill(0), sh = new Array(SW.length).fill(0);
+  const cw = new Array(W.length).fill(0), sh = new Array(SW.length).fill(0), ex = new Array(XW.length).fill(0);
   for (let i = 0; i < N; i++) {
-    const d = designFromSeed((Math.floor(rand() * 0xffffffff) >>> 0) || 1, W, SW);
-    cw[d.colorway]++; sh[d.shape]++;
+    const d = designFromSeed((Math.floor(rand() * 0xffffffff) >>> 0) || 1, W, SW, XW);
+    cw[d.colorway]++; sh[d.shape]++; ex[d.extra]++;
   }
   const total = W.reduce((a, b) => a + b, 0);
   for (let i = 0; i < W.length; i++) {
@@ -70,20 +74,21 @@ test('odds over 400,000 seeds match the published rarity', () => {
     assert(Math.abs(cw[i] - expected) < 6 * sigma,
       `colorway ${E.COLORWAYS[i].name}: ${cw[i]} rolls, expected about ${expected.toFixed(0)}`);
   }
+  XW.forEach((w, k) => assert(Math.abs(ex[k] - N * w / 100) < 6 * Math.sqrt(N * w / 100), `extra ${E.EXTRAS[k]}: ${ex[k]}, expected about ${N * w / 100}`));
   for (let j = 0; j < SW.length; j++) {
     const expected = N * SW[j] / 100;
     assert(Math.abs(sh[j] - expected) < 6 * Math.sqrt(expected), `shape ${E.SHAPES[j]}: ${sh[j]}, expected about ${expected}`);
   }
 });
 
-test('every one of the 1000 looks has a seed, and that seed rolls it back', () => {
+test('every one of the 10,000 looks has a seed, and that seed rolls it back', () => {
   for (let c = 0; c < W.length; c++) {
-    for (let s = 0; s < SW.length; s++) {
-      const seed = findSeed(c, s, W, SW, rand);
+    for (let s = 0; s < SW.length; s++) for (let x = 0; x < XW.length; x++) {
+      const seed = findSeed({ colorway: c, shape: s, extra: x }, W, SW, XW);
       assert(seed !== null, `no seed found for ${E.SHAPES[s]} ${E.COLORWAYS[c].name}`);
       assert(seed !== 0, 'found seed 0, which the firmware ignores');
-      const d = designFromSeed(seed, W, SW);
-      assert(d.colorway === c && d.shape === s, `seed ${toHex(seed)} does not roll ${E.SHAPES[s]} ${E.COLORWAYS[c].name}`);
+      const d = designFromSeed(seed, W, SW, XW);
+      assert(d.colorway === c && d.shape === s && d.extra === x, `seed ${toHex(seed)} does not roll ${E.SHAPES[s]} ${E.COLORWAYS[c].name}`);
     }
   }
 });

@@ -36,7 +36,7 @@
 
   let design = E.roll();
   const showDesign = () => {
-    eyeName.textContent = `${E.SHAPES[design.shape]} ${E.COLORWAYS[design.colorway].name}`;
+    eyeName.textContent = E.nameOf(design);
   };
   showDesign();
   document.getElementById('reroll').addEventListener('click', () => { design = E.roll(); showDesign(); });
@@ -199,7 +199,7 @@
     }
     const eye = { ...anim.cur, blinkT: Math.max(anim.cur.blinkT, blink), colOvr, fx, fxP: now / 1000 * (fx === 11 ? 3.6 : 1.5) };
     eye.blinkB = eye.blinkT * 0.45;
-    E.render(g, eye, design.shape, E.COLORWAYS[design.colorway], now);
+    E.render(g, eye, design.shape, E.COLORWAYS[design.colorway], now, design.extra);
     requestAnimationFrame(frame);
   }
 

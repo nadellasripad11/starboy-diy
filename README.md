@@ -30,7 +30,7 @@ an **esp32-c3 diy virtual pet keychain**: a 3d printed chrome star with a little
 | ignore him | dozes off and dreams |
 | take him for a walk | bobs along, counts your steps, parties every 1,000 |
 
-every star rolls his own eyes the first time he turns on: one of **1,000 looks** (50 palettes × 20 faces), some only 0.01% rare. no app, no wifi.
+every star rolls his own eyes the first time he turns on: one of **10,000 looks** (50 palettes × 20 faces × 10 extras), the rarest 1 in 413,000. no app, no wifi.
 
 ## inside
 

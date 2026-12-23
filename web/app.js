@@ -126,7 +126,7 @@
       if (eye.fx === 13) eye.gy = Math.sin(now * 0.009) * 3;
     }
     eye.blinkB = eye.blinkT * 0.45;
-    E.render(b.g, eye, b.design.shape, E.COLORWAYS[b.design.colorway], now);
+    E.render(b.g, eye, b.design.shape, E.COLORWAYS[b.design.colorway], now, b.design.extra);
   }
 
   // ─── "what he does": one star you can poke ───
@@ -308,8 +308,7 @@
   function showDemo(design) {
     demo.design = design;
     demo.since = performance.now();
-    const cw = E.COLORWAYS[design.colorway];
-    demoName.textContent = `${cw.name} ${E.SHAPES[design.shape]} · ${cw.finish} · ${cw.tier}`;
+    demoName.textContent = `${E.nameOf(design)} · 1 in ${E.oneIn(design).toLocaleString('en-US')}`;
   }
   showDemo(demo.design);
   document.getElementById('demo-next').addEventListener('click', () => showDemo(E.roll()));
@@ -326,7 +325,7 @@
     if (!reduceMotion && now - demo.blinkAt > demo.blinkNext) { demo.blinkAt = now; demo.blinkNext = 2000 + Math.random() * 3000; }
     const blink = reduceMotion ? 0 : blinkCurve(now - demo.blinkAt);
     E.render(demoG, { ...NEUTRAL, gx: demo.gx, gy: demo.gy, blinkT: blink, blinkB: blink * 0.45, colOvr: '#000000', fx: 0, fxP: 0 },
-             demo.design.shape, E.COLORWAYS[demo.design.colorway], now);
+             demo.design.shape, E.COLORWAYS[demo.design.colorway], now, demo.design.extra);
   };
   demo.frame(performance.now(), 16);
 

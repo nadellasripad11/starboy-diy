@@ -93,6 +93,18 @@ const fwFaces = ino.match(/FACES\[NUM_SHAPES\]\[17\] = \{\n([\s\S]*?)\n\};/)[1].
   .map((l) => l.match(/\{([^}]+)\}/)[1].split(',').map(parseFloat));
 expect(fwFaces.length === 20 && E.FACES.length === 20, `faces: firmware ${fwFaces.length}, web ${E.FACES.length}, expected 20`);
 fwFaces.forEach((f, i) => expect(E.FACES[i] && f.length === 17 && f.every((v, k) => near(v, E.FACES[i][k])), `face ${fwShapeNames[i]}: web [${E.FACES[i]}] != firmware [${f}]`));
+const fwList = (name) => ino.match(new RegExp(name + '\\[NUM_EXTRAS\\]\\s*=\\s*\\{([^}]+)\\}'))[1].replace(/[" ]/g, '');
+expect(E.EXTRAS.join() === fwList('EXTRA_NAMES'), 'web/eyes.js: extra names differ from firmware');
+expect(E.EXTRA_WEIGHT.join() === fwList('EXTRA_WEIGHT') && E.EXTRA_WEIGHT.reduce((a, b) => a + b, 0) === 100, 'extra weights differ from firmware or do not add up to 100');
+{ // drawExtra() must use the same numbers and colours in the same order on both sides
+  const nums = (src, start) => {
+    const at = src.indexOf(start), body = src.slice(src.indexOf('switch (extra)', at), src.indexOf('case 9:', at) + 200).split(/\n  \}?\n?\}/)[0].replace(/\/\/.*/g, '');
+    return body.toLowerCase().replace(/rgb565\(0x([0-9a-f]{6})\)|'#([0-9a-f]{6})'/g, (m, a, b) => `<${(a || b).replace(/./g, (ch) => String.fromCharCode(ch.charCodeAt(0) + (ch <= '9' ? 55 : 0)))}>`)
+      .match(/<\w+>|\d+(\.\d+)?/g).join(' ');
+  };
+  const a = nums(read('web/eyes.js'), 'function drawExtra('), b = nums(read('firmware/starboy_firmware/extras.ino'), 'void drawExtra(');
+  expect(a.length > 300 && a === b, `drawExtra() numbers differ:\n    web ${a}\n    fw  ${b}`);
+}
 expect(E.FINISHES.join() === [...ino.match(/FINISH_NAMES\[7\] = \{([^}]+)\}/)[1].matchAll(/"([a-z]+)"/g)].map((m) => m[1]).join(), 'web/eyes.js: finish names differ from firmware FINISH_NAMES');
 
 // the preview page uses the website's renderer instead of keeping its own copy
@@ -146,7 +158,7 @@ expect(lcg && +lcg[1] === LCG_MUL && +lcg[2] === LCG_ADD, `web/seed.js: LCG ${LC
 expect(lcg && seedSrc.includes(`(s >>> ${lcg[3]}) % n`), `web/seed.js: shift/modulo order differs from firmware >> ${lcg && lcg[3]} then % n`);
 const initBody = (ino.match(/void initEyeDesign\(\)\s*\{([\s\S]*?)\n\}/) || [])[1] || '';
 const rollOrder = [...initBody.matchAll(/pick = rnd\((\w+)\)/g)].map((m) => m[1]);
-expect(rollOrder.join() === 'total,100', `firmware: eye roll order is [${rollOrder}], seed.js assumes colorway (total) then shape (100)`);
+expect(rollOrder.join() === 'total,100,100', `firmware: eye roll order is [${rollOrder}], seed.js assumes colorway (total), shape (100), extra (100)`);
 expect(/if \(eyeSeed == 0\)/.test(initBody), 'firmware: seed 0 is no longer treated as unset; update parseHex in web/seed.js');
 
 // both must skip the shake interrupt while already in the dizzy chain
@@ -222,8 +234,8 @@ for (const rel of ['web/app.js', 'devlog/cards.html']) {
 
 // ─── rarity math sanity ──────────────────────────────────
 const total = fwColorways.reduce((a, c) => a + c.w, 0);
-const rarest = Math.min(...fwColorways.map((c) => c.w)) / total * Math.min(...fwShapeWeight);
-expect(Math.abs(rarest - 0.012) < 0.002, `rarest look is ${rarest.toFixed(3)}%, but the site says 0.01%`);
+const rarest = Math.min(...fwColorways.map((c) => c.w)) / total * Math.min(...fwShapeWeight) / 100 * Math.min(...E.EXTRA_WEIGHT) / 100;
+expect(Math.abs(1 / rarest - 413333) < 1, `rarest look is 1 in ${Math.round(1 / rarest)}, but the site says 1 in 413,000`);
 expect(E.rarity(0).toFixed(1) === (100 * fwColorways[0].w / total).toFixed(1), 'web rarity() disagrees with firmware weights');
 
 if (failures.length) {
