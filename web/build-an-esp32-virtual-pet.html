@@ -78,8 +78,8 @@
   .top { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: center; }
   .pet { text-align: center; }
   .pet canvas { width: 240px; height: 240px; border-radius: 50%; background: #000; border: 9px solid #0b0f18; box-shadow: 0 0 0 2px rgba(255,255,255,.75), 0 18px 36px -14px rgba(8,20,50,.8); }
-  .pokes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
-  .pokes button { font: 700 22px/1 var(--hand); color: var(--pen); background: var(--hl); border: 2px solid var(--pen); border-radius: 10px 14px 11px 15px; padding: 6px 14px 8px; cursor: pointer; }
+  .pokes { display: flex; justify-content: center; gap: 6px; margin-top: 18px; }
+  .pokes button { font: 700 22px/1 var(--hand); color: var(--pen); background: var(--hl); border: 2px solid var(--pen); border-radius: 10px 14px 11px 15px; padding: 6px 10px 8px; cursor: pointer; }
   .pokes button:hover { background: #fff; }
   .pet small { display: block; margin-top: 12px; font: 500 11px/1.4 var(--mono); color: var(--ink-soft); }
   article section { margin-top: 64px; }
@@ -93,6 +93,7 @@
   tr:last-child td { border-bottom: 0; } td:first-child { font-weight: 700; }
   .code { position: relative; margin: 22px 0; }
   pre { margin: 0; padding: 22px; overflow-x: auto; background: var(--night); border: 1px solid var(--line); font: 500 13px/1.6 var(--mono); color: #dbe7ff; tab-size: 2; }
+  article li code { overflow-wrap: anywhere; }
   pre code { background: none; padding: 0; font: inherit; }
   .copy { position: absolute; top: 10px; right: 10px; font: 500 11px/1 var(--mono); color: var(--pen); background: var(--hl); border: 0; padding: 8px 10px; cursor: pointer; }
   @media (max-width: 760px) { .top { grid-template-columns: 1fr; gap: 32px; } th, td { padding: 10px 12px; } }
