@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en" data-article>
+<head>
+<meta charset="utf-8">
+<script src="gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>how to build an ESP32 virtual pet · starboy diy</title>
+<meta name="description" content="build a virtual pet with an ESP32-C3 and a round GC9A01 screen: parts, wiring, working Arduino code for animated eyes, and how to make it react to shaking, cold and noise.">
+<link rel="canonical" href="https://starboy-diy.nadellasripad11.workers.dev/build-an-esp32-virtual-pet">
+<meta property="og:type" content="article">
+<meta property="og:title" content="how to build an ESP32 virtual pet">
+<meta property="og:description" content="parts, wiring and working code for a tiny pet with animated eyes.">
+<meta property="og:url" content="https://starboy-diy.nadellasripad11.workers.dev/build-an-esp32-virtual-pet">
+<meta property="og:image" content="https://starboy-diy.nadellasripad11.workers.dev/shell_front.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  :root {
+    --mat: #2a6fdb; --mat-deep: #1f5cc2; --night: #0c1f47;
+    --ink: #fff; --ink-soft: rgba(255,255,255,.8); --muted: rgba(255,255,255,.62); --line: rgba(255,255,255,.42);
+    --paper: #fffdf7; --pen: #1d2433; --pen-soft: #5b6273; --hl: #ffe14d; --tape: rgba(255,232,140,.82); --mint: #8ff3ea;
+    --hand: "Caveat", "Bradley Hand", cursive; --body: "Kalam", "Bradley Hand", cursive; --mono: "JetBrains Mono", Menlo, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 400 18px/1.55 var(--body); -webkit-font-smoothing: antialiased;
+    background-color: var(--mat);
+    background-image: radial-gradient(circle, rgba(255,255,255,.34) 1.1px, transparent 1.6px),
+      linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px);
+    background-size: 20px 20px, 100px 100px, 100px 100px; background-position: 10px 10px, 0 0, 0 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--hl); outline-offset: 3px; }
+  .wrap { width: min(980px, 100% - 40px); margin-inline: auto; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 26px 0 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 700 34px/1 var(--hand); text-decoration: none; }
+  .brand svg { width: 26px; height: 26px; }
+  .navlinks { display: flex; gap: 8px; }
+  .navlinks a { font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 9px 12px; border: 1px solid var(--line); background: rgba(255,255,255,.06); }
+  .navlinks a:hover { background: #fff; color: var(--mat); }
+  .navlinks a.gh-star { display: inline-flex; align-items: center; gap: 7px; background: var(--hl, #ffe14d); color: #10224d; border-color: transparent; font-weight: 700; }
+  .navlinks a.gh-star svg { width: 12px; height: 12px; fill: currentColor; transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
+  .navlinks a.gh-star:hover { background: #fff; color: #10224d; }
+  .navlinks a.gh-star:hover svg { transform: rotate(72deg) scale(1.2); }
+  .navlinks a.gh-star .n { padding-left: 7px; border-left: 1px solid rgba(16,34,77,.35); font-variant-numeric: tabular-nums; }
+
+  .label { font: 500 11px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  .sheetno { display: flex; align-items: center; gap: 12px; margin: 40px 0 18px; }
+  .sheetno .label { border: 1px solid #fff; padding: 5px 8px; }
+  .sheetno::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  h1 { font: 700 clamp(56px, 8vw, 96px)/.92 var(--hand); margin: 0; text-wrap: balance; }
+  .mark { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); padding: 0 .08em; }
+  .lede { margin: 22px 0 0; max-width: 48ch; font-size: 20px; color: var(--ink-soft); }
+
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 44px 0 20px; }
+  .card { position: relative; background: var(--paper); color: var(--pen); padding: 30px 28px 28px; box-shadow: 0 18px 36px -16px rgba(8,20,50,.6); }
+  .card .tape { position: absolute; left: 38%; top: -14px; width: 92px; height: 28px; background: var(--tape); rotate: -4deg; }
+  .card h2 { font: 700 38px/1 var(--hand); margin: 0 0 8px; }
+  .card p { margin: 0 0 22px; color: var(--pen-soft); font-size: 17px; }
+  .card .when { font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--pen); border: 1.5px solid var(--pen); padding: 5px 7px; display: inline-block; margin-bottom: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font: 700 28px/1 var(--hand); color: var(--pen); background: var(--hl);
+    padding: 10px 24px 12px; border: 2.5px solid var(--pen); border-radius: 14px 20px 16px 22px; box-shadow: 5px 5px 0 var(--pen); cursor: pointer; }
+  .btn:hover { translate: -2px -2px; box-shadow: 7px 7px 0 var(--pen); }
+  .btn.ghost { background: #fff; }
+  .nope { font-size: 16px; color: var(--pen); background: #ffe0db; border: 1.5px solid #c44; padding: 12px 14px; }
+
+  .steps { counter-reset: s; display: grid; gap: 14px; margin: 50px 0 0; padding: 0; list-style: none; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: baseline; }
+  .steps li::before { content: counter(s, decimal-leading-zero); font: 500 12px/1 var(--mono); color: var(--hl); }
+  .steps b { font-weight: 700; }
+  .note { margin: 40px 0 0; padding: 18px 20px; border: 1.5px dashed rgba(255,255,255,.7); color: var(--ink-soft); font-size: 16px; }
+  .note b { color: #fff; }
+  code { font: 500 14px var(--mono); background: rgba(12,31,71,.4); padding: 2px 6px; }
+  footer { border-top: 1.5px solid #fff; margin-top: 70px; padding: 30px 0 50px; color: var(--ink-soft); font-size: 16px; }
+  .pref { font: 500 11px/1 var(--mono); letter-spacing: .1em; color: var(--pen); background: var(--hl); border: 0; padding: 4px 8px; cursor: pointer; }
+  .pref[aria-pressed="false"] { background: rgba(255,255,255,.25); color: #fff; }
+  @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } .navlinks a:not(.keep) { display: none; } }
+  .top { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: center; }
+  .pet { text-align: center; }
+  .pet canvas { width: 240px; height: 240px; border-radius: 50%; background: #000; border: 9px solid #0b0f18; box-shadow: 0 0 0 2px rgba(255,255,255,.75), 0 18px 36px -14px rgba(8,20,50,.8); }
+  .pokes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+  .pokes button { font: 700 22px/1 var(--hand); color: var(--pen); background: var(--hl); border: 2px solid var(--pen); border-radius: 10px 14px 11px 15px; padding: 6px 14px 8px; cursor: pointer; }
+  .pokes button:hover { background: #fff; }
+  .pet small { display: block; margin-top: 12px; font: 500 11px/1.4 var(--mono); color: var(--ink-soft); }
+  article section { margin-top: 64px; }
+  article h2 { font: 700 clamp(38px, 5vw, 52px)/1 var(--hand); margin: 0 0 14px; text-wrap: balance; }
+  article p, article ul { max-width: 66ch; margin: 0 0 16px; }
+  article ul { padding-left: 22px; } article li { margin-bottom: 8px; }
+  .scroll { overflow-x: auto; background: var(--paper); color: var(--pen); box-shadow: 0 18px 36px -16px rgba(8,20,50,.6); margin: 22px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 17px; }
+  th, td { text-align: left; vertical-align: top; padding: 11px 18px; border-bottom: 1px solid #dcd8cb; }
+  th { font: 500 11px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--pen-soft); }
+  tr:last-child td { border-bottom: 0; } td:first-child { font-weight: 700; }
+  .code { position: relative; margin: 22px 0; }
+  pre { margin: 0; padding: 22px; overflow-x: auto; background: var(--night); border: 1px solid var(--line); font: 500 13px/1.6 var(--mono); color: #dbe7ff; tab-size: 2; }
+  pre code { background: none; padding: 0; font: inherit; }
+  .copy { position: absolute; top: 10px; right: 10px; font: 500 11px/1 var(--mono); color: var(--pen); background: var(--hl); border: 0; padding: 8px 10px; cursor: pointer; }
+  @media (max-width: 760px) { .top { grid-template-columns: 1fr; gap: 32px; } th, td { padding: 10px 12px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="./">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></svg>
+      starboy diy
+    </a>
+    <div class="navlinks">
+      <a href="./#try">what he does</a>
+      <a href="sandbox.html">sandbox</a>
+      <a href="console.html">console</a>
+      <a class="keep" href="https://github.com/nadellasripad11/starboy-diy/tree/master/guide">build guide</a>
+      <a class="gh-star keep roll" href="https://github.com/nadellasripad11/starboy-diy" target="_blank" rel="noopener" aria-label="star starboy diy on github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.3 5.7 21l1.6-7.1L1.9 9.1l7.2-.7z"/></svg>star<span class="n" hidden></span></a>
+    </div>
+  </nav>
+
+  <article>
+  <div class="sheetno"><span class="label">sheet 6 · how to</span></div>
+  <div class="top">
+    <div>
+      <h1>how to build an <span class="mark">esp32 virtual pet</span></h1>
+      <p class="lede">a small chip, a round screen and three sensors. that's enough for a pet that looks around, gets dizzy when you shake it and jumps when you yell. here's how to get two blinking eyes on a breadboard first, then turn them into a real pet.</p>
+    </div>
+    <div class="pet">
+      <canvas id="pet" width="240" height="240" role="img" aria-label="the pet's eyes on a round screen"></canvas>
+      <div class="pokes"><button type="button" data-mood="shake">shake</button><button type="button" data-mood="cold">freeze</button><button type="button" data-mood="loud">yell</button><button type="button" data-mood="sleep">ignore</button></div>
+      <small>simulator · poke him</small>
+    </div>
+  </div>
+
+  <section>
+    <h2>what you need</h2>
+    <p>start with the first two. a breadboard and some jumper wires are enough, so there's nothing to solder if your boards come with pins already on.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>part</th><th>what it does</th><th>start with it?</th></tr></thead>
+      <tbody>
+        <tr><td>seeed xiao esp32-c3</td><td>the brain. it's thumb-sized and can charge a battery over usb-c</td><td>yes</td></tr>
+        <tr><td>1.28" round gc9a01 screen</td><td>the face, 240 × 240 pixels</td><td>yes</td></tr>
+        <tr><td>max4466 mic module</td><td>hears clapping and yelling</td><td>next</td></tr>
+        <tr><td>motion sensor (accelerometer)</td><td>feels shaking, tilting and footsteps</td><td>later</td></tr>
+        <tr><td>ds18b20 temperature sensor</td><td>feels the cold</td><td>later</td></tr>
+        <tr><td>small lipo battery</td><td>lets him leave your desk</td><td>last</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>wire the screen</h2>
+    <p>go by the <b>labels printed on your screen</b>, not by the order of its pins. some round screens have power and ground the other way round, and swapping them can kill the screen.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>screen</th><th>xiao</th><th>what it's for</th></tr></thead>
+      <tbody>
+        <tr><td>VCC</td><td>3V3</td><td>power</td></tr>
+        <tr><td>GND</td><td>GND</td><td>ground</td></tr>
+        <tr><td>DIN or SDA</td><td>D10</td><td>picture data</td></tr>
+        <tr><td>CLK or SCL</td><td>D8</td><td>clock</td></tr>
+        <tr><td>CS</td><td>D3</td><td>picks this screen</td></tr>
+        <tr><td>DC</td><td>D6</td><td>command or picture</td></tr>
+        <tr><td>RST</td><td>3V3</td><td>reset, not used</td></tr>
+        <tr><td>BL, if there is one</td><td>D2</td><td>backlight</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>set up the arduino ide</h2>
+    <ul>
+      <li>in the boards manager, install <b>esp32 by espressif</b>, then pick <b>XIAO_ESP32C3</b> as your board.</li>
+      <li>in the library manager, install <b>TFT_eSPI</b>.</li>
+      <li>tell that library which screen you have: replace <code>Arduino/libraries/TFT_eSPI/User_Setup.h</code> with <a href="https://github.com/nadellasripad11/starboy-diy/blob/master/firmware/starboy_firmware/User_Setup.h">this one</a>. a blank white screen usually means this step was missed.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>draw two eyes that feel alive</h2>
+    <p>paste this into a new sketch and upload it. he looks around and blinks on his own.</p>
+    <div class="code"><button class="copy" type="button">copy</button><pre tabindex="0"><code id="sketch">// first eyes: two eyes that look around, blink, and jump at loud noises.
+// xiao esp32c3 + round gc9a01 screen. the mic is optional.
+#include &lt;TFT_eSPI.h&gt;
+
+const int  BL_PIN  = 4;       // D2, the screen's backlight
+const int  MIC_PIN = 3;       // D1, the mic's output
+const bool HAS_MIC = false;   // set to true once a mic is wired up
+const int  LOUD    = 600;     // lower = jumps more easily
+
+TFT_eSPI    tft;
+TFT_eSprite spr(&amp;tft);        // draw here first, then push: no flicker
+
+float gazeX = 0, gazeY = 0, goalX = 0, goalY = 0;
+uint32_t nextLook = 0, nextBlink = 2000, scaredUntil = 0;
+
+int loudness() {              // how far the mic swings in a short burst
+  int lo = 4095, hi = 0;
+  for (int i = 0; i &lt; 64; i++) {
+    int v = analogRead(MIC_PIN);
+    lo = min(lo, v);
+    hi = max(hi, v);
+  }
+  return hi - lo;
+}
+
+void drawEye(int x, float open, bool scared) {
+  int ry = max(3, (int)(56 * open));
+  spr.fillEllipse(x, 120, 48, ry, tft.color565(62, 242, 181));
+  if (open &lt; 0.3) return;     // nearly shut: no pupil
+  int px = x + gazeX, py = 120 + gazeY, r = scared ? 10 : 22;
+  spr.fillCircle(px, py, r, tft.color565(5, 38, 27));
+  spr.fillCircle(px + r / 3, py - r / 3, r / 4, TFT_WHITE);   // the shine
+}
+
+void setup() {
+  pinMode(BL_PIN, OUTPUT);
+  digitalWrite(BL_PIN, HIGH);
+  tft.init();
+  spr.setColorDepth(16);
+  spr.createSprite(240, 240);
+}
+
+void loop() {
+  uint32_t now = millis();
+
+  if (HAS_MIC &amp;&amp; loudness() &gt; LOUD) scaredUntil = now + 1500;
+  bool scared = now &lt; scaredUntil;
+
+  if (now &gt; nextLook) {       // pick somewhere new to look
+    goalX = random(-16, 17);
+    goalY = random(-12, 13);
+    nextLook = now + (scared ? 150 : random(900, 3000));
+  }
+  gazeX += (goalX - gazeX) * 0.25;   // glide there instead of jumping
+  gazeY += (goalY - gazeY) * 0.25;
+
+  if (now &gt; nextBlink + 200) nextBlink = now + random(2000, 6000);
+  float open = 1;
+  if (now &gt; nextBlink &amp;&amp; !scared) open = fabs(1 - (now - nextBlink) / 100.0);
+
+  spr.fillSprite(TFT_BLACK);
+  drawEye(68, open, scared);
+  drawEye(172, open, scared);
+  spr.pushSprite(0, 0);
+  delay(16);
+}</code></pre></div>
+    <p>three small things do most of the work:</p>
+    <ul>
+      <li><b>draw off screen first.</b> the whole face is drawn in memory, then sent at once. draw straight to the screen and it flickers.</li>
+      <li><b>glide, don't jump.</b> each frame moves the eyes a quarter of the way to where they're going, so they start fast and settle softly.</li>
+      <li><b>be a bit random.</b> blinking every 3 seconds exactly looks like a machine. anywhere from 2 to 6 looks alive.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>let him hear you</h2>
+    <p>wire the mic's <b>VCC</b> to 3V3, <b>GND</b> to GND and <b>OUT</b> to D1. change <code>HAS_MIC</code> to <code>true</code>, upload again, and clap. his pupils shrink and his eyes dart around.</p>
+    <p>if he's always scared, raise <code>LOUD</code>. if he ignores you, lower it. every mic and room is a little different, so expect to try a few numbers.</p>
+  </section>
+
+  <section>
+    <h2>give him moods</h2>
+    <p>the trick that turns a gadget into a pet: don't connect sensors to eyes directly. let sensors change his <b>mood</b>, and let the mood decide what the eyes do. moods take time to start and time to wear off, and that's what makes him feel like he has feelings.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>what happens</th><th>his mood</th><th>what the eyes do</th></tr></thead>
+      <tbody>
+        <tr><td>shaken for a second</td><td>dizzy, then annoyed</td><td>roll in circles, then glare</td></tr>
+        <tr><td>colder than 10°c</td><td>chilly, then shivering</td><td>turn blue and tremble</td></tr>
+        <tr><td>a loud noise</td><td>startled, then anxious</td><td>jump, then dart around</td></tr>
+        <tr><td>left alone for 75 seconds</td><td>asleep</td><td>close, and the screen dims</td></tr>
+      </tbody>
+    </table></div>
+    <p>those are the rules starboy uses. you can move the sliders yourself in the <a href="sandbox.html">sensor sandbox</a>.</p>
+  </section>
+
+  <section>
+    <h2>take him off the breadboard</h2>
+    <ul>
+      <li><b>battery:</b> the xiao charges a lipo by itself. check which side is + with a multimeter before you connect one, because plugs aren't all wired the same way.</li>
+      <li><b>board:</b> loose wires break in a pocket. solder everything to a prototype board, or design a small pcb.</li>
+      <li><b>shell:</b> measure your real parts before you model it. a millimetre is a lot in something this small. leave a hole for the mic, and a vent so the temperature sensor feels the air.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>or build this one</h2>
+    <p>starboy is my own version: a chrome star keychain with 10,000 possible eye looks, his own circuit board and a step counter. it's all open source. the software is done and tested, but <b>the first real one isn't built yet</b>, so the hardware is still a prototype.</p>
+    <ul>
+      <li><a href="https://github.com/nadellasripad11/starboy-diy/tree/master/guide">the full build guide</a>, step by step</li>
+      <li><a href="flash.html">install his firmware from your browser</a></li>
+      <li><a href="eyes.html">browse all 10,000 eyes</a></li>
+      <li><a href="https://github.com/nadellasripad11/starboy-diy/issues">ask a question or show what you made</a></li>
+    </ul>
+  </section>
+  </article>
+
+  <footer>drawn + built by sripadbuilds · open source · unofficial fan build, not affiliated with creature · intro <button class="pref" type="button" id="intro-pref" aria-pressed="true">on</button> · <a href="./?intro">watch it</a></footer>
+</div>
+<script src="eyes.js"></script>
+<script>
+(function () {
+  const E = StarboyEyes, canvas = document.getElementById('pet'), g = canvas.getContext('2d');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N = { gx: 0, gy: 0, blinkT: 0, pupR: 1, irX: 1, irY: 1, bwL: 0, bwR: 0, bwY: 0, smile: 0, colMix: 0 };
+  const cur = { ...N }, look = { x: 0, y: 0, next: 0 };
+  const LAST = { shake: 5200, cold: 5000, loud: 3500, sleep: 6500 };
+  let mood = '', t0 = 0, blinkAt = 2000, seen = true, prev = 0;
+  function frame(now) {
+    if (seen) {
+      const t = now - t0, to = { ...N };
+      let color = '#000000', fx = 0, speed = 0.12;
+      if (mood && t > LAST[mood]) mood = '';
+      if (now > look.next && !(calm && !mood)) {
+        look.x = Math.random() * 32 - 16; look.y = Math.random() * 20 - 10;
+        look.next = now + (mood === 'loud' ? 260 : 900 + Math.random() * 2100);
+      }
+      to.gx = look.x; to.gy = look.y;
+      if (mood === 'shake' && t < 3000) { to.gx = Math.cos(t * .006) * 24; to.gy = Math.sin(t * .006) * 24; to.pupR = .8; to.blinkT = .2; speed = .25; }
+      else if (mood === 'shake') { Object.assign(to, { gx: 0, gy: 0, pupR: .75, irY: .8, bwL: 14, bwR: 14, bwY: 4, colMix: .5 }); color = '#ff0000'; }
+      else if (mood === 'cold') { Object.assign(to, { gx: Math.sin(t * .0054) * 7 + Math.sin(t * .0146) * 4, gy: 0, blinkT: .25, pupR: .6, irY: 1.2, bwL: 12, bwR: 12, bwY: 5, colMix: .5 }); color = '#0000ff'; fx = 10; speed = .3; }
+      else if (mood === 'loud') { Object.assign(to, { pupR: .6, irY: t < 700 ? 1.08 : .85, bwL: 4, bwR: 4 }); speed = .35; }
+      else if (mood === 'sleep') { Object.assign(to, { gx: 0, gy: 6, blinkT: Math.min(.9, t / 2500), pupR: .8 }); if (t > 2600) fx = 11; }
+      const steps = Math.min(4, (now - prev) / 33);
+      for (const k in cur) cur[k] += (to[k] - cur[k]) * (1 - Math.pow(1 - (k === 'gx' || k === 'gy' ? speed : .14), steps));
+      if (now > blinkAt + 220) blinkAt = now + 2000 + Math.random() * 4000;
+      const b = !calm && !mood && now > blinkAt ? 1 - Math.abs(1 - (now - blinkAt) / 110) : 0;
+      const lid = Math.max(cur.blinkT, b);
+      E.render(g, { ...cur, blinkT: lid, blinkB: lid * .45, colOvr: color, fx, fxP: now / 1000 * (fx === 11 ? 3.6 : 1.5) }, 1, E.COLORWAYS[0], now);
+    }
+    prev = now;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  new IntersectionObserver((e) => { seen = e[0].isIntersecting; }).observe(canvas);
+  document.querySelectorAll('.pokes button').forEach((b) => b.addEventListener('click', () => { mood = b.dataset.mood; t0 = performance.now(); look.next = 0; }));
+  const copy = document.querySelector('.copy');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('sketch').textContent); copy.textContent = 'copied'; }
+    catch (e) { copy.textContent = 'select it by hand'; }
+    setTimeout(() => { copy.textContent = 'copy'; }, 1800);
+  });
+})();
+</script>
+<script src="ghstar.js"></script>
+<script src="hoverfx.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 name: firmware
 
-# compiles both sketches for the xiao esp32c3 and keeps the pieces the web
+# compiles the sketches for the xiao esp32c3 and keeps the pieces the web
 # flasher installs: bootloader @0x0, partition table @0x8000, boot_app0 @0xe000,
 # app @0x10000. They go on separately (not as one merged image) so updating
 # never wipes the nvs area at 0x9000, where a star keeps his rolled eyes.
@@ -41,6 +41,7 @@ jobs:
             cp "build/$sketch/$sketch.ino.bootloader.bin" "out/$sketch.bootloader.bin"
             cp "build/$sketch/$sketch.ino.partitions.bin" "out/$sketch.partitions.bin"
           done
+          arduino-cli compile --fqbn "$FQBN" firmware/first_eyes   # the sketch on the how-to page
           cp "$(find "$HOME/.arduino15/packages/esp32/hardware/esp32" -name boot_app0.bin | head -1)" out/boot_app0.bin
           ls -la out
 

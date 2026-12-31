@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://starboy-diy.nadellasripad11.workers.dev/sitemap.xml
